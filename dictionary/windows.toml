@@ -14,7 +14,7 @@
 # [[shared]]   folders used by several programs (caches, models, tools): listed separately, never as orphans
 #   used_by         which programs use the folder (required)
 #
-# How to add a program: CONTRIBUTING.md. The rules are checked by dictionary_test.go.
+# How to add a program: CONTRIBUTING.md. The rules are checked by crates/husk-core/tests/dictionaries.rs.
 #
 # Paths accept %VARIABLES% and wildcards. Use single-quoted strings
 # so backslashes do not need to be doubled.

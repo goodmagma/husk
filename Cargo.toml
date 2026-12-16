@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "src-tauri"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/goodmagma/husk"
+
+[workspace.dependencies]
+husk-core = { path = "crates/husk-core" }
+
+[profile.release]
+lto = "thin"
+
+[profile.dev.package."*"]
+opt-level = 2

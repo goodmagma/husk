@@ -1,179 +1,125 @@
-<img src="assets/icon.svg" alt="Husk logo" width="96" align="right">
+<img src="app-icon.svg" alt="Husk logo" width="96" align="right">
 
 # Husk
 
+[![CI](https://github.com/goodmagma/husk/actions/workflows/ci.yml/badge.svg)](https://github.com/goodmagma/husk/actions/workflows/ci.yml)
+[![Release](https://github.com/goodmagma/husk/actions/workflows/release.yml/badge.svg)](https://github.com/goodmagma/husk/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/goodmagma/husk)](https://github.com/goodmagma/husk/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/goodmagma/husk/total)](https://github.com/goodmagma/husk/releases)
+[![License: MIT](https://img.shields.io/github/license/goodmagma/husk)](LICENSE)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-informational)
+
 Finds the folders and files left behind by uninstalled programs, plus logs and crash dumps that
 can be deleted. Report only: nothing is ever deleted.
-Windows, Linux, macOS. Two executables: `husk` (CLI) and `husk-gui` (Fyne). Version 0.1.1.
+Windows, Linux, macOS. One program: a window, and the same scan from the command line.
 
-![husk-gui](docs/images/husk-gui.png)
+![Husk](docs/images/husk-gui.png)
 
 > **Disclaimer:** use at your own risk. Husk only reports what it finds, and its results can be wrong:
 > always check a folder before deleting it. The authors accept no responsibility for any loss of data
 > or damage resulting from the use of this software or of its reports.
 
-## Requirements
+## Install
 
-- Go 1.24+
-- `husk-gui` only: a C compiler (CGO) and, on Linux, the OpenGL/X11 development libraries
+Download the latest release from the [Releases page](https://github.com/goodmagma/husk/releases/latest):
 
-```bash
-# Windows
-winget install GoLang.Go
-winget install BrechtSanders.WinLibs.POSIX.UCRT
+- **Windows**: `Husk_<version>_x64-setup.exe`. No administrator rights needed. The installer is not signed
+  yet: if SmartScreen warns, choose "More info", then "Run anyway".
+- **Linux**: `.AppImage` (most distributions: `chmod +x`, then run it) or `.deb` (Debian, Ubuntu).
+- **macOS** (Apple silicon): `.dmg`. The app is not notarised yet: the first time, allow it in
+  System Settings, Privacy & Security, "Open Anyway".
 
-# Debian/Ubuntu
-sudo apt install golang gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols
-
-# macOS
-xcode-select --install
-brew install go
-```
-
-Open a new terminal after installing, then check:
-
-```bash
-go version
-gcc --version
-```
-
-## Build
-
-`scripts/build.sh` builds both programs into `dist/`, with the version from `internal/version/version.go`
-and, on Windows, the icon and file details. The GitHub pipelines use the same script.
-
-```bash
-git clone https://github.com/goodmagma/husk.git
-cd husk
-go mod download
-```
-
-Windows (Git Bash; from PowerShell or cmd use `"C:\Program Files\Git\bin\bash.exe"` instead of `bash`,
-not the WSL `bash`):
-
-```bash
-bash scripts/build.sh            # dist/husk.exe and dist/husk-gui.exe
-bash scripts/build.sh cli        # only dist/husk.exe
-bash scripts/build.sh gui        # only dist/husk-gui.exe (the first build takes a few minutes)
-```
-
-Linux and macOS:
-
-```bash
-bash scripts/build.sh            # dist/husk and dist/husk-gui
-```
-
-Other targets for the CLI (the GUI must be built on the target system):
-
-```bash
-GOOS=linux GOARCH=arm64 bash scripts/build.sh cli
-GOOS=darwin GOARCH=arm64 OUT=dist/macos bash scripts/build.sh cli
-GOOS=windows GOARCH=amd64 bash scripts/build.sh cli
-```
-
-Without the script, the equivalent `go` commands are:
-
-```bash
-# Windows
-go build -trimpath -ldflags "-s -w" -o dist/husk.exe ./cmd/husk
-go build -trimpath -ldflags "-s -w -H=windowsgui" -o dist/husk-gui.exe ./cmd/husk-gui
-
-# Linux / macOS
-go build -trimpath -ldflags "-s -w" -o dist/husk ./cmd/husk
-go build -trimpath -ldflags "-s -w" -o dist/husk-gui ./cmd/husk-gui
-```
-
-Linux and macOS packages with desktop entry / `.app` bundle (as in the release):
-
-```bash
-go install fyne.io/tools/cmd/fyne@v1.7.2
-fyne package --os linux --src cmd/husk-gui --release     # Husk.tar.xz
-fyne package --os darwin --src cmd/husk-gui --release    # Husk.app
-```
-
-`fyne package` also bumps `Build` in `cmd/husk-gui/FyneApp.toml`: revert that change before committing.
-Do not use it for Windows: the icon already comes from `cmd/husk-gui/rsrc_windows_*.syso`.
-
-### Version and icon
-
-The version is in `internal/version/version.go`, `cmd/husk-gui/FyneApp.toml` and
-`cmd/*/winres/winres.json` (`file_version`, `product_version`, `FileVersion`, `ProductVersion`).
-After changing them, or the icon, regenerate the assets and the Windows resources:
-
-```bash
-go run ./tools/svg2png assets/icon.svg assets/icon.png 256
-go run ./tools/svg2png assets/icon.svg assets/icon-48.png 48
-go run ./tools/svg2png assets/icon.svg assets/icon-32.png 32
-go run ./tools/svg2png assets/icon.svg assets/icon-16.png 16
-go run github.com/tc-hib/go-winres@v0.3.3 make --in cmd/husk/winres/winres.json --out cmd/husk/rsrc --arch amd64,arm64
-go run github.com/tc-hib/go-winres@v0.3.3 make --in cmd/husk-gui/winres/winres.json --out cmd/husk-gui/rsrc --arch amd64,arm64
-```
-
-A one-off version can also be passed at build time: `VERSION=0.2.0-dev bash scripts/build.sh`.
+Husk checks for updates at start and shows an **Update** button when a new version is out
+(it can be turned off in Settings).
 
 ## Usage
 
+Start Husk and press **Start scan**. The results are grouped by status: likely orphans, disposable
+files (logs, crash dumps), recently used, portable programs, shared folders. Select a row to see why
+it was listed, show it in its folder or copy its path. **Export report** writes the HTML and CSV files.
+
+The same executable works from a terminal: with options it prints the report instead of opening the window.
+
 ```bash
-dist/husk                         # scan, print the report to stdout (progress on stderr)
-dist/husk -v --show all           # every status, with match and notes
-dist/husk --report                # also write the HTML/CSV files and open the HTML page
-dist/husk --report --out report --no-open
-dist/husk --help                  # all options: --days, --min-mb, --all, --workers, ...
+husk --help                  # all options
+husk -v --show all           # every status, with match and notes
+husk --report                # also write the HTML/CSV files and open the HTML page
+husk --report --out report --no-open
 ```
 
-Report files (`--report`): each scan creates a `husk_<date>_<time>` folder inside `--out`
+On Windows the installer puts `husk.exe` in `%LOCALAPPDATA%\Husk`; use the full path or add that folder to PATH.
+
+Report files: each export creates a `husk_<date>_<time>` folder inside the report folder
 (default: the system temp folder) with `husk_report.html`, `husk_report.csv`, `husk_programs.csv`,
 `husk_path.csv` and `husk_suggestions.toml`.
-`husk-gui` always writes them and shows the same text as the CLI in its log.
-
-## Contributing
-
-Missing a program? Report it with the [Add a program](https://github.com/goodmagma/husk/issues/new?template=new-program.yml)
-form, or add it to the dictionary yourself: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Local configuration
 
-- `dictionary/{windows,linux,darwin}.toml`: built-in dictionary, embedded in the executables.
+- `dictionary/{windows,linux,darwin}.toml`: built-in dictionary, embedded in the executable.
   `paths` can list folders and files (wildcards allowed); files matching one pattern are reported as
   one row, and `kind = "logs"` or `"dump"` files are listed as disposable even if the program is installed.
   Loose `.log`, `.dmp`, `.hprof`, `.tmp` files and files over 100 MB in the profile folder are listed too.
 - `apps.user.toml`, `ignore.txt`: personal entries and exclusions, read from the executable folder and from
   `%APPDATA%\husk` (Windows), `~/.config/husk` (Linux), `~/Library/Application Support/husk` (macOS).
-  Not tracked in the repository.
+  Settings, "Personal dictionary", opens that folder. Not tracked in the repository.
 
-## Checks
+## Contributing
+
+Missing a program? Report it with the [Add a program](https://github.com/goodmagma/husk/issues/new?template=new-program.yml)
+form (also from the detail panel in the app), or add it to the dictionary yourself: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Build
+
+Husk is a Rust workspace with a [Tauri 2](https://tauri.app) window (React, TypeScript, Vite):
+
+| Path | What |
+|---|---|
+| `crates/husk-core` | the scan: dictionaries, program sources per system, classification, reports |
+| `crates/husk-cli` | the command line |
+| `src-tauri` | the app: one `husk` executable, window or command line |
+| `src` | the window (React) |
+| `dictionary` | built-in dictionaries |
+
+Requirements: [Rust](https://rustup.rs) (stable), [Node.js](https://nodejs.org) 22+, and the
+[Tauri prerequisites](https://tauri.app/start/prerequisites/) for your system (WebView2 on Windows; on Debian/Ubuntu
+`libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev`).
 
 ```bash
-gofmt -l .
-go vet ./...
-go test ./...
-
-# other systems: the GUI needs CGO, so it can only be checked on the target system
-GOOS=linux go vet ./dictionary ./internal/... ./cmd/husk
-GOOS=darwin go vet ./dictionary ./internal/... ./cmd/husk
+git clone https://github.com/goodmagma/husk.git
+cd husk
+npm install
+npm run tauri dev            # run with live reload
+npm run tauri build          # installer in target/release/bundle
 ```
+
+Checks (the same as CI):
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+The version is in `Cargo.toml` (workspace), `src-tauri/tauri.conf.json` and `package.json`.
 
 ## Release
 
 GitHub Actions (`.github/workflows`):
 
-- `ci.yml`: on every push to `main` and pull request, `gofmt`, `go vet`, `go test` and build on Windows, Linux, macOS.
-- `release.yml`: on a `v*` tag, builds and publishes a GitHub release:
-  - `husk_<version>_<os>_<arch>`: CLI for Windows, Linux and macOS (amd64, arm64);
-  - `husk-gui_<version>_<os>_<arch>`: GUI for Windows amd64 (`.exe` with icon, built with
-    `scripts/build.sh`), Linux amd64/arm64 (`.tar.xz` with desktop entry) and macOS amd64/arm64 (`.app`),
-    both packaged with `fyne package`;
-  - `SHA256SUMS.txt`.
-
-  The version comes from the tag. A manual run (Actions → Release → Run workflow) builds the packages
-  without publishing them.
+- `ci.yml`: on every push to `main` and pull request, format, clippy and tests on Windows, Linux and macOS.
+- `release.yml`: on a `v*` tag, builds and publishes a GitHub release with the Windows installer,
+  the Linux `.deb` and `.AppImage`, the macOS `.dmg`, and the signed files of the updater (`latest.json`).
+  The release text comes from `docs/release-notes/<tag>.md`. A manual run (Actions, Release, Run workflow)
+  without a tag only builds.
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+git tag -a --cleanup=verbatim v0.2.0 -F docs/release-notes/v0.2.0.md
+git push origin v0.2.0
 ```
 
-## Disclaimer
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party libraries: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 This software is provided "as is", without warranty of any kind, express or implied. Use it at your own
 risk. The authors are not liable for any claim, damage or data loss arising from its use, including

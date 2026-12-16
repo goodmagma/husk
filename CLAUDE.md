@@ -8,98 +8,80 @@ Nome precedente: Ghostdir. **Nome scelto: Husk** (comando `husk`).
 ## Regole di lavoro
 
 - Nei commit **mai** `Co-Authored-By: Claude` né altre righe di attribuzione.
-- Commit e push **solo quando l'utente lo chiede** (primo commit Go: `15cba54`, 17/09/2026).
+- Commit e push **solo quando l'utente lo chiede**.
 - Branch: si lavora su `main` (niente `develop`, decisione del 17/09/2026); le versioni sono i tag `v*`.
   Per modifiche corpose: branch brevi con pull request verso `main` (la CI gira sulle PR).
 - Il PoC Python (`poc/`) resta solo libreria standard (3.11+) e legge `dictionary/windows.toml`.
-- I dizionari TOML sono condivisi da PoC e versione Go: stesso formato.
-- Sorgenti Go con fine riga LF (`.gitattributes`); controllare con `gofmt -l .`.
+- I dizionari TOML sono condivisi da PoC e versione Rust: stesso formato.
+- Sorgenti con fine riga LF (`.gitattributes`); controllare con `cargo fmt --all -- --check` e clippy `-D warnings`.
 - **Lingua del programma: inglese** (decisione del 17/09/2026) per codice, commenti, CLI, GUI, report,
   log, dizionari TOML e README. Nessuna traduzione per ora (i18n rimandata). Eccezioni: il PoC in
   `poc/` resta in italiano; questo file e la conversazione con l'utente restano in italiano.
 
-## Stato (17/09/2026)
+## Stato (16/12/2026)
 
-Fase: **riscrittura in Go** (iniziata il 17/09/2026) dopo il PoC Python validato sul PC dell'utente.
-Obiettivo: multipiattaforma (Windows, Linux, macOS), riga di comando e interfaccia grafica.
+Fase: **0.2.0, riscrittura in Rust** (branch `rust`, da unire a `main` con una PR) con la stessa tecnologia
+di screencup e photocoop: workspace Cargo (edition 2024), Tauri 2, React 19, TypeScript, Vite.
+La versione Go (0.1.x) resta solo nella storia di `main` (tag `v0.1.0`, `v0.1.1`); il codice Go è stato
+rimosso dal branch `rust` dopo la verifica di parità.
 
-Scelte dell'utente:
-- **due eseguibili**: `husk` (CLI, Go puro, niente CGO) e `husk-gui` (Fyne, serve un compilatore C);
-- **Fyne** per la grafica; prima release: la GUI esegue la scansione e apre il report HTML nel
-  **browser predefinito** (Fyne non mostra HTML). Grafici non prioritari;
-- PoC spostato in `poc/` come riferimento finché la versione Go non lo sostituisce.
+Scelte dell'utente (16/12/2026):
+- **un solo eseguibile `husk`**: senza argomenti apre la finestra, con argomenti è la CLI (su Windows
+  `AttachConsole(ATTACH_PARENT_PROCESS)`, perché la release è un'app GUI);
+- aggiornamenti come photocoop: controllo all'avvio, evento `update-available`, bottone "Update" nella barra;
+- grafica professionale sul modello di photocoop, **senza galline**; accento arancione del logo (`#c2410c`);
+- pacchetti: Windows NSIS, Linux `.deb` e `.AppImage`, macOS `.app`/`.dmg`;
+- badge nel README (CI, release, download, licenza); licenza MIT (`LICENSE`).
 
-Ambiente dell'utente: Go 1.27.1 e GCC 16.1 WinLibs (`BrechtSanders.WinLibs.POSIX.UCRT`), entrambi
-con winget. Fyne v2.8.1 nel go.mod. Setup e comandi sono nel `README.md` (stile: pochi comandi, poche righe).
+Parità verificata sul PC dell'utente (16/12/2026): `husk -v --show all --all` identico riga per riga alla CLI
+Go (620 righe, 308 cartelle); file CSV/HTML uguali salvo dimensioni di cartelle che cambiano durante la
+scansione. Tempo: ~12 s release (Go ~32 s). La finestra compila e si avvia ma **non è ancora stata provata**.
 
-Comportamento (richiesto dall'utente il 17/09/2026): la CLI di default stampa il report completo come un
-normale comando (sezioni per stato; `--show` sceglie gli stati elencati, default orphan,suspect,portable,shared;
-gli altri stati compaiono solo come riga di riepilogo); i file HTML/CSV solo con `--report`, in
-una cartella `husk_<data>_<ora>` dentro `%TEMP%` di default. La GUI scrive sempre i file (default uguale, preferenza
-`reportDir`) e nel registro mostra lo stesso testo della CLI.
+Ambiente: Rust 1.99.1 (`/c/Users/Denis/.cargo/bin`, da aggiungere al PATH nella shell Bash di Claude Code),
+Node 24, target `x86_64-unknown-linux-gnu` e `aarch64-apple-darwin` installati per
+`cargo clippy -p husk-core -p husk-cli --target ...` (la parte Tauri non si controlla in cross).
 
-Stato Go: CLI completa per Windows e verificata sul PC (stessa classificazione del PoC su 285 cartelle,
-~10 s); Linux e macOS compilano (`GOOS=linux|darwin go vet ./...`) ma non sono ancora provati.
-GUI compilata (prima build ~7 minuti, eseguibile ~43 MB), si avvia; non ancora provata dall'utente.
-`GOOS=linux|darwin go vet` funziona solo escludendo `cmd/husk-gui` (serve CGO).
+Comportamento della CLI (invariato dal 17/09/2026): stampa il report completo (sezioni per stato; `--show`
+sceglie gli stati, default orphan,suspect,portable,shared; gli altri solo come riepilogo); file HTML/CSV solo
+con `--report`, in `husk_<data>_<ora>` dentro la cartella temporanea di default. La finestra mostra i risultati
+in tabella e scrive i file con "Export report" (cartella dalle impostazioni, `reportDir`).
 
 Verifica disponibilità del nome Husk (fatta il 17/09/2026):
 - liberi: winget, Homebrew (formula e cask), Snap, Flathub;
-- Go: nessun conflitto, il modulo sarà `github.com/<account>/husk`;
 - AUR occupato da un vecchio front-end iptables → usare `husk-bin` o `husk-scanner`;
-- PyPI, crates.io e npm occupati: non importa, la versione finale è Go.
+- PyPI, crates.io e npm occupati (crates.io: il crate pubblicato non serve).
 
 ### File
 
 | Percorso | Cosa |
 |---|---|
-| `cmd/husk/` | CLI: stampa il report su stdout (avanzamento su stderr); `--report` scrive e apre i file; `--show`, `-v`, `--days`, `--min-mb`, `--all`, `--out`, `--no-open`, `--workers`, `--version` |
-| `cmd/husk-gui/` | GUI Fyne (`FyneApp.toml`: ID `io.github.goodmagma.husk`) |
-| `dictionary/` | `windows.toml` (ex `apps.toml`), `linux.toml`, `darwin.toml` incorporati con `go:embed`; caricamento, unione con le voci utente, rilevamento |
-| `internal/model` | tipi comuni: `Evidence`, `Result`, stati, `PathIssue` |
-| `internal/pathutil` | `Expand` (`%VAR%`, `$VAR`, `~`), `Key` (minuscole su Windows e macOS), `Unexpand` |
-| `internal/match` | confronto per nome (porting di `Matcher`) |
-| `internal/platform` | per sistema: radici, fonti dei programmi, PATH, esclusioni, `OpenURL` (`windows.go`, `linux.go`, `darwin.go`, `unix.go`) |
-| `internal/scanner` | scansione parallela, classificazione, controllo del PATH (`pathcheck.go`) |
-| `internal/version` | versione del programma (0.1.1), da allineare con `cmd/husk-gui/FyneApp.toml`; sovrascrivibile con `-ldflags -X .../internal/version.Version=...` |
-| `assets/` | `icon.svg` (logo: cartella vuota con lente su quadrato arancione; icona della finestra via `go:embed`, logo del README), `icon.png` 256 px per `fyne package` (`FyneApp.toml`). Il renderer SVG di Fyne ignora `rx` sui `rect` e non scala bene gli spessori: disegnare con `path` e rigenerare il PNG con `go run ./tools/svg2png assets/icon.svg assets/icon.png 256` |
-| `scripts/build.sh` | compilazione di CLI e GUI (vedi Comandi) |
-| `tools/svg2png` | converte l'SVG in PNG (disegna a 256 px e ridimensiona) |
-| `.github/workflows/` | `ci.yml` (gofmt, vet, test, build sui 3 sistemi), `release.yml` (tag `v*`: CLI per 6 target senza CGO, GUI con `fyne package` su runner nativi, macOS amd64 cross su Apple silicon, pubblicazione con `softprops/action-gh-release`; avvio manuale = solo artefatti) |
-| `.github/scripts/version.sh` | versione dal tag (`v1.2.3` → `1.2.3`, manuale → `<versione>-dev.<commit>`), scritta in `internal/version/version.go` solo nel runner |
-| `CONTRIBUTING.md` | guida per chi aggiunge programmi al dizionario: formato di `[[app]]`/`[[shared]]`, `category`, `kind`, stile dei percorsi, prova locale con `apps.user.toml` |
-| `.github/ISSUE_TEMPLATE/` | `new-program.yml` (modulo "Add a program to the dictionary", etichetta `dictionary`), `config.yml` |
-| `.github/pull_request_template.md` | lista di controlli per PR su dizionario e codice |
-| `docs/images/` | immagini del README (`husk-gui.png`: screenshot della GUI, nome utente oscurato) |
-| `internal/report` | HTML (`template.html` incorporato), CSV, suggerimenti; `text.go`: report testuale (`WriteText`) usato da CLI e registro della GUI |
-| `poc/` | PoC Python: `husk.py`, `ignore.txt`, `apps.user.toml`; solo locale, escluso dal repository (`.gitignore`) |
-| `dist/` | eseguibili compilati (non va nel repository) |
-| `report/` | output delle scansioni (non va nel repository) |
+| `Cargo.toml` | workspace (`crates/*`, `src-tauri`), versione 0.2.0 |
+| `crates/husk-core` | motore: `model`, `pathutil`, `wildcard`, `matcher`, `dictionary` (TOML incorporati con `include_str!`), `platform/` (`windows.rs`, `unix.rs`, `linux.rs`, `macos.rs`), `scanner/` (`mod.rs`, `files.rs`, `pathcheck.rs`), `report/` (`template.html`, `text.rs`); test in `tests/dictionaries.rs` |
+| `crates/husk-cli` | libreria `husk_cli::run(args) -> i32` (clap): `--show`, `-v`, `--days`, `--min-mb`, `--all`, `--report`, `--out`, `--no-open`, `--workers`, `--version` |
+| `src-tauri` | app `husk` (lib `husk_lib`): `main.rs` (CLI o finestra), `lib.rs` (comandi: impostazioni, `start_scan`/`cancel_scan` con evento `scan-progress`, `export_report`, `open_path`/`reveal_path` solo per percorsi del report, `pick_folder`, `open_config_dir`, `folders`), `settings.rs` (`%APPDATA%\husk\settings.json`), `updater.rs`, `about.rs` |
+| `src` | finestra React: `App.tsx`, `api.ts`, `format.ts`, `theme.ts`, `ui.tsx`, `styles.css`, `screens/` (Start, ScanOptions, Scanning, Findings, Detail, PathView, Programs, About, Settings) |
+| `dictionary/` | `windows.toml`, `linux.toml`, `darwin.toml` |
+| `app-icon.svg`, `public/app-icon.svg` | logo; icone in `src-tauri/icons` generate con `npx tauri icon app-icon.svg -o src-tauri/icons` (tolte android, ios e Square*) |
+| `scripts/collect-licenses.mjs` | licenze di terze parti in `src-tauri/binaries/licenses` (`npm run build:licenses`) |
+| `.github/workflows/` | `ci.yml` (fmt, clippy `-D warnings`, test su 3 sistemi), `release.yml` (tag `v*`: `tauri-apps/tauri-action@v1`, note da `docs/release-notes/<tag>.md`, `latest.json` dell'updater) |
+| `docs/release-notes/` | testo delle release (`v0.2.0.md`) |
+| `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | flusso per i contributori del dizionario |
+| `docs/images/husk-gui.png` | screenshot della **vecchia** GUI Fyne: da sostituire |
+| `poc/` | PoC Python, solo locale (`.gitignore`) |
 
-File personali della versione Go (`dictionary.UserDirs()`): `apps.user.toml` e `ignore.txt` accanto
-all'eseguibile e in `os.UserConfigDir()/husk` (Windows: `%APPDATA%\husk`). Per le prove c'è una copia
-di `poc/apps.user.toml` in `dist/`.
+File personali (`dictionary::user_dirs()`): `apps.user.toml` e `ignore.txt` accanto all'eseguibile e in
+`config_dir()` (Windows: `%APPDATA%\husk`).
 
-Comandi (istruzioni complete per l'utente nel README, sezione Build):
-- compilazione: `bash scripts/build.sh [cli|gui|all]` (Git Bash; da PowerShell usare
-  `"C:\Program Files\Git\bin\bash.exe"`, perché `bash` in System32 è WSL). Variabili: `GOOS`, `GOARCH`,
-  `VERSION`, `OUT`, `WINRES=1`. Lo usano anche `ci.yml` e `release.yml`;
-- la shell Bash di Claude Code può avere un PATH vecchio: aggiungere `/c/Program Files/Go/bin` e la cartella
-  `mingw64/bin` di WinLibs (in `%LOCALAPPDATA%\Microsoft\WinGet\Packages\BrechtSanders.WinLibs...`);
-- uso: `dist\husk.exe` (testo) o `dist\husk.exe --report`;
-- PoC: `py poc/husk.py --out report`.
+Comandi:
+- `npm install`, `npm run tauri dev`, `npm run tauri build` (in locale senza firma: `npx tauri build --no-bundle`);
+- controlli: `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`,
+  `cargo test --workspace`; per compilare `src-tauri` servono prima `npm run build` e `npm run build:licenses`;
+- CLI: `target/release/husk.exe -v --show all`.
 
-Risorse Windows (icona nel file .exe e dettagli del file, dal 17/09/2026): `cmd/husk/winres/winres.json` e
-`cmd/husk-gui/winres/winres.json` → `rsrc_windows_{amd64,arm64}.syso` (nel repository, generati con
-`go run github.com/tc-hib/go-winres@v0.3.3 make ...`). La GUI **non** ha il manifest: MinGW ne aggiunge
-uno suo quando collega con CGO e due manifest fanno fallire il link ("multiple non-default manifests").
-`build.sh` rigenera i .syso se `VERSION` è diversa dal codice o con `WINRES=1` (release). `go-winres` va
-compilato per l'host (`GOOS=$(go env GOHOSTOS)`): il primo tag `v0.1.1` è fallito nel job CLI su Linux
-con "exec format error" perché ereditava `GOOS=windows` (corretto il 17/09/2026, verificato in Docker). In release la GUI
-Windows si compila con `build.sh` e non più con `fyne package` (avrebbe creato un secondo .syso).
-Icone: `assets/icon.png` (256) e `icon-48/32/16.png`.
-Versione attuale **0.1.1**, pubblicata il 18/09/2026 (tag su `8e5cac6`; 0.1.0 è il tag su `f8e4f36`): va aggiornata in
-`internal/version/version.go`, `cmd/husk-gui/FyneApp.toml`, i due `winres.json` e il README.
+Versione: **0.2.0** in `Cargo.toml`, `src-tauri/tauri.conf.json`, `package.json`.
+Updater: chiave creata dall'utente il 16/12/2026 (`~/.tauri/husk.key`, come photocoop e screencup); la pubblica
+è in `tauri.conf.json`, la privata e la password sono i segreti GitHub `TAURI_SIGNING_PRIVATE_KEY` e
+`TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 
 Fonti per sistema:
 - Windows: registro, menu Start, Store (`Get-AppxPackage`), processi (Toolhelp32), **driver** (0.1.1:
@@ -167,10 +149,10 @@ e `kind` validi (elenchi nel test e in CONTRIBUTING.md: aggiornarli insieme), `[
 `detect`, `[[shared]]` con `used_by` e senza `detect`, stile dei percorsi per sistema (Windows: variabile `%...%` e `\`;
 Linux/macOS: `~/`, `/` o `$VAR`), nessun nome utente, caratteri jolly validi, nomi unici.
 
-Test: `internal/scanner/pathcheck_test.go` (`CheckPath`, `Dictionary.Owner`). Sezione in fondo al report
+Test: `crates/husk-core/src/scanner/pathcheck.rs` (`check_path`, `owner`). Sezione in fondo al report
 HTML, file `husk_path.csv`, elenco in console.
 
-Scansione dei file (0.1.1, `internal/scanner/files.go`, test in `files_test.go`):
+Scansione dei file (0.1.1, `crates/husk-core/src/scanner/files.rs`, con i test):
 - le `paths` del dizionario possono indicare file con caratteri jolly (`Dictionary.ResolveFiles`); i file di
   uno stesso schema sono **una riga** (`Result.Type = "files"`, `Path` = schema, `Files` = quanti);
 - nuovo stato `disposable` ("Disposable files (logs, crash dumps)") per `kind = "logs"` o `"dump"` (nuovo tipo
@@ -219,11 +201,11 @@ Da tenere:
   `Prisma`, `configstore`, `chrome-devtools-mcp`) sono nella voce Node.js; `Roaming\fyne` e
   `Local\fyne` (dati delle app Fyne, compreso husk-gui) sono una voce `[[shared]]`.
 
-Output Go (richiesta dell'utente, 17/09/2026): ogni scansione crea `husk_<data>_<ora>` (suffisso `_2`, `_3`
+Output (richiesta dell'utente, 17/09/2026): ogni scansione crea `husk_<data>_<ora>` (suffisso `_2`, `_3`
 se esiste già) dentro la cartella scelta (default: cartella temporanea di sistema, `report.DefaultDir()`) con
 `husk_report.html/csv` (CSV con virgola), `husk_programs.csv`, `husk_path.csv`, `husk_suggestions.toml`.
 La GUI sostituisce la vecchia preferenza `%TEMP%\husk` con il nuovo default. Il PoC usa ancora i nomi italiani (`husk_programmi_*`, `husk_suggerimenti_*`).
-Stati nella versione Go: `orphan`, `suspect`, `portable`, `shared` (etichetta "Shared folder", non più
+Stati (Go e Rust): `orphan`, `suspect`, `portable`, `shared` (etichetta "Shared folder", non più
 "Shared cache": le voci `[[shared]]` sono anche modelli e programmi, es. `.local\bin`), `associated`, `ignored`
 (nel PoC e più sotto in questo file: orfano, sospetto, portabile, condivisa, associato, ignorato).
 Ultimo report (17/09/2026, Go e PoC uguali): 59 probabili orfani (4,8 GB) e 19 cache condivise (4,5 GB);
@@ -234,26 +216,14 @@ Dopo che l'utente ha pulito il PATH (17/09/2026): 0 voci da rivedere; `.local\bi
 
 ## Prossimi passi
 
-Fatti: rinomina in Husk, repository https://github.com/goodmagma/husk (branch `main`),
-revisione degli orfani (17/09/2026), scheletro Go con CLI Windows verificata.
+Release pubblicate (versione Go): 0.1.0 (17/09/2026, tag su `f8e4f36`) e 0.1.1 (18/09/2026, tag su `8e5cac6`).
 
-1. Provare `husk-gui` con l'utente.
-2. Test automatici (`go test ./...`): ci sono solo `CheckPath` e `Dictionary.Owner`; mancano matcher, dizionario (unione delle voci),
-   pathutil, classificazione.
-3. Provare Linux e macOS (macchine reali o CI) e ampliare `linux.toml` e `darwin.toml`.
-4. Pipeline GitHub Actions funzionanti. **Release 0.1.0 pubblicata il 17/09/2026**
-   (https://github.com/goodmagma/husk/releases/tag/v0.1.0, tag su `f8e4f36`): CLI per Windows/Linux/macOS
-   amd64+arm64 (~1,3 MB), GUI Windows amd64, Linux amd64/arm64 (`.tar.xz`), macOS amd64/arm64 (`.app` zip,
-   ~12 MB), `SHA256SUMS.txt`. Linux richiede anche `libwayland-dev libxkbcommon-dev wayland-protocols`
-   (GLFW 3.4); per riprodurre la CI Linux c'è Docker Desktop (`golang:1.27`). `fyne package` (fyne.io/tools
-   v1.7.2) non accetta `-ldflags`, crea `cmd/husk-gui/Husk.exe` e incrementa `Build` in `FyneApp.toml`
-   (in locale annullare la modifica). Le API GitHub senza token hanno un limite di 60 richieste/ora:
-   monitorare con intervalli lunghi. `softprops/action-gh-release` v3 carica in parallelo e al secondo tag
-   `v0.1.1` è fallito con "Error creating asset temp dir" lasciando la release in **bozza** senza un file:
-   ora `preserve_order: true` (caricamento sequenziale). **Release 0.1.1 pubblicata il 18/09/2026**
-   (https://github.com/goodmagma/husk/releases/tag/v0.1.1, tag su `8e5cac6`, 12 file come la 0.1.0). Le bozze non compaiono nelle API senza token. Da fare: provare i pacchetti su Linux e macOS reali; firma del
-   codice (Windows SmartScreen, macOS Gatekeeper) non ancora presente.
-5. Residui come file: **fatto per la 0.1.1** (vedi "Scansione dei file"); mancano i `.plist` di macOS
-   (`~/Library/Preferences` contiene soprattutto file) e i file sciolti fuori dal profilo.
-6. Nuove fonti di programmi installati: winget, Scoop, Chocolatey.
-7. Dopo la prima release: tabella dei risultati dentro la GUI, eventuali grafici.
+1. Provare la finestra della 0.2.0 con l'utente (scansione, filtri, dettaglio, export, tema, impostazioni)
+   e la CLI dal terminale (PowerShell e cmd: output con `AttachConsole`).
+2. PR `rust` → `main`, poi tag `v0.2.0`.
+3. Nuovo screenshot in `docs/images/` per il README.
+4. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` e `darwin.toml`.
+5. Più test: classificazione (`scanner`), unione delle voci del dizionario.
+6. Residui come file: mancano i `.plist` di macOS e i file sciolti fuori dal profilo.
+7. Nuove fonti di programmi installati: winget, Scoop, Chocolatey.
+8. Firma del codice (Windows SmartScreen, macOS Gatekeeper) non ancora presente.

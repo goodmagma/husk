@@ -1,162 +1,99 @@
+# Builds Husk for Windows, Linux and macOS, as PhotoCoop and Screencup do.
+# - A version tag (`git tag -a --cleanup=verbatim v0.2.0 -F docs/release-notes/v0.2.0.md && git push origin v0.2.0`)
+#   builds all three and publishes them as a GitHub Release, with the signed updater files and latest.json.
+# - From the Actions tab ("Run workflow") it builds by hand: with a tag it releases that tag,
+#   without one it only keeps the bundles as workflow artifacts, to test a build.
 name: Release
 
-# A tag like v0.1.0 builds every package and publishes a GitHub release.
-# A manual run builds the packages only (downloadable from the run page).
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build and release (e.g. v0.2.0); empty builds only"
+        required: false
 
 permissions:
-  contents: read
-
-env:
-  FYNE_TOOL: fyne.io/tools/cmd/fyne@v1.7.2
+  contents: write
 
 jobs:
-  cli:
-    name: CLI (all systems)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version: stable
-
-      - name: Version
-        run: echo "VERSION=$(bash .github/scripts/version.sh)" >> "$GITHUB_ENV"
-
-      - name: Build
-        env:
-          WINRES: "1"
-        run: |
-          mkdir -p out
-          for target in windows/amd64 windows/arm64 linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
-            os="${target%/*}"; arch="${target#*/}"
-            name="husk_${VERSION}_${os/darwin/macos}_${arch}"
-            GOOS="$os" GOARCH="$arch" OUT="build/$name" bash scripts/build.sh cli
-            cp README.md "build/$name/"
-            if [ "$os" = windows ]; then
-              (cd build && zip -qr "../out/$name.zip" "$name")
-            else
-              tar -czf "out/$name.tar.gz" -C build "$name"
-            fi
-          done
-          ls -l out
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: cli
-          path: out/*
-
-  gui:
-    name: GUI (${{ matrix.name }})
+  build:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: windows_amd64
-            runner: windows-latest
-            os: windows
-          - name: linux_amd64
-            runner: ubuntu-latest
-            os: linux
-          - name: linux_arm64
-            runner: ubuntu-24.04-arm
-            os: linux
-          - name: macos_arm64
-            runner: macos-latest
-            os: darwin
-          - name: macos_amd64
-            runner: macos-latest
-            os: darwin
-            goarch: amd64 # cross-compiled on Apple silicon
-    runs-on: ${{ matrix.runner }}
-    defaults:
-      run:
-        shell: bash
+          - os: windows-latest
+            bundles: nsis
+          - os: ubuntu-24.04
+            bundles: deb,appimage
+          - os: macos-latest
+            bundles: app,dmg
+    runs-on: ${{ matrix.os }}
+    env:
+      # Empty unless a tag is being released: tauri-action then only builds.
+      TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name || '') }}
     steps:
       - uses: actions/checkout@v7
-
-      - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          ref: ${{ inputs.tag || github.ref }}
 
-      - name: Install GUI dependencies (Linux)
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Linux build dependencies
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols
-
-      - name: Install C compiler (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
         run: |
-          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) {
-            choco install mingw -y --no-progress
-            "C:\ProgramData\mingw64\mingw64\bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
-          }
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev librsvg2-dev patchelf
 
-      - name: Install fyne tool
-        if: matrix.os != 'windows'
-        run: go install "$FYNE_TOOL"
+      - run: npm ci
 
-      - name: Version
-        run: echo "VERSION=$(bash .github/scripts/version.sh)" >> "$GITHUB_ENV"
+      # Release text: docs/release-notes/<tag>.md (what changed), then the install notes.
+      - name: Release notes
+        if: env.TAG != ''
+        shell: bash
+        run: |
+          notes="docs/release-notes/$TAG.md"
+          {
+            echo "RELEASE_BODY<<__NOTES__"
+            if [ -f "$notes" ]; then cat "$notes"; echo; else echo "::warning::$notes not found" >&2; fi
+            cat <<'NOTES'
+          ## Install
 
-      - name: Package
+          **Windows**: download `Husk_*_x64-setup.exe` and run it. No administrator rights needed. SmartScreen may warn that the app is not recognised, because the installer is not signed yet: choose "More info", then "Run anyway".
+
+          **Linux**: the `.AppImage` runs on most distributions (`chmod +x`, then start it); the `.deb` is for Debian and Ubuntu and installs the `husk` command.
+
+          **macOS** (Apple silicon): open the `.dmg` and drag Husk to Applications. The app is not notarised yet: the first time macOS refuses to open it; then choose "Open Anyway" in System Settings, Privacy & Security.
+
+          **Command line**: the same program prints the report in a terminal when started with options, e.g. `husk --help` or `husk -v --show all`.
+          NOTES
+            echo "__NOTES__"
+          } >> "$GITHUB_ENV"
+
+      # beforeBuildCommand builds the window and collects the licences.
+      # The updater files are signed with the key pair made by `tauri signer generate`: the
+      # public key is in tauri.conf.json, the private one is a repository secret.
+      - uses: tauri-apps/tauri-action@v1
         env:
-          CGO_ENABLED: "1"
-          GOARCH: ${{ matrix.goarch }}
-          WINRES: "1"
-        run: |
-          [ -n "$GOARCH" ] || unset GOARCH
-          mkdir -p out
-          name="husk-gui_${VERSION}_${{ matrix.name }}"
-          # Windows: plain build (icon and version come from the .syso resources);
-          # Linux and macOS: fyne package, for the desktop entry and the .app bundle
-          [ "${{ matrix.os }}" = windows ] ||
-            fyne package --os "${{ matrix.os }}" --src cmd/husk-gui --release --app-version "${VERSION%%-*}"
-          case "${{ matrix.os }}" in
-            windows)
-              OUT="build/$name" bash scripts/build.sh gui
-              cp README.md "build/$name/"
-              (cd build && 7z a -tzip "../out/$name.zip" "$name" > /dev/null)
-              ;;
-            linux)
-              mv "$(find . -maxdepth 3 -name 'Husk.tar.xz' | head -1)" "out/$name.tar.xz"
-              ;;
-            darwin)
-              app="$(find . -maxdepth 3 -name 'Husk.app' -type d | head -1)"
-              ditto -c -k --keepParent "$app" "out/$name.zip"
-              ;;
-          esac
-          ls -l out
-
-      - uses: actions/upload-artifact@v7
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          name: gui-${{ matrix.name }}
-          path: out/*
-
-  publish:
-    name: Publish release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [cli, gui]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          path: out
-          merge-multiple: true
-
-      - name: Checksums
-        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-
-      - uses: softprops/action-gh-release@v3
-        with:
-          files: out/*
-          # one upload at a time: parallel uploads failed with "Error creating asset temp dir"
-          preserve_order: true
-          generate_release_notes: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          args: --bundles ${{ matrix.bundles }}
+          tagName: ${{ env.TAG }}
+          releaseName: Husk ${{ env.TAG }}
+          releaseBody: ${{ env.RELEASE_BODY }}
+          releaseDraft: false
+          # Not a pre-release: the updater follows releases/latest, which skips pre-releases.
+          prerelease: false
+          uploadUpdaterJson: true
+          # Builds without a release keep their bundles as workflow artifacts.
+          uploadWorkflowArtifacts: ${{ env.TAG == '' }}

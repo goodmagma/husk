@@ -1,14 +1,12 @@
+# Build output
+/target
+/dist/
+node_modules/
+src-tauri/gen/
+src-tauri/binaries/
+
 # Scan output
 /report/
-
-# Go build output
-/dist/
-/husk.exe
-/husk-gui.exe
-/husk
-/husk-gui
-*.test
-*.out
 
 # Python prototype (local reference only)
 /poc/
