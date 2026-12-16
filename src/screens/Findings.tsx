@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, CircleAlert, ExternalLink, FileText, Folder, FolderOpen, Search, TriangleAlert } from "lucide-react";
 import { STATUSES, api, type Files, type Finding, type Report, type Status } from "../api";
-import { STATUS_HINT, STATUS_TITLE, bytes, date, dateTime, int, kindLabel, plural } from "../format";
+import { STATUS_HINT, STATUS_SHORT, STATUS_TITLE, bytes, date, dateTime, int, kindLabel, plural } from "../format";
+import { PathText } from "../ui";
 import { Detail } from "./Detail";
 
 /** The statuses shown at first: the ones worth a look. */
@@ -198,12 +199,12 @@ export function Findings(props: { report: Report; files: Files | null; notify: (
                     onClick={() => setSelected(r)}
                   >
                     <td>
-                      <span className={`tag s-${r.status}`}>{STATUS_TITLE[r.status]}</span>
+                      <span className={`tag s-${r.status}`}>{STATUS_SHORT[r.status]}</span>
                     </td>
                     <td className="path-cell">
                       <span className="path-line">
                         {r.type === "files" ? <FileText size={14} className="ic muted" /> : <Folder size={14} className="ic muted" />}
-                        <span className="path-text">{r.path}</span>
+                        <span className="path-text"><PathText path={r.path} /></span>
                       </span>
                       <span className="small muted">
                         {r.area}

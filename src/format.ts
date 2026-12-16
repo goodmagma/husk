@@ -48,6 +48,17 @@ export const STATUS_TITLE: Record<Status, string> = {
   ignored: "System",
 };
 
+/** One word per status, for the tags in the tables. */
+export const STATUS_SHORT: Record<Status, string> = {
+  orphan: "Orphan",
+  disposable: "Disposable",
+  suspect: "Recent",
+  portable: "Portable",
+  shared: "Shared",
+  associated: "Associated",
+  ignored: "System",
+};
+
 export const STATUS_HINT: Record<Status, string> = {
   orphan: "No installed program uses it: a leftover of an uninstalled program.",
   disposable: "Logs and crash dumps: they can be deleted even while the program is installed.",

@@ -1,5 +1,5 @@
 /** Small pieces shared by the screens. */
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Status } from "./api";
 import { STATUS_LABEL } from "./format";
 
@@ -9,6 +9,21 @@ export function Logo({ size = 26 }: { size?: number }) {
 
 export function StatusTag({ status, short }: { status: Status; short?: string }) {
   return <span className={`tag s-${status}`}>{short ?? STATUS_LABEL[status]}</span>;
+}
+
+/** A path that wraps after its separators rather than inside a name; copying it gives the plain path. */
+export function PathText({ path }: { path: string }) {
+  const parts = path.split(/(?<=[\\/])/);
+  return (
+    <>
+      {parts.map((p, i) => (
+        <Fragment key={i}>
+          {i > 0 && <wbr />}
+          {p}
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 /** A message that goes away by itself. */

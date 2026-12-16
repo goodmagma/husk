@@ -66,7 +66,7 @@ Verifica disponibilità del nome Husk (fatta il 17/09/2026):
 | `.github/workflows/` | `ci.yml` (fmt, clippy `-D warnings`, test su 3 sistemi), `release.yml` (tag `v*`: `tauri-apps/tauri-action@v1`, note da `docs/release-notes/<tag>.md`, `latest.json` dell'updater) |
 | `docs/release-notes/` | testo delle release (`v0.2.0.md`) |
 | `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | flusso per i contributori del dizionario |
-| `docs/images/husk-gui.png` | screenshot della **vecchia** GUI Fyne: da sostituire |
+| `docs/images/husk.png` | screenshot del README: finestra in Vite con una scansione vera (nome utente sostituito da `user`) e il backend simulato da `mockIPC`, catturata con Edge headless (1240×820, scala 1,5) |
 | `poc/` | PoC Python, solo locale (`.gitignore`) |
 
 File personali (`dictionary::user_dirs()`): `apps.user.toml` e `ignore.txt` accanto all'eseguibile e in
@@ -220,10 +220,9 @@ Release pubblicate (versione Go): 0.1.0 (17/09/2026, tag su `f8e4f36`) e 0.1.1 (
 
 1. Provare la finestra della 0.2.0 con l'utente (scansione, filtri, dettaglio, export, tema, impostazioni)
    e la CLI dal terminale (PowerShell e cmd: output con `AttachConsole`).
-2. PR `rust` → `main`, poi tag `v0.2.0`.
-3. Nuovo screenshot in `docs/images/` per il README.
-4. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` e `darwin.toml`.
-5. Più test: classificazione (`scanner`), unione delle voci del dizionario.
-6. Residui come file: mancano i `.plist` di macOS e i file sciolti fuori dal profilo.
-7. Nuove fonti di programmi installati: winget, Scoop, Chocolatey.
-8. Firma del codice (Windows SmartScreen, macOS Gatekeeper) non ancora presente.
+2. PR `rust` → `main` mergiata (#1, `95e9104`); manca il tag `v0.2.0` (prima verificare la CI su Linux e macOS).
+3. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` e `darwin.toml`.
+4. Più test: classificazione (`scanner`), unione delle voci del dizionario.
+5. Residui come file: mancano i `.plist` di macOS e i file sciolti fuori dal profilo.
+6. Nuove fonti di programmi installati: winget, Scoop, Chocolatey.
+7. Firma del codice (Windows SmartScreen, macOS Gatekeeper) non ancora presente.

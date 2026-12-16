@@ -224,7 +224,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .search input { padding-left: 32px; width: 300px; }
 .exported { display: inline-flex; gap: 2px; }
 .split { flex: 1; min-height: 0; display: flex; }
-.table-wrap { flex: 1; min-width: 0; overflow: auto; }
+.table-wrap { flex: 1; min-width: 0; overflow: auto; background: var(--panel); }
 .table-wrap.boxed { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
 table.grid { width: 100%; border-collapse: separate; border-spacing: 0; }
 .grid th {
@@ -243,7 +243,7 @@ table.grid { width: 100%; border-collapse: separate; border-spacing: 0; }
 .path-cell { display: flex; flex-direction: column; gap: 2px; min-width: 260px; }
 .path-line { display: flex; gap: 6px; align-items: flex-start; }
 .path-line .ic { margin-top: 2px; }
-.path-text { word-break: break-all; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+.path-text { overflow-wrap: anywhere; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
 .empty { padding: 60px; display: flex; flex-direction: column; align-items: center; color: var(--muted); }
 
 .detail {
@@ -251,7 +251,7 @@ table.grid { width: 100%; border-collapse: separate; border-spacing: 0; }
   padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px;
 }
 .detail > header { display: flex; align-items: center; }
-.detail-path { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 600; word-break: break-all; line-height: 1.45; }
+.detail-path { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.45; }
 .detail p { margin: 0; line-height: 1.45; }
 .detail dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 0; }
 .detail dt { color: var(--muted); }

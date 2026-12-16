@@ -1,7 +1,7 @@
 import { Copy, FolderOpen, MessageSquarePlus, TriangleAlert, X } from "lucide-react";
 import { api, type Finding } from "../api";
 import { STATUS_HINT, bytes, dateTime, int, kindLabel } from "../format";
-import { StatusTag, copyText } from "../ui";
+import { PathText, StatusTag, copyText } from "../ui";
 
 /** The selected row: what Husk knows about it and what to do next. */
 export function Detail(props: { finding: Finding; notify: (text: string) => void; onClose: () => void }) {
@@ -21,7 +21,7 @@ export function Detail(props: { finding: Finding; notify: (text: string) => void
           <X size={18} />
         </button>
       </header>
-      <h3 className="detail-path">{f.path}</h3>
+      <h3 className="detail-path"><PathText path={f.path} /></h3>
       <p className="muted small">{STATUS_HINT[f.status]}</p>
       {f.kind === "data" && (
         <div className="alert">
@@ -32,7 +32,7 @@ export function Detail(props: { finding: Finding; notify: (text: string) => void
       <dl>
         {f.match && (
           <>
-            <dt>Program</dt>
+            <dt>Match</dt>
             <dd>{f.match}</dd>
           </>
         )}

@@ -13,7 +13,7 @@ Finds the folders and files left behind by uninstalled programs, plus logs and c
 can be deleted. Report only: nothing is ever deleted.
 Windows, Linux, macOS. One program: a window, and the same scan from the command line.
 
-![Husk](docs/images/husk-gui.png)
+![Husk](docs/images/husk.png)
 
 > **Disclaimer:** use at your own risk. Husk only reports what it finds, and its results can be wrong:
 > always check a folder before deleting it. The authors accept no responsibility for any loss of data
