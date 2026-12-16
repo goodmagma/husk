@@ -10,11 +10,11 @@
 - [ ] Tested locally: with the entry in `apps.user.toml`, `husk -v --show all` shows the expected status
       (`associated` while installed, `orphan` after uninstalling, `shared` for `[[shared]]`)
 - [ ] Paths use variables (`%APPDATA%`, `~`), no user names
-- [ ] `go test ./dictionary` passes
+- [ ] `cargo test -p husk-core --test dictionaries` passes
 
 ## Code changes
 
 <!-- Delete this section if the pull request only touches the dictionary. -->
 
-- [ ] `gofmt -l .`, `go vet ./...` and `go test ./...` are clean
+- [ ] `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace` are clean
 - [ ] README / CONTRIBUTING updated if the behaviour or the format changed

@@ -102,17 +102,15 @@ Containers,Group Containers}` (macOS).
 ## Test an entry locally
 
 1. [Build Husk](README.md#build) or download a [release](https://github.com/goodmagma/husk/releases).
-2. Put the entry in `apps.user.toml`, next to the executable or in `%APPDATA%\husk` (Windows),
+2. Put the entry in `apps.user.toml` (Settings, "Personal dictionary", opens the folder), next to the executable or in `%APPDATA%\husk` (Windows),
    `~/.config/husk` (Linux), `~/Library/Application Support/husk` (macOS).
 3. Run `husk -v --show all` and check the rows of the program: `associated` while it is installed,
    `orphan` after uninstalling it, `shared` for a `[[shared]]` entry. With `-v` each row shows why.
 4. Move the entry to `dictionary/<system>.toml` and run the checks:
 
 ```bash
-gofmt -l .
-go vet ./...
-go test ./...
+cargo test -p husk-core --test dictionaries
 ```
 
-`go test ./dictionary` checks every entry: known keys, `category` and `kind` values, `detect` rules,
+The test (`crates/husk-core/tests/dictionaries.rs`) checks every entry: known keys, `category` and `kind` values, `detect` rules,
 path style per system, no user names, valid wildcards, unique names. The CI runs it on every pull request.

@@ -1,7 +1,4 @@
-*.go   text eol=lf
-go.mod text eol=lf
-go.sum text eol=lf
-*.sh   text eol=lf
-*.yml  text eol=lf
-*.json text eol=lf
-*.syso binary
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary

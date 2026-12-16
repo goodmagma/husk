@@ -1,0 +1,15 @@
+[package]
+name = "husk-cli"
+description = "Husk command line: the same executable as the window, started with arguments"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "husk_cli"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+husk-core.workspace = true

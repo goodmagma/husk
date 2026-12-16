@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Husk",
+  "mainBinaryName": "husk",
+  "version": "0.2.0",
+  "identifier": "com.goodmagma.husk",
+  "build": {
+    "beforeDevCommand": "npm run build:licenses && npm run dev",
+    "devUrl": "http://localhost:1440",
+    "beforeBuildCommand": "npm run build:licenses && npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Husk",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../LICENSE": "licenses/LICENSE.txt",
+      "../THIRD-PARTY-NOTICES.md": "licenses/THIRD-PARTY-NOTICES.md",
+      "binaries/licenses/THIRD-PARTY-LICENSES.txt": "licenses/THIRD-PARTY-LICENSES.txt"
+    },
+    "shortDescription": "Finds the folders and files left behind by uninstalled programs",
+    "publisher": "goodmagma",
+    "copyright": "Copyright (c) 2026 goodmagma",
+    "license": "MIT",
+    "category": "Utility",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English"]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM2MDQ4OTk5QzJFODMyNzEKUldSeE11akNtWWtFTnRtc1FGbWRXZmp6dndLWEVhZkJXVit0V0x4dmNMZUhPNHduMGUyWW5aQTQK",
+      "endpoints": [
+        "https://github.com/goodmagma/husk/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
