@@ -6,16 +6,19 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use super::{Ent, PathVar, lines, run};
+use super::{Ent, EnvVar, lines, run};
 use crate::model::Evidence;
 use crate::pathutil;
 
-/// The PATH of the process: Linux and macOS have no single place where it is set (shell profiles,
-/// launchd, systemd).
-pub fn path_variables() -> Vec<PathVar> {
-    let Some(path) = std::env::var_os("PATH") else { return Vec::new() };
-    std::env::split_paths(&path)
-        .map(|d| PathVar { scope: "process".into(), entry: d.to_string_lossy().into_owned() })
+/// The environment of the process: Linux and macOS have no single place where variables are set
+/// (shell profiles, launchd, systemd).
+pub fn env_variables() -> Vec<EnvVar> {
+    std::env::vars_os()
+        .map(|(k, v)| EnvVar {
+            scope: "process".into(),
+            name: k.to_string_lossy().into_owned(),
+            value: v.to_string_lossy().into_owned(),
+        })
         .collect()
 }
 

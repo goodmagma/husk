@@ -45,6 +45,9 @@ pub struct Entry {
     /// Files or folders that exist only while the program is installed.
     pub files: Vec<String>,
     pub paths: Vec<PathSpec>,
+    /// Environment variables the program sets (`JAVA_HOME`, `OLLAMA_*`): left behind when it is
+    /// not installed.
+    pub env: Vec<String>,
     pub notes: String,
     pub clean: String,
     pub installed: bool,
@@ -62,6 +65,9 @@ pub struct Dictionary {
     pub ignore_names: HashSet<String>,
     #[serde(skip)]
     pub ignore_paths: HashSet<String>,
+    /// Environment variables never reported (patterns, lowercase).
+    #[serde(skip)]
+    pub ignore_env: Vec<String>,
     /// The files loaded, e.g. `windows.toml (built-in)`.
     pub loaded: Vec<String>,
     pub errors: Vec<String>,
@@ -156,6 +162,9 @@ impl Dictionary {
             for p in str_list(ignore.get("paths")) {
                 self.ignore_paths.insert(pathutil::key(&pathutil::expand(&p)));
             }
+            for v in str_list(ignore.get("env")) {
+                self.ignore_env.push(v.to_lowercase());
+            }
         }
         self.loaded.push(format!("{name} ({origin})"));
     }
@@ -176,6 +185,7 @@ impl Dictionary {
         base.exe.extend(e.exe);
         base.files.extend(e.files);
         base.paths.extend(e.paths);
+        base.env.extend(e.env);
         if !e.notes.is_empty() {
             base.notes = e.notes;
         }
@@ -300,6 +310,18 @@ impl Dictionary {
         }
         best
     }
+
+    /// The entry that sets the environment variable `name` (case is ignored).
+    pub fn env_owner(&self, name: &str) -> Option<&Entry> {
+        let name = name.to_lowercase();
+        self.entries.iter().find(|e| e.env.iter().any(|p| wildcard::matches(&p.to_lowercase(), &name)))
+    }
+
+    /// Whether the environment variable `name` is excluded with `[ignore] env`.
+    pub fn ignores_env(&self, name: &str) -> bool {
+        let name = name.to_lowercase();
+        self.ignore_env.iter().any(|p| wildcard::matches(p, &name))
+    }
 }
 
 fn str_list(v: Option<&Value>) -> Vec<String> {
@@ -339,6 +361,7 @@ fn parse_entry(m: &Table, origin: &str, shared: bool) -> Result<Entry, String> {
         e.exe = str_list(det.get("exe"));
         e.files = str_list(det.get("files"));
     }
+    e.env = str_list(m.get("env"));
     let def_kind = str_of(m, "kind");
     if let Some(p) = m.get("path").and_then(Value::as_str) {
         e.paths.push(PathSpec { pattern: p.into(), kind: def_kind.into() });

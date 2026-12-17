@@ -2,13 +2,15 @@
 #
 # [[app]]      a program: when it is not detected as installed, its folders are orphans
 #   name            display name; an entry with the same name in apps.user.toml extends this one:
-#                   detect and paths are merged, category, notes and clean (when set) replace these
+#                   detect, paths and env are merged, category, notes and clean (when set) replace these
 #   category        ai, browser, communication, development, driver, games, multimedia, utilities
 #   detect.names    patterns (* and ?) matched against registry, Store and Start menu names
 #   detect.exe      executables looked up in PATH (without extension)
 #   detect.files    files or folders whose presence means the program is installed
 #   paths           program folders: { path = '...', kind = "..." }
 #                   kind: app, config, cache, models, logs, dump, data (user data: careful!)
+#   env             environment variables the program sets (* and ?, case-insensitive): reported
+#                   when the program is not installed; they never count as proof that it is installed
 #   notes, clean    free notes and the suggested cleanup command
 #
 # [[shared]]   folders used by several programs (caches, models, tools): listed separately, never as orphans
@@ -43,6 +45,7 @@ name = "Ollama"
 category = "ai"
 detect.names = ["Ollama*"]
 detect.exe = ["ollama"]
+env = ["OLLAMA_*"]
 paths = [
   { path = '%USERPROFILE%\.ollama', kind = "models" },
   { path = '%LOCALAPPDATA%\Ollama', kind = "logs" },
@@ -158,6 +161,7 @@ paths = [
 name = "Claude Code"
 category = "ai"
 detect.exe = ["claude"]
+env = ["CLAUDE_CODE_*", "CLAUDE_CONFIG_DIR"]
 paths = [
   { path = '%USERPROFILE%\.claude', kind = "config" },
   { path = '%USERPROFILE%\.local\share\claude', kind = "app" },
@@ -167,6 +171,7 @@ paths = [
 name = "Aider"
 category = "ai"
 detect.exe = ["aider"]
+env = ["AIDER_*"]
 paths = [
   { path = '%USERPROFILE%\.aider', kind = "cache" },
   { path = '%USERPROFILE%\.aider.conf.yml', kind = "config" },
@@ -197,6 +202,7 @@ category = "ai"
 detect.names = ["Goose*"]
 detect.exe = ["goose"]
 detect.files = ['%LOCALAPPDATA%\Programs\Goose\Goose.exe', '%LOCALAPPDATA%\Goose\bin\goose.exe']
+env = ["GOOSE_*"]
 paths = [
   { path = '%APPDATA%\Block', kind = "config" },
   { path = '%APPDATA%\Goose', kind = "data" },
@@ -375,6 +381,7 @@ name = "Python"
 category = "development"
 detect.names = ["Python 3*", "PythonSoftwareFoundation.Python*", "Anaconda*", "Miniconda*"]
 detect.exe = ["python", "py", "python3"]
+env = ["PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP"]
 paths = [
   { path = '%LOCALAPPDATA%\pip', kind = "cache" },
   { path = '%APPDATA%\Python', kind = "app" },
@@ -388,6 +395,7 @@ name = "Conda"
 category = "development"
 detect.names = ["Anaconda*", "Miniconda*", "Miniforge*", "Mambaforge*"]
 detect.exe = ["conda", "mamba"]
+env = ["CONDA_*"]
 paths = [
   { path = '%USERPROFILE%\.conda', kind = "cache" },
   { path = '%USERPROFILE%\anaconda3', kind = "app" },
@@ -402,6 +410,7 @@ clean = "conda clean --all"
 name = "uv"
 category = "development"
 detect.exe = ["uv"]
+env = ["UV_*"]
 paths = [
   { path = '%LOCALAPPDATA%\uv', kind = "cache" },
   { path = '%APPDATA%\uv', kind = "app" },
@@ -413,6 +422,7 @@ name = "Node.js"
 category = "development"
 detect.names = ["Node.js*"]
 detect.exe = ["node"]
+env = ["NODE_PATH", "NODE_OPTIONS", "NODE_EXTRA_CA_CERTS", "NPM_CONFIG_*"]
 paths = [
   { path = '%APPDATA%\npm', kind = "app" },
   { path = '%LOCALAPPDATA%\npm-cache', kind = "cache" },
@@ -430,6 +440,7 @@ clean = "npm cache clean --force"
 name = "Yarn / pnpm"
 category = "development"
 detect.exe = ["yarn", "pnpm"]
+env = ["PNPM_HOME", "YARN_*"]
 paths = [
   { path = '%LOCALAPPDATA%\Yarn', kind = "cache" },
   { path = '%LOCALAPPDATA%\pnpm', kind = "cache" },
@@ -441,6 +452,7 @@ name = "Rust"
 category = "development"
 detect.names = ["Rustup*", "Rust *"]
 detect.exe = ["cargo", "rustup"]
+env = ["RUSTUP_HOME", "CARGO_HOME"]
 paths = [
   { path = '%USERPROFILE%\.cargo', kind = "app" },
   { path = '%USERPROFILE%\.rustup', kind = "app" },
@@ -451,6 +463,7 @@ name = "Go"
 category = "development"
 detect.names = ["Go Programming Language*"]
 detect.exe = ["go"]
+env = ["GOPATH", "GOROOT", "GOBIN", "GOPROXY", "GOPRIVATE", "GOFLAGS"]
 paths = [
   { path = '%USERPROFILE%\go', kind = "cache" },
   { path = '%LOCALAPPDATA%\go-build', kind = "cache" },
@@ -465,6 +478,7 @@ name = ".NET SDK"
 category = "development"
 detect.names = ["Microsoft .NET SDK*", "Microsoft Visual Studio*"]
 detect.exe = ["dotnet"]
+env = ["DOTNET_*"]
 paths = [
   { path = '%USERPROFILE%\.nuget', kind = "cache" },
   { path = '%USERPROFILE%\.dotnet', kind = "config" },
@@ -478,6 +492,10 @@ name = "Java / Gradle / Maven"
 category = "development"
 detect.names = ["*Java*", "*JDK*", "Android Studio*", "IntelliJ*", "Eclipse*"]
 detect.exe = ["java", "gradle", "mvn"]
+env = [
+  "JAVA_HOME", "JDK_HOME", "JRE_HOME", "JAVA_OPTS", "_JAVA_OPTIONS", "JAVA_TOOL_OPTIONS",
+  "GRADLE_HOME", "GRADLE_USER_HOME", "GRADLE_OPTS", "MAVEN_HOME", "M2_HOME", "MAVEN_OPTS"
+]
 paths = [
   { path = '%USERPROFILE%\.gradle', kind = "cache" },
   { path = '%USERPROFILE%\.m2', kind = "cache" },
@@ -525,12 +543,14 @@ paths = [
 name = "Bun"
 category = "development"
 detect.exe = ["bun"]
+env = ["BUN_INSTALL"]
 paths = [ { path = '%USERPROFILE%\.bun', kind = "app" } ]
 
 [[app]]
 name = "Semgrep"
 category = "development"
 detect.exe = ["semgrep"]
+env = ["SEMGREP_*"]
 paths = [ { path = '%USERPROFILE%\.semgrep', kind = "config" } ]
 
 [[app]]
@@ -538,6 +558,7 @@ name = "Azure CLI"
 category = "development"
 detect.names = ["Microsoft Azure CLI*"]
 detect.exe = ["az"]
+env = ["AZURE_CONFIG_DIR"]
 paths = [
   { path = '%USERPROFILE%\.azure', kind = "config" },
   { path = '%USERPROFILE%\.ms-ad', kind = "cache" },
@@ -556,6 +577,9 @@ name = "Android Studio / SDK"
 category = "development"
 detect.names = ["Android Studio*"]
 detect.exe = ["adb", "studio64"]
+env = [
+  "ANDROID_HOME", "ANDROID_SDK_ROOT", "ANDROID_SDK_HOME", "ANDROID_USER_HOME", "ANDROID_NDK_HOME"
+]
 paths = [
   { path = '%LOCALAPPDATA%\Android', kind = "app" },
   { path = '%USERPROFILE%\.android', kind = "data" },
@@ -569,6 +593,7 @@ name = "Docker Desktop"
 category = "development"
 detect.names = ["Docker Desktop*"]
 detect.exe = ["docker"]
+env = ["DOCKER_*"]
 paths = [
   { path = '%USERPROFILE%\.docker', kind = "config" },
   { path = '%APPDATA%\Docker', kind = "config" },
@@ -629,6 +654,7 @@ name = "VirtualBox"
 category = "development"
 detect.names = ["Oracle VirtualBox*", "Oracle VM VirtualBox*"]
 detect.exe = ["VBoxManage"]
+env = ["VBOX_MSI_INSTALL_PATH", "VBOX_INSTALL_PATH"]
 paths = [
   { path = '%USERPROFILE%\.VirtualBox', kind = "config" },
   { path = '%USERPROFILE%\VirtualBox VMs', kind = "data" },

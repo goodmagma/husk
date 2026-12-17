@@ -10,8 +10,9 @@ use winreg::RegKey;
 use winreg::enums::{
     HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_QUERY_VALUE, KEY_READ, KEY_WOW64_32KEY, KEY_WOW64_64KEY,
 };
+use winreg::types::FromRegValue;
 
-use super::{Ent, PathVar, Root, Source, home, lines, run, walk};
+use super::{Ent, EnvVar, Root, Source, home, lines, run, walk};
 use crate::model::Evidence;
 use crate::pathutil;
 
@@ -325,8 +326,8 @@ fn process_path(pid: u32) -> Option<String> {
     }
 }
 
-/// The user and system Path variables as stored in the registry.
-pub fn path_variables() -> Vec<PathVar> {
+/// The variables of the user and of the system, as stored in the registry (not expanded).
+pub fn env_variables() -> Vec<EnvVar> {
     let keys = [
         ("user", HKEY_CURRENT_USER, "Environment"),
         ("system", HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"),
@@ -334,9 +335,10 @@ pub fn path_variables() -> Vec<PathVar> {
     let mut out = Vec::new();
     for (scope, hive, path) in keys {
         let Ok(key) = RegKey::predef(hive).open_subkey_with_flags(path, KEY_QUERY_VALUE) else { continue };
-        let Ok(value) = key.get_value::<String, _>("Path") else { continue };
-        for e in value.split(';') {
-            out.push(PathVar { scope: scope.into(), entry: e.into() });
+        for (name, value) in key.enum_values().flatten() {
+            if let Ok(value) = String::from_reg_value(&value) {
+                out.push(EnvVar { scope: scope.into(), name, value });
+            }
         }
     }
     out

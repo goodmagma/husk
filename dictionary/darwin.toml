@@ -12,6 +12,7 @@ name = "Ollama"
 category = "ai"
 detect.names = ["Ollama*", "com.electron.ollama*"]
 detect.exe = ["ollama"]
+env = ["OLLAMA_*"]
 paths = [
   { path = '~/.ollama', kind = "models" },
   { path = '~/Library/Application Support/Ollama', kind = "config" },
@@ -48,6 +49,7 @@ paths = [ { path = '~/Library/Application Support/Claude', kind = "config" } ]
 name = "Claude Code"
 category = "ai"
 detect.exe = ["claude"]
+env = ["CLAUDE_CODE_*", "CLAUDE_CONFIG_DIR"]
 paths = [
   { path = '~/.claude', kind = "config" },
   { path = '~/.local/share/claude', kind = "app" },
@@ -57,6 +59,7 @@ paths = [
 name = "Aider"
 category = "ai"
 detect.exe = ["aider"]
+env = ["AIDER_*"]
 paths = [
   { path = '~/.aider', kind = "cache" },
   { path = '~/.aider.conf.yml', kind = "config" },
@@ -116,6 +119,7 @@ name = "Node.js"
 category = "development"
 detect.names = ["node", "org.nodejs.*"]
 detect.exe = ["node"]
+env = ["NODE_PATH", "NODE_OPTIONS", "NODE_EXTRA_CA_CERTS", "NPM_CONFIG_*"]
 paths = [
   { path = '~/.npm', kind = "cache" },
   { path = '~/.nvm', kind = "app" },
@@ -127,6 +131,7 @@ clean = "npm cache clean --force"
 name = "Bun"
 category = "development"
 detect.exe = ["bun"]
+env = ["BUN_INSTALL"]
 paths = [ { path = '~/.bun', kind = "app" } ]
 
 [[app]]
@@ -134,6 +139,7 @@ name = "Rust"
 category = "development"
 detect.names = ["rust*", "rustup*"]
 detect.exe = ["cargo", "rustup", "rustc"]
+env = ["RUSTUP_HOME", "CARGO_HOME"]
 paths = [
   { path = '~/.cargo', kind = "app" },
   { path = '~/.rustup', kind = "app" },
@@ -144,6 +150,7 @@ name = ".NET SDK"
 category = "development"
 detect.names = ["dotnet*", "Microsoft .NET SDK*"]
 detect.exe = ["dotnet"]
+env = ["DOTNET_*"]
 paths = [
   { path = '~/.dotnet', kind = "app" },
   { path = '~/.nuget', kind = "cache" },
@@ -155,6 +162,7 @@ name = "Go"
 category = "development"
 detect.names = ["go", "org.golang.go*"]
 detect.exe = ["go"]
+env = ["GOPATH", "GOROOT", "GOBIN", "GOPROXY", "GOPRIVATE", "GOFLAGS"]
 paths = [
   { path = '~/go', kind = "data" },
   { path = '~/Library/Caches/go-build', kind = "cache" },
@@ -165,6 +173,7 @@ clean = "go clean -cache -modcache"
 name = "uv"
 category = "development"
 detect.exe = ["uv"]
+env = ["UV_*"]
 paths = [
   { path = '~/.cache/uv', kind = "cache" },
   { path = '~/.local/share/uv', kind = "app" },
@@ -176,6 +185,10 @@ name = "Java / Gradle / Maven"
 category = "development"
 detect.names = ["*jdk*", "gradle", "maven"]
 detect.exe = ["java", "gradle", "mvn"]
+env = [
+  "JAVA_HOME", "JDK_HOME", "JRE_HOME", "JAVA_OPTS", "_JAVA_OPTIONS", "JAVA_TOOL_OPTIONS",
+  "GRADLE_HOME", "GRADLE_USER_HOME", "GRADLE_OPTS", "MAVEN_HOME", "M2_HOME", "MAVEN_OPTS"
+]
 paths = [
   { path = '~/.gradle', kind = "cache" },
   { path = '~/.m2', kind = "cache" },
@@ -186,6 +199,7 @@ name = "Docker Desktop"
 category = "development"
 detect.names = ["Docker*", "com.docker.docker*"]
 detect.exe = ["docker"]
+env = ["DOCKER_*"]
 paths = [
   { path = '~/.docker', kind = "config" },
   { path = '~/Library/Containers/com.docker.docker', kind = "data" },

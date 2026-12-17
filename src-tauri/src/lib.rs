@@ -167,10 +167,10 @@ fn known_path(state: &AppState, path: &str) -> bool {
     let same = |p: &str| pathutil::key(p) == key;
     let in_report = lock(&state.report).as_ref().is_some_and(|r| {
         r.results.iter().any(|f| same(&f.path) || same(&pathutil::dir(&f.path)))
-            || r.path_issues.iter().any(|i| same(&i.expanded))
+            || r.env_issues.iter().any(|i| !i.expanded.is_empty() && same(&i.expanded))
     });
     let in_files = lock(&state.files).as_ref().is_some_and(|f| {
-        [&f.dir, &f.html, &f.csv, &f.programs, &f.path, &f.suggestions]
+        [&f.dir, &f.html, &f.csv, &f.programs, &f.env, &f.suggestions]
             .iter()
             .any(|p| !p.is_empty() && same(p))
     });

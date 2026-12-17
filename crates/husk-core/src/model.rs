@@ -201,14 +201,18 @@ pub struct Finding {
     pub details: String,
 }
 
-/// A PATH entry that should be reviewed.
+/// An environment variable, or one entry of a list variable such as PATH, that should be
+/// reviewed.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PathIssue {
+pub struct EnvIssue {
     /// `user`, `system` or `process`.
     pub scope: String,
-    /// The entry as written in the variable.
+    /// The name of the variable (`PATH`, `JAVA_HOME`).
+    pub variable: String,
+    /// The value, or the entry of a list, as written in the variable.
     pub entry: String,
+    /// The entry with its variables expanded, when it is a path.
     pub expanded: String,
     pub problem: String,
     pub details: String,

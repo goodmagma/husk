@@ -98,9 +98,9 @@ pub fn write_text(w: &mut dyn Write, rep: &Report, opt: &TextOptions) -> io::Res
         }
     }
 
-    writeln!(w, "\nPATH entries to review: {}", rep.path_issues.len())?;
-    for i in &rep.path_issues {
-        writeln!(w, "  [{}] {}: {}", i.scope, i.problem, i.entry)?;
+    writeln!(w, "\nEnvironment variables to review: {}", rep.env_issues.len())?;
+    for i in &rep.env_issues {
+        writeln!(w, "  [{} {}] {}: {}", i.variable, i.scope, i.problem, i.entry)?;
         if opt.verbose && !i.details.is_empty() {
             writeln!(w, "      {}", i.details)?;
         }
@@ -131,7 +131,7 @@ pub fn write_file_list(w: &mut dyn Write, f: &Files) -> io::Result<()> {
     writeln!(w, "Report:      {}", f.html)?;
     writeln!(w, "CSV:         {}", f.csv)?;
     writeln!(w, "Programs:    {}", f.programs)?;
-    writeln!(w, "PATH:        {}", f.path)?;
+    writeln!(w, "Environment: {}", f.env)?;
     if f.suggest_n > 0 {
         writeln!(w, "Suggestions: {} ({} entries)", f.suggestions, f.suggest_n)?;
     }

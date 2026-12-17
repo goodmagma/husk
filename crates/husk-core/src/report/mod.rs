@@ -8,7 +8,7 @@ use std::path::Path;
 use chrono::{Local, TimeZone};
 use serde::Serialize;
 
-use crate::model::{Finding, ItemType, Origin, PathIssue, Status, kind_label};
+use crate::model::{EnvIssue, Finding, ItemType, Origin, Status, kind_label};
 use crate::pathutil;
 use crate::scanner::Report;
 
@@ -27,7 +27,7 @@ pub struct Files {
     pub html: String,
     pub csv: String,
     pub programs: String,
-    pub path: String,
+    pub env: String,
     /// Empty when there are no suggestions.
     pub suggestions: String,
     pub suggest_n: usize,
@@ -50,7 +50,7 @@ pub fn write(rep: &Report, parent: &str, version: &str) -> io::Result<Files> {
         html: j("husk_report.html"),
         csv: j("husk_report.csv"),
         programs: j("husk_programs.csv"),
-        path: j("husk_path.csv"),
+        env: j("husk_env.csv"),
         suggestions: j("husk_suggestions.toml"),
         dir: dir.clone(),
         suggest_n: 0,
@@ -58,7 +58,7 @@ pub fn write(rep: &Report, parent: &str, version: &str) -> io::Result<Files> {
     std::fs::write(&f.html, html(rep, version))?;
     write_csv(&f.csv, &result_rows(&rep.results))?;
     write_csv(&f.programs, &program_rows(rep))?;
-    write_csv(&f.path, &path_rows(&rep.path_issues))?;
+    write_csv(&f.env, &env_rows(&rep.env_issues))?;
     let (text, n) = suggestions(&rep.results);
     f.suggest_n = n;
     if n == 0 {
@@ -235,25 +235,26 @@ pub fn html(rep: &Report, version: &str) -> String {
         .replace("__SUBTITLE__", &e(&subtitle(rep)))
         .replace("__CARDS__", &cards)
         .replace("__ROWS__", &rows)
-        .replace("__PATHS__", &path_section(&rep.path_issues))
+        .replace("__ENV__", &env_section(&rep.env_issues))
 }
 
-fn path_section(issues: &[PathIssue]) -> String {
+fn env_section(issues: &[EnvIssue]) -> String {
     let e = escape;
-    let head = r#"<h2>PATH entries to review</h2><div class="sub">Entries of the PATH variable that point to missing folders, folders without executables or orphan folders, and duplicated entries.</div>"#;
+    let head = r#"<h2>Environment variables to review</h2><div class="sub">PATH entries that point to missing folders, folders without executables or orphan folders, and duplicated entries; variables that point to missing paths or orphan folders; variables of programs that are not installed.</div>"#;
     if issues.is_empty() {
         return format!("{head}<p>No problems found.</p>");
     }
     let mut rows = String::new();
     for i in issues {
-        let expanded = if i.expanded != i.entry {
+        let expanded = if !i.expanded.is_empty() && i.expanded != i.entry {
             format!(r#"<div class="small">{}</div>"#, e(&i.expanded))
         } else {
             String::new()
         };
         let _ = writeln!(
             rows,
-            r#"<tr><td>PATH {}</td><td><span class="tag orphan">{}</span></td><td class="path">{}{expanded}</td><td class="small">{}</td></tr>"#,
+            r#"<tr><td>{} <span class="small">{}</span></td><td><span class="tag orphan">{}</span></td><td class="path">{}{expanded}</td><td class="small">{}</td></tr>"#,
+            e(&i.variable),
             e(&i.scope),
             e(&i.problem),
             e(&i.entry),
@@ -261,7 +262,7 @@ fn path_section(issues: &[PathIssue]) -> String {
         );
     }
     format!(
-        r#"{head}<div class="wrap"><table id="paths"><thead><tr><th>Variable</th><th>Problem</th><th>Entry</th><th>Details</th></tr></thead><tbody>{rows}</tbody></table></div>"#
+        r#"{head}<div class="wrap"><table id="env"><thead><tr><th>Variable</th><th>Problem</th><th>Value</th><th>Details</th></tr></thead><tbody>{rows}</tbody></table></div>"#
     )
 }
 
@@ -346,11 +347,13 @@ fn program_rows(rep: &Report) -> Vec<Vec<String>> {
     rows
 }
 
-fn path_rows(issues: &[PathIssue]) -> Vec<Vec<String>> {
-    let mut rows = vec![["Variable", "Entry", "Path", "Problem", "Details"].map(String::from).to_vec()];
+fn env_rows(issues: &[EnvIssue]) -> Vec<Vec<String>> {
+    let mut rows =
+        vec![["Variable", "Scope", "Value", "Path", "Problem", "Details"].map(String::from).to_vec()];
     for i in issues {
         rows.push(vec![
-            format!("PATH {}", i.scope),
+            i.variable.clone(),
+            i.scope.clone(),
             i.entry.clone(),
             i.expanded.clone(),
             i.problem.clone(),

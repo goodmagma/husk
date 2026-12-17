@@ -56,10 +56,10 @@ Verifica disponibilità del nome Husk (fatta il 17/09/2026):
 | Percorso | Cosa |
 |---|---|
 | `Cargo.toml` | workspace (`crates/*`, `src-tauri`), versione 0.2.0 |
-| `crates/husk-core` | motore: `model`, `pathutil`, `wildcard`, `matcher`, `dictionary` (TOML incorporati con `include_str!`), `platform/` (`windows.rs`, `unix.rs`, `linux.rs`, `macos.rs`), `scanner/` (`mod.rs`, `files.rs`, `pathcheck.rs`), `report/` (`template.html`, `text.rs`); test in `tests/dictionaries.rs` |
+| `crates/husk-core` | motore: `model`, `pathutil`, `wildcard`, `matcher`, `dictionary` (TOML incorporati con `include_str!`), `platform/` (`windows.rs`, `unix.rs`, `linux.rs`, `macos.rs`), `scanner/` (`mod.rs`, `files.rs`, `envcheck.rs`), `report/` (`template.html`, `text.rs`); test in `tests/dictionaries.rs` |
 | `crates/husk-cli` | libreria `husk_cli::run(args) -> i32` (clap): `--show`, `-v`, `--days`, `--min-mb`, `--all`, `--report`, `--out`, `--no-open`, `--workers`, `--version` |
 | `src-tauri` | app `husk` (lib `husk_lib`): `main.rs` (CLI o finestra), `lib.rs` (comandi: impostazioni, `start_scan`/`cancel_scan` con evento `scan-progress`, `export_report`, `open_path`/`reveal_path` solo per percorsi del report, `pick_folder`, `open_config_dir`, `folders`), `settings.rs` (`%APPDATA%\husk\settings.json`), `updater.rs`, `about.rs` |
-| `src` | finestra React: `App.tsx`, `api.ts`, `format.ts`, `theme.ts`, `ui.tsx`, `styles.css`, `screens/` (Start, ScanOptions, Scanning, Findings, Detail, PathView, Programs, About, Settings) |
+| `src` | finestra React: `App.tsx`, `api.ts`, `format.ts`, `theme.ts`, `ui.tsx`, `styles.css`, `screens/` (Start, ScanOptions, Scanning, Findings, Detail, EnvView, Programs, About, Settings) |
 | `dictionary/` | `windows.toml`, `linux.toml`, `darwin.toml` |
 | `app-icon.svg`, `public/app-icon.svg` | logo; icone in `src-tauri/icons` generate con `npx tauri icon app-icon.svg -o src-tauri/icons` (tolte android, ios e Square*) |
 | `scripts/collect-licenses.mjs` | licenze di terze parti in `src-tauri/binaries/licenses` (`npm run build:licenses`) |
@@ -149,8 +149,25 @@ e `kind` validi (elenchi nel test e in CONTRIBUTING.md: aggiornarli insieme), `[
 `detect`, `[[shared]]` con `used_by` e senza `detect`, stile dei percorsi per sistema (Windows: variabile `%...%` e `\`;
 Linux/macOS: `~/`, `/` o `$VAR`), nessun nome utente, caratteri jolly validi, nomi unici.
 
-Test: `crates/husk-core/src/scanner/pathcheck.rs` (`check_path`, `owner`). Sezione in fondo al report
-HTML, file `husk_path.csv`, elenco in console.
+Variabili d'ambiente (branch `env-vars`, 17/12/2026, richiesta dell'utente: controllo "a 360 gradi"):
+`check_env()` in `crates/husk-core/src/scanner/envcheck.rs` legge **tutte** le variabili (Windows: registro
+utente e sistema, non espanse; Linux/macOS: ambiente del processo). PATH con le regole sopra; le altre
+variabili (o le voci delle liste: nomi che finiscono con `PATH` o `_DIRS`, su Windows ogni valore con `;`)
+se il valore è un percorso assoluto: "missing path" (per le righe di comando conta il programma, es.
+`editor.exe -w`) o "inside an orphan folder"; qui il programma installato **non** cancella la segnalazione
+(`JAVA_HOME` verso un JDK rimosso resta un problema). Chiave `env` del dizionario (`env = ["JAVA_HOME",
+"OLLAMA_*"]`, senza maiuscole/minuscole): se la voce non è installata, "program not installed" ("belongs to X,
+which is not installed"); la variabile non conta mai come prova di installazione. Esclusioni: `[ignore] env`
+in apps.user.toml e `BUILTIN_IGNORE` (`_`, `PWD`, `OLDPWD`, `MAIL`, `SHLVL`). Tab "Environment" nella finestra,
+sezione in fondo al report HTML, file `husk_env.csv` (prima `husk_path.csv`), elenco in console.
+Prima prova sul PC dell'utente: `FREETOKEN_HOME`, `OneDrive` e `TORCHINDUCTOR_CACHE_DIR` (Unsloth Studio)
+puntano a cartelle che non esistono più.
+
+Finestra (17/12/2026, scelte dell'utente): Findings resta solo per cartelle e file, con il pallino del numero
+di `orphan`; le variabili restano nel tab "Environment" con il loro pallino; "Programs" non è più un tab ma un
+bottone (icona pacchetto) nella barra in alto, accanto a Settings: è uno strumento di verifica, non un risultato.
+
+Test: `crates/husk-core/src/scanner/envcheck.rs` (`issues`, `variables`, `command_line`, `dictionary_owner`).
 
 Scansione dei file (0.1.1, `crates/husk-core/src/scanner/files.rs`, con i test):
 - le `paths` del dizionario possono indicare file con caratteri jolly (`Dictionary.ResolveFiles`); i file di
@@ -203,7 +220,7 @@ Da tenere:
 
 Output (richiesta dell'utente, 17/09/2026): ogni scansione crea `husk_<data>_<ora>` (suffisso `_2`, `_3`
 se esiste già) dentro la cartella scelta (default: cartella temporanea di sistema, `report.DefaultDir()`) con
-`husk_report.html/csv` (CSV con virgola), `husk_programs.csv`, `husk_path.csv`, `husk_suggestions.toml`.
+`husk_report.html/csv` (CSV con virgola), `husk_programs.csv`, `husk_env.csv`, `husk_suggestions.toml`.
 La GUI sostituisce la vecchia preferenza `%TEMP%\husk` con il nuovo default. Il PoC usa ancora i nomi italiani (`husk_programmi_*`, `husk_suggerimenti_*`).
 Stati (Go e Rust): `orphan`, `suspect`, `portable`, `shared` (etichetta "Shared folder", non più
 "Shared cache": le voci `[[shared]]` sono anche modelli e programmi, es. `.local\bin`), `associated`, `ignored`

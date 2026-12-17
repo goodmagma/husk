@@ -7,15 +7,15 @@ use std::time::Instant;
 
 use serde::Serialize;
 
-use crate::dictionary::{Dictionary, Resolved};
+use crate::dictionary::{Dictionary, Entry, Resolved};
 use crate::matcher::Matcher;
-use crate::model::{Evidence, Finding, ItemType, Origin, PathIssue, Status};
+use crate::model::{EnvIssue, Evidence, Finding, ItemType, Origin, Status};
 use crate::{pathutil, platform};
 
+mod envcheck;
 mod files;
-mod pathcheck;
 
-pub use pathcheck::{Owner, check_path};
+pub use envcheck::{Lookup, Owner, check_env};
 
 /// The parameters of a scan.
 #[derive(Clone, Debug, Serialize)]
@@ -52,7 +52,7 @@ pub struct Report {
     pub started: i64,
     pub duration_ms: u64,
     pub results: Vec<Finding>,
-    pub path_issues: Vec<PathIssue>,
+    pub env_issues: Vec<EnvIssue>,
     pub evidence: Vec<Evidence>,
     pub sources: Vec<SourceCount>,
     pub dictionary: Dictionary,
@@ -222,18 +222,25 @@ pub fn run(opt: Options, progress: Progress, cancel: &AtomicBool) -> Result<Repo
     results.extend(files::scan_files(&dict, &roots, &opt, now, &ignored_file));
     results.sort_by(|a, b| a.status.order().cmp(&b.status.order()).then(b.size.cmp(&a.size)));
 
-    // 6) PATH variable
-    progress("Checking PATH", 0, 0);
-    let path_issues = check_path(&platform::path_variables(), &results, &|p: &str| {
-        dict.owner(p).map(|e| Owner { name: e.name.clone(), shared: e.shared, installed: e.installed })
-    });
+    // 6) Environment variables
+    progress("Checking environment variables", 0, 0);
+    let owner = |e: &Entry| Owner { name: e.name.clone(), shared: e.shared, installed: e.installed };
+    let env_issues = check_env(
+        &platform::env_variables(),
+        &results,
+        &Lookup {
+            path_owner: &|p: &str| dict.owner(p).map(owner),
+            var_owner: &|n: &str| dict.env_owner(n).map(owner),
+            ignored: &|n: &str| dict.ignores_env(n),
+        },
+    );
 
     Ok(Report {
         options: opt,
         started,
         duration_ms: clock.elapsed().as_millis() as u64,
         results,
-        path_issues,
+        env_issues,
         evidence,
         sources,
         dictionary: dict,

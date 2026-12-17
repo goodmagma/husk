@@ -3,14 +3,14 @@ import { Download, FileDown, Info, ListChecks, Route, Package, RotateCw, Setting
 import { api, onScanProgress, onUpdateAvailable, type Files, type Report, type ScanProgress, type Settings, type UpdateInfo } from "./api";
 import { AboutDialog } from "./screens/About";
 import { Findings } from "./screens/Findings";
-import { PathView } from "./screens/PathView";
+import { EnvView } from "./screens/EnvView";
 import { Programs } from "./screens/Programs";
 import { Scanning } from "./screens/Scanning";
 import { SettingsDialog } from "./screens/Settings";
 import { Start } from "./screens/Start";
 import { Logo, useToast } from "./ui";
 
-type Tab = "findings" | "path" | "programs";
+type Tab = "findings" | "env" | "programs";
 
 export function App() {
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -102,6 +102,7 @@ export function App() {
   };
 
   const showResults = report && !scanning;
+  const orphans = report ? report.results.filter((r) => r.status === "orphan").length : 0;
   return (
     <div className="app">
       <header className="topbar">
@@ -114,15 +115,16 @@ export function App() {
             <button className={tab === "findings" ? "on" : ""} onClick={() => setTab("findings")}>
               <ListChecks size={16} />
               Findings
+              {orphans > 0 && (
+                <span className="count-badge" title="Likely orphans">
+                  {orphans}
+                </span>
+              )}
             </button>
-            <button className={tab === "path" ? "on" : ""} onClick={() => setTab("path")}>
+            <button className={tab === "env" ? "on" : ""} onClick={() => setTab("env")}>
               <Route size={16} />
-              PATH
-              {report.pathIssues.length > 0 && <span className="count-badge">{report.pathIssues.length}</span>}
-            </button>
-            <button className={tab === "programs" ? "on" : ""} onClick={() => setTab("programs")}>
-              <Package size={16} />
-              Programs
+              Environment
+              {report.envIssues.length > 0 && <span className="count-badge">{report.envIssues.length}</span>}
             </button>
           </nav>
         )}
@@ -145,6 +147,16 @@ export function App() {
             Update
           </button>
         )}
+        {showResults && (
+          <button
+            className={`ghost icon${tab === "programs" ? " on" : ""}`}
+            title="Installed programs: what Husk detected and why"
+            aria-label="Installed programs"
+            onClick={() => setTab(tab === "programs" ? "findings" : "programs")}
+          >
+            <Package size={18} />
+          </button>
+        )}
         <button
           className="ghost icon"
           title="Settings"
@@ -164,8 +176,8 @@ export function App() {
         ) : showResults ? (
           tab === "findings" ? (
             <Findings report={report} files={files} notify={showToast} />
-          ) : tab === "path" ? (
-            <PathView report={report} notify={showToast} />
+          ) : tab === "env" ? (
+            <EnvView report={report} notify={showToast} />
           ) : (
             <Programs report={report} />
           )

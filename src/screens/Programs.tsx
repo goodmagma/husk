@@ -6,7 +6,7 @@ import { int } from "../format";
 type View = "dictionary" | "evidence";
 
 /** What Husk knows about the installed programs: the dictionary entries it detected, and every
- * piece of evidence it collected (registry, menus, packages, processes, PATH). */
+ * piece of evidence it collected (registry, menus, packages, processes, PATH, drivers). */
 export function Programs(props: { report: Report }) {
   const { report } = props;
   const [view, setView] = useState<View>("dictionary");
@@ -32,6 +32,14 @@ export function Programs(props: { report: Report }) {
 
   return (
     <div className="page">
+      <div className="page-head">
+        <h2>Installed programs</h2>
+        <p className="muted">
+          What Husk knows about this computer. A folder of a dictionary entry is an orphan only when the entry is not
+          detected as installed; a folder found by name is associated when it matches one of the installed programs.
+          Use this page to see why a folder was, or was not, matched.
+        </p>
+      </div>
       <div className="toolbar flat">
         <div className="seg" role="tablist">
           <button className={view === "dictionary" ? "on" : ""} onClick={() => setView("dictionary")}>

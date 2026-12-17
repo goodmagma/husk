@@ -22,8 +22,9 @@ export interface Finding {
   details: string;
 }
 
-export interface PathIssue {
+export interface EnvIssue {
   scope: string;
+  variable: string;
   entry: string;
   expanded: string;
   problem: string;
@@ -52,7 +53,7 @@ export interface Report {
   started: number;
   durationMs: number;
   results: Finding[];
-  pathIssues: PathIssue[];
+  envIssues: EnvIssue[];
   evidence: Evidence[];
   sources: { label: string; count: number }[];
   dictionary: { entries: Entry[]; loaded: string[]; errors: string[] };
@@ -85,7 +86,7 @@ export interface Files {
   html: string;
   csv: string;
   programs: string;
-  path: string;
+  env: string;
   suggestions: string;
   suggestN: number;
 }

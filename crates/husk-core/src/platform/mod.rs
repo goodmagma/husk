@@ -65,11 +65,13 @@ pub struct Source {
     pub read: fn() -> Vec<Evidence>,
 }
 
-/// An entry of a PATH variable.
+/// An environment variable as it is stored, before its own variables are expanded.
 #[derive(Clone, Debug)]
-pub struct PathVar {
+pub struct EnvVar {
+    /// `user`, `system` or `process`.
     pub scope: String,
-    pub entry: String,
+    pub name: String,
+    pub value: String,
 }
 
 /// A directory entry, without following links.

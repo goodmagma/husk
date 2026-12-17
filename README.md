@@ -51,7 +51,7 @@ On Windows the installer puts `husk.exe` in `%LOCALAPPDATA%\Husk`; use the full 
 
 Report files: each export creates a `husk_<date>_<time>` folder inside the report folder
 (default: the system temp folder) with `husk_report.html`, `husk_report.csv`, `husk_programs.csv`,
-`husk_path.csv` and `husk_suggestions.toml`.
+`husk_env.csv` and `husk_suggestions.toml`.
 
 ## Local configuration
 
@@ -59,6 +59,12 @@ Report files: each export creates a `husk_<date>_<time>` folder inside the repor
   `paths` can list folders and files (wildcards allowed); files matching one pattern are reported as
   one row, and `kind = "logs"` or `"dump"` files are listed as disposable even if the program is installed.
   Loose `.log`, `.dmp`, `.hprof`, `.tmp` files and files over 100 MB in the profile folder are listed too.
+  `env` lists the environment variables a program sets (`JAVA_HOME`): they are reported when it is not installed.
+- Environment variables: all the user and system variables (Windows registry; the process environment on
+  Linux and macOS) are checked. Reported: PATH entries that are duplicated, missing, without executables or
+  inside an orphan folder; variables, or entries of list variables such as `PSModulePath`, pointing to a
+  missing path or into an orphan folder; variables of programs that are not installed. Exclude variables with
+  `[ignore] env = ["NAME", "PREFIX_*"]` in `apps.user.toml`.
 - `apps.user.toml`, `ignore.txt`: personal entries and exclusions, read from the executable folder and from
   `%APPDATA%\husk` (Windows), `~/.config/husk` (Linux), `~/Library/Application Support/husk` (macOS).
   Settings, "Personal dictionary", opens that folder. Not tracked in the repository.
