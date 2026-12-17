@@ -63,7 +63,7 @@ Verifica disponibilità del nome Husk (fatta il 17/09/2026):
 | `dictionary/` | `windows.toml`, `linux.toml`, `darwin.toml` |
 | `app-icon.svg`, `public/app-icon.svg` | logo; icone in `src-tauri/icons` generate con `npx tauri icon app-icon.svg -o src-tauri/icons` (tolte android, ios e Square*) |
 | `scripts/collect-licenses.mjs` | licenze di terze parti in `src-tauri/binaries/licenses` (`npm run build:licenses`) |
-| `.github/workflows/` | `ci.yml` (fmt, clippy `-D warnings`, test su 3 sistemi), `release.yml` (tag `v*`: `tauri-apps/tauri-action@v1`, note da `docs/release-notes/<tag>.md`, `latest.json` dell'updater) |
+| `.github/workflows/` | `ci.yml` (fmt, clippy `-D warnings`, test su 3 sistemi; macOS non bloccante con `continue-on-error`, 17/12/2026, perché i runner macOS arm64 spesso non partono), `release.yml` (tag `v*`: `tauri-apps/tauri-action@v1`, note da `docs/release-notes/<tag>.md`, `latest.json` dell'updater) |
 | `docs/release-notes/` | testo delle release (`v0.2.0.md`) |
 | `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | flusso per i contributori del dizionario |
 | `docs/images/husk.png` | screenshot del README: finestra in Vite con una scansione vera (nome utente sostituito da `user`) e il backend simulato da `mockIPC`, catturata con Edge headless (1240×820, scala 1,5) |

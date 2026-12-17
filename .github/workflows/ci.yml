@@ -18,6 +18,9 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-24.04, macos-latest]
     runs-on: ${{ matrix.os }}
+    # macOS runners are often unavailable ("job was not acquired by Runner"): a macOS failure does
+    # not fail the run. The release workflow still builds macOS.
+    continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
     steps:
       - uses: actions/checkout@v7
 
