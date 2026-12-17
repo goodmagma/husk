@@ -18,12 +18,12 @@ Nome precedente: Ghostdir. **Nome scelto: Husk** (comando `husk`).
   log, dizionari TOML e README. Nessuna traduzione per ora (i18n rimandata). Eccezioni: il PoC in
   `poc/` resta in italiano; questo file e la conversazione con l'utente restano in italiano.
 
-## Stato (16/12/2026)
+## Stato (17/12/2026)
 
-Fase: **0.2.0, riscrittura in Rust** (branch `rust`, da unire a `main` con una PR) con la stessa tecnologia
-di screencup e photocoop: workspace Cargo (edition 2024), Tauri 2, React 19, TypeScript, Vite.
+Fase: **0.3.0 pubblicata** (17/12/2026). Versione in Rust (dalla 0.2.0, PR #1 su `main`) con la stessa
+tecnologia di screencup e photocoop: workspace Cargo (edition 2024), Tauri 2, React 19, TypeScript, Vite.
 La versione Go (0.1.x) resta solo nella storia di `main` (tag `v0.1.0`, `v0.1.1`); il codice Go è stato
-rimosso dal branch `rust` dopo la verifica di parità.
+rimosso dopo la verifica di parità.
 
 Scelte dell'utente (16/12/2026):
 - **un solo eseguibile `husk`**: senza argomenti apre la finestra, con argomenti è la CLI (su Windows
@@ -233,11 +233,12 @@ Dopo che l'utente ha pulito il PATH (17/09/2026): 0 voci da rivedere; `.local\bi
 
 ## Prossimi passi
 
-Release pubblicate (versione Go): 0.1.0 (17/09/2026, tag su `f8e4f36`) e 0.1.1 (18/09/2026, tag su `8e5cac6`).
+Release pubblicate: Go 0.1.0 (17/09/2026, tag su `f8e4f36`) e 0.1.1 (18/09/2026, tag su `8e5cac6`);
+Rust 0.2.0 (16/12/2026, PR #1) e 0.3.0 (17/12/2026, tag su `0338702`: variabili d'ambiente, PR #2).
 
-1. Provare la finestra della 0.2.0 con l'utente (scansione, filtri, dettaglio, export, tema, impostazioni)
-   e la CLI dal terminale (PowerShell e cmd: output con `AttachConsole`).
-2. PR `rust` → `main` mergiata (#1, `95e9104`); manca il tag `v0.2.0` (prima verificare la CI su Linux e macOS).
+1. Provare la CLI dal terminale (PowerShell e cmd: output con `AttachConsole`) e l'aggiornamento
+   automatico 0.2.0 → 0.3.0.
+2. Voci del dizionario per Unsloth Studio (`.unsloth`, `TORCHINDUCTOR_*`), FreeToken, OneDrive.
 3. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` e `darwin.toml`.
 4. Più test: classificazione (`scanner`), unione delle voci del dizionario.
 5. Residui come file: mancano i `.plist` di macOS e i file sciolti fuori dal profilo.
