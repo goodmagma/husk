@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ScanProgress } from "../api";
 import { int } from "../format";
 
-const PHASES = ["Collecting installed programs", "Loading the dictionary", "Scanning folders", "Scanning files", "Checking PATH"];
+const PHASES = ["Collecting installed programs", "Loading the dictionary", "Scanning folders", "Scanning files", "Checking environment variables"];
 
 /** The scan running: its phases, the folders measured, and the button to stop it. */
 export function Scanning(props: { progress: ScanProgress | null; onCancel: () => void }) {

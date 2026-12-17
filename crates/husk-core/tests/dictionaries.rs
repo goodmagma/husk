@@ -10,7 +10,7 @@ use regex::Regex;
 use toml::{Table, Value};
 
 const ENTRY_KEYS: &[&str] =
-    &["name", "category", "detect", "path", "paths", "kind", "notes", "used_by", "clean"];
+    &["name", "category", "detect", "path", "paths", "env", "kind", "notes", "used_by", "clean"];
 const DETECT_KEYS: &[&str] = &["names", "exe", "files"];
 const PATH_KEYS: &[&str] = &["path", "kind"];
 const KINDS: &[&str] = &["app", "cache", "config", "data", "dump", "logs", "models"];
@@ -20,6 +20,8 @@ const CATEGORIES: &[&str] =
 /// A user name written in the path instead of a variable or `~`.
 static PERSONAL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^([a-z]:\\users\\|/home/|/users/|/root/)").unwrap());
+/// A variable name in `env`, with wildcards.
+static ENV_NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[A-Za-z_*?][A-Za-z0-9_*?]*$").unwrap());
 static WIN_VAR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"%[A-Za-z0-9_()]+%").unwrap());
 static UNIX_VAR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\$\{?[A-Za-z_]").unwrap());
 
@@ -112,6 +114,20 @@ fn check_entry(m: &Table, shared: bool, os: &str) -> Vec<String> {
                 }
                 if k == "files" {
                     errs.extend(check_path(s, os));
+                }
+            }
+        }
+    }
+
+    if let Some(v) = m.get("env") {
+        match v.as_array().filter(|l| !l.is_empty()) {
+            None => errs.push("env must be a non-empty list of strings".into()),
+            Some(list) => {
+                for it in list {
+                    match it.as_str() {
+                        Some(s) if ENV_NAME.is_match(s) => {}
+                        _ => errs.push(format!("env: invalid variable name {it}")),
+                    }
                 }
             }
         }
@@ -218,6 +234,7 @@ paths = [
   { path = 'C:\Users\mario\.foo', kind = "stuff" },
   { path = '~/.foo', kind = "cache" },
 ]
+env = ["FOO_HOME", "FOO HOME"]
 "#
     .parse()
     .unwrap();
@@ -229,6 +246,7 @@ paths = [
         "contains a user name",
         "kind \"stuff\"",
         "not $VAR or ~",
+        "env: invalid variable name \"FOO HOME\"",
     ] {
         assert!(errs.iter().any(|e| e.contains(want)), "expected an error containing {want:?}, got {errs:?}");
     }
@@ -238,6 +256,7 @@ name = "Foo"
 category = "utilities"
 detect.names = ["Foo*"]
 paths = [ { path = '%APPDATA%\Foo', kind = "config" } ]
+env = ["FOO_HOME", "FOO_*"]
 "#
     .parse()
     .unwrap();

@@ -41,6 +41,7 @@ clean = "foo cache clean"
 | `detect.exe` | | Commands looked up in PATH, without extension. |
 | `detect.files` | | Files or folders that exist only while the program is installed. |
 | `paths` | yes | Folders and files the program creates, each with a `kind`. |
+| `env` | | Environment variables the program sets (`JAVA_HOME`, `OLLAMA_*`; case-insensitive): reported when the program is not installed. They never count as proof that it is installed. |
 | `notes` | | Short, useful facts (English, full sentences). |
 | `clean` | | The command that cleans up safely, if the program has one. |
 
