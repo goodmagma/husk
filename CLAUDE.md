@@ -78,7 +78,7 @@ Comandi:
   `cargo test --workspace`; per compilare `src-tauri` servono prima `npm run build` e `npm run build:licenses`;
 - CLI: `target/release/husk.exe -v --show all`.
 
-Versione: **0.2.0** in `Cargo.toml`, `src-tauri/tauri.conf.json`, `package.json`.
+Versione: **0.3.0** in `Cargo.toml`, `src-tauri/tauri.conf.json`, `package.json`.
 Updater: chiave creata dall'utente il 16/12/2026 (`~/.tauri/husk.key`, come photocoop e screencup); la pubblica
 è in `tauri.conf.json`, la privata e la password sono i segreti GitHub `TAURI_SIGNING_PRIVATE_KEY` e
 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
