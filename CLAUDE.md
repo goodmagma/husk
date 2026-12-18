@@ -240,7 +240,13 @@ Rust 0.2.0 (16/12/2026, PR #1) e 0.3.0 (17/12/2026, tag su `0338702`: variabili 
    automatico 0.2.0 → 0.3.0.
 2. Voci aggiunte il 18/12/2026: Unsloth Studio (`.unsloth`, `TORCHINDUCTOR_CACHE_DIR`), FreeToken, Microsoft OneDrive
    (sul PC: `Program Files\Microsoft OneDrive` con soli log di setup, orfano). Da rilasciare.
-3. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` e `darwin.toml`.
+   Branch `dictionary-expansion` (18/12/2026): `darwin.toml` da 31 a 277 programmi, `windows.toml` da 88 a 256
+   (più 3 `[[shared]]`: `.kube`, `.aws`, download di Playwright/Puppeteer/Cypress/Electron).
+   macOS: percorsi dagli `zap` di Homebrew Cask (BSD-2, avviso in `THIRD-PARTY-NOTICES.md`), filtrati e senza
+   i percorsi comuni a più programmi; **non provati su un Mac**. Windows: scritti a mano e confrontati con
+   Homebrew e Winapp2 (CC-BY-SA: solo confronto, **non copiare** da lì né da BleachBit, GPL).
+   Cursor ora si chiama anche "Grok Build", Windsurf "Devin": nomi aggiunti a `detect.names`.
+3. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` (33 programmi).
 4. Più test: classificazione (`scanner`), unione delle voci del dizionario.
 5. Residui come file: mancano i `.plist` di macOS e i file sciolti fuori dal profilo.
 6. Nuove fonti di programmi installati: winget, Scoop, Chocolatey.

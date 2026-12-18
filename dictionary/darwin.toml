@@ -4,6 +4,9 @@
 # Paths accept ~, $VARIABLES, ${VARIABLES} and wildcards.
 # detect.names is matched against the apps in /Applications and ~/Applications
 # (name and bundle identifier), pkgutil packages and Homebrew.
+#
+# Part of the paths come from the "zap" lists of Homebrew Cask (BSD 2-Clause licence, see
+# THIRD-PARTY-NOTICES.md).
 
 # ============================== AI ==============================
 
@@ -41,7 +44,7 @@ paths = [
 [[app]]
 name = "Cursor"
 category = "ai"
-detect.names = ["Cursor*"]
+detect.names = ["Cursor*", "Grok Build*", "com.todesktop.230313mzl4w4u92*"]
 detect.exe = ["cursor"]
 paths = [
   { path = '~/.cursor', kind = "config" },
@@ -72,6 +75,450 @@ env = ["AIDER_*"]
 paths = [
   { path = '~/.aider', kind = "cache" },
   { path = '~/.aider.conf.yml', kind = "config" },
+]
+
+[[app]]
+name = "AnythingLLM"
+category = "ai"
+detect.names = ["AnythingLLM*"]
+paths = [
+  { path = '~/Library/Application Support/anythingllm-desktop', kind = "config" },
+  { path = '~/Library/Preferences/com.anythingllm.plist', kind = "config" },
+]
+
+[[app]]
+name = "CC Switch"
+category = "ai"
+detect.names = ["CC Switch*", "com.ccswitch.desktop*", "cc-switch"]
+paths = [
+  { path = '~/.cc-switch', kind = "config" },
+  { path = '~/Library/Application Support/com.ccswitch.desktop', kind = "config" },
+  { path = '~/Library/Preferences/com.ccswitch.desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/com.ccswitch.desktop', kind = "cache" },
+]
+
+[[app]]
+name = "ChatGPT / Codex"
+category = "ai"
+detect.names = ["ChatGPT*", "Codex", "codex-app", "com.openai.*"]
+detect.exe = ["codex"]
+env = ["CODEX_HOME"]
+paths = [
+  { path = '~/.codex', kind = "config" },
+  { path = '/Library/Application Support/CodexComputerUseAuthorizationPlugin', kind = "app" },
+  { path = '~/Library/Application Support/com.openai.codex', kind = "config" },
+  { path = '~/Library/Application Support/OpenAI/Codex', kind = "config" },
+  { path = '~/Library/Application Support/Codex', kind = "config" },
+  { path = '~/Library/Group Containers/*.com.openai.sky.CUAService', kind = "data" },
+  { path = '~/Library/Preferences/com.openai.sky.CUAService.cli.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.openai.sky.CUAService.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.openai.codex.plist', kind = "config" },
+  { path = '~/Library/Caches/Codex', kind = "cache" },
+  { path = '~/Library/Caches/com.openai.sky.CUAService', kind = "cache" },
+  { path = '~/Library/Caches/com.openai.codex', kind = "cache" },
+  { path = '~/Library/Logs/com.openai.codex', kind = "logs" },
+]
+
+[[app]]
+name = "Cherry Studio"
+category = "ai"
+detect.names = ["Cherry Studio*", "com.kangfenmao.CherryStudio*", "cherry-studio"]
+detect.exe = ["cherry-studio"]
+paths = [
+  { path = '~/Library/Application Support/CherryStudio', kind = "config" },
+  { path = '~/Library/Preferences/com.kangfenmao.CherryStudio.plist', kind = "config" },
+  { path = '~/Library/Caches/cherrystudio-updater', kind = "cache" },
+  { path = '~/Library/Logs/CherryStudio', kind = "logs" },
+]
+
+[[app]]
+name = "cmux"
+category = "ai"
+detect.names = ["cmux", "cmux *", "com.cmuxterm.app*"]
+detect.exe = ["cmux"]
+paths = [
+  { path = '~/.cmuxterm', kind = "config" },
+  { path = '~/.config/cmux', kind = "config" },
+  { path = '~/Library/Application Support/cmux', kind = "config" },
+  { path = '~/Library/Application Support/com.cmuxterm.app', kind = "config" },
+  { path = '~/Library/Preferences/com.cmuxterm.app.plist', kind = "config" },
+  { path = '~/Library/Caches/cmux', kind = "cache" },
+  { path = '~/Library/Caches/com.cmuxterm.app', kind = "cache" },
+  { path = '~/Library/Logs/cmux-focus.log', kind = "logs" },
+  { path = '~/Library/Logs/cmux-update.log', kind = "logs" },
+]
+
+[[app]]
+name = "CodeRabbit"
+category = "ai"
+detect.names = ["CodeRabbit*"]
+detect.exe = ["coderabbit"]
+paths = [ { path = '~/.coderabbit', kind = "config" } ]
+
+[[app]]
+name = "CodexBar"
+category = "ai"
+detect.names = ["CodexBar*", "com.steipete.codexbar*"]
+detect.exe = ["codexbar"]
+paths = [
+  { path = '~/.codexbar', kind = "config" },
+  { path = '~/Library/Application Support/CodexBar', kind = "config" },
+  { path = '~/Library/Application Support/com.steipete.codexbar', kind = "config" },
+  { path = '~/Library/Containers/com.steipete.codexbar', kind = "data" },
+  { path = '~/Library/Containers/com.steipete.codexbar.widget', kind = "data" },
+  { path = '~/Library/Group Containers/*.com.steipete.codexbar', kind = "data" },
+  { path = '~/Library/Preferences/codexbar.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.steipete.codexbar.plist', kind = "config" },
+  { path = '~/Library/Caches/CodexBar', kind = "cache" },
+  { path = '~/Library/Caches/com.steipete.codexbar', kind = "cache" },
+]
+
+[[app]]
+name = "Comfy Desktop"
+category = "ai"
+detect.names = ["Comfy Desktop*", "com.todesktop.241012ess7yxs0e*", "comfy"]
+paths = [
+  { path = '~/Library/Application Support/Comfy Desktop', kind = "config" },
+  { path = '~/Library/Preferences/com.todesktop.241012ess7yxs0e.plist', kind = "config" },
+  { path = '~/Library/Caches/com.todesktop.241012ess7yxs0e*', kind = "cache" },
+  { path = '~/Library/Caches/comfyui-desktop-2-updater', kind = "cache" },
+  { path = '~/Library/Logs/Comfy Desktop', kind = "logs" },
+]
+
+[[app]]
+name = "DeepSeek Harness"
+category = "ai"
+detect.names = ["DeepSeek Harness*", "com.deepseek.dsh*", "deepseek-harness"]
+paths = [
+  { path = '~/.dsh', kind = "config" },
+  { path = '~/Library/Application Support/@deepseek-ai/dsh-desktop', kind = "config" },
+  { path = '~/Library/Application Support/DeepSeek Harness', kind = "config" },
+  { path = '~/Library/Preferences/com.deepseek.dsh.plist', kind = "config" },
+  { path = '~/Library/Caches/@deepseek-ai/dsh-desktop', kind = "cache" },
+  { path = '~/Library/Caches/@deepseek-aidsh-desktop-updater', kind = "cache" },
+  { path = '~/Library/Caches/com.deepseek.dsh', kind = "cache" },
+  { path = '~/Library/Caches/com.deepseek.dsh.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/@deepseek-ai/dsh-desktop', kind = "logs" },
+  { path = '~/Library/Logs/DeepSeek Harness', kind = "logs" },
+]
+
+[[app]]
+name = "Devin Desktop"
+category = "ai"
+detect.names = ["Devin*", "Windsurf*", "com.exafunction.windsurf*"]
+detect.exe = ["devin-desktop"]
+paths = [
+  { path = '~/.codeium', kind = "config" },
+  { path = '~/.windsurf', kind = "config" },
+  { path = '~/.devin', kind = "config" },
+  { path = '~/Library/Application Support/Windsurf', kind = "config" },
+  { path = '~/Library/Application Support/Devin', kind = "config" },
+  { path = '~/Library/Preferences/com.exafunction.windsurf.plist', kind = "config" },
+  { path = '~/Library/Caches/com.exafunction.windsurf', kind = "cache" },
+  { path = '~/Library/Caches/com.exafunction.windsurf.ShipIt', kind = "cache" },
+]
+notes = "Formerly Windsurf."
+
+[[app]]
+name = "FluidVoice"
+category = "ai"
+detect.names = ["FluidVoice*", "com.FluidApp.app*"]
+paths = [
+  { path = '~/Library/Application Support/com.FluidApp.app', kind = "config" },
+  { path = '~/Library/Application Support/FluidAudio', kind = "config" },
+  { path = '~/Library/Application Support/FluidVoice', kind = "config" },
+  { path = '~/Library/Preferences/com.FluidApp.app.plist', kind = "config" },
+  { path = '~/Library/Caches/com.FluidApp.app', kind = "cache" },
+  { path = '~/Library/Caches/FluidAudio', kind = "cache" },
+  { path = '~/Library/Logs/Fluid', kind = "logs" },
+]
+
+[[app]]
+name = "GitHub Copilot"
+category = "ai"
+detect.names = ["GitHub Copilot*", "copilot-cli*", "com.github.githubapp*", "Visual Studio Code*"]
+detect.exe = ["copilot"]
+paths = [
+  { path = '~/.copilot', kind = "config" },
+  { path = '~/.github-copilot-cli', kind = "config" },
+  { path = '~/Library/Application Support/com.github.githubapp', kind = "config" },
+  { path = '~/Library/Preferences/com.github.githubapp.plist', kind = "config" },
+  { path = '~/Library/Caches/com.github.githubapp', kind = "cache" },
+  { path = '~/Library/Caches/copilot', kind = "cache" },
+  { path = '~/Library/Caches/copilot-desktop-gh-*', kind = "cache" },
+  { path = '~/Library/Caches/github-copilot-git-*', kind = "cache" },
+  { path = '~/Library/Caches/github-copilot-sdk', kind = "cache" },
+]
+notes = ".copilot is also used by the editor extensions."
+
+[[app]]
+name = "GitHub Copilot for Xcode"
+category = "ai"
+detect.names = [
+  "GitHub Copilot for Xcode*", "com.github.CopilotForXcode*",
+  "VEKTX9H2N7.group.com.github.CopilotForXcode.prefs*", "github-copilot-for-xcode",
+]
+paths = [
+  { path = '~/Library/Application Support/com.github.CopilotForXcode', kind = "config" },
+  { path = '~/Library/Containers/com.github.CopilotForXcode.EditorExtension', kind = "data" },
+  { path = '~/Library/Group Containers/VEKTX9H2N7.group.com.github.CopilotForXcode', kind = "data" },
+  { path = '~/Library/Preferences/com.github.CopilotForXcode.plist', kind = "config" },
+  { path = '~/Library/Preferences/VEKTX9H2N7.group.com.github.CopilotForXcode.prefs.plist', kind = "config" },
+  { path = '~/Library/Logs/GitHubCopilot', kind = "logs" },
+]
+
+[[app]]
+name = "Google Antigravity / Gemini CLI"
+category = "ai"
+detect.names = ["Antigravity*", "com.google.antigravity*", "gemini-cli"]
+detect.exe = ["gemini", "antigravity", "agy"]
+env = ["GEMINI_*"]
+paths = [
+  { path = '~/.gemini', kind = "config" },
+  { path = '~/.antigravity', kind = "config" },
+  { path = '~/.antigravity-ide', kind = "config" },
+  { path = '~/.antigravity-ide-server', kind = "config" },
+  { path = '~/Library/Application Support/Antigravity', kind = "config" },
+  { path = '~/Library/Application Support/Antigravity IDE', kind = "config" },
+  { path = '~/Library/Preferences/com.google.antigravity.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.google.antigravity-ide.plist', kind = "config" },
+  { path = '~/Library/Caches/com.google.antigravity', kind = "cache" },
+  { path = '~/Library/Caches/com.google.antigravity.ShipIt', kind = "cache" },
+  { path = '~/Library/Caches/com.google.antigravity-ide', kind = "cache" },
+  { path = '~/Library/Caches/com.google.antigravity-ide.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/Antigravity', kind = "logs" },
+]
+
+[[app]]
+name = "Google Gemini"
+category = "ai"
+detect.names = ["Gemini", "com.google.GeminiMacOS*", "google-gemini"]
+paths = [
+  { path = '~/Library/Application Support/com.google.GeminiMacOS', kind = "config" },
+  { path = '~/Library/Application Support/com.google.GeminiMacOS.launcher', kind = "config" },
+  { path = '~/Library/Containers/com.google.GeminiMacOS.FinderSync', kind = "data" },
+  { path = '~/Library/Containers/com.google.GeminiMacOS.WidgetExtension', kind = "data" },
+  { path = '~/Library/Group Containers/group.com.google.gemini', kind = "data" },
+  { path = '~/Library/Preferences/com.google.GeminiMacOS.*', kind = "config" },
+  { path = '~/Library/Caches/com.google.GeminiMacOS', kind = "cache" },
+  { path = '~/Library/Caches/com.google.GeminiMacOS.launcher', kind = "cache" },
+]
+
+[[app]]
+name = "Goose"
+category = "ai"
+detect.names = ["Goose", "Goose *", "block-goose"]
+detect.exe = ["goose"]
+paths = [
+  { path = '~/Library/Application Support/Goose', kind = "config" },
+  { path = '~/Library/Preferences/com.electron.goose.plist', kind = "config" },
+]
+
+[[app]]
+name = "Grok Bot"
+category = "ai"
+detect.names = ["Grok Bot*", "com.anysphere.sand*", "grok-bot"]
+paths = [
+  { path = '~/Library/Application Support/com.anysphere.sand', kind = "config" },
+  { path = '~/Library/Application Support/Grok Bot', kind = "config" },
+  { path = '~/Library/Preferences/com.anysphere.sand.plist', kind = "config" },
+  { path = '~/Library/Caches/com.anysphere.sand', kind = "cache" },
+  { path = '~/Library/Logs/Grok Bot', kind = "logs" },
+]
+
+[[app]]
+name = "Handy"
+category = "ai"
+detect.names = ["Handy", "Handy *"]
+paths = [
+  { path = '~/Library/Application Support/com.pais.handy', kind = "config" },
+  { path = '~/Library/Caches/com.pais.handy', kind = "cache" },
+  { path = '~/Library/Logs/com.pais.handy', kind = "logs" },
+]
+
+[[app]]
+name = "Herdr"
+category = "ai"
+detect.names = ["Herdr", "Herdr *", "dev.herdr.app*", "herdr-app"]
+detect.exe = ["herdr-app"]
+paths = [
+  { path = '~/.config/herdr-app', kind = "config" },
+  { path = '~/Library/Preferences/dev.herdr.app.plist', kind = "config" },
+]
+
+[[app]]
+name = "Hermes Agent"
+category = "ai"
+detect.names = ["Hermes Agent*", "com.nousresearch.hermes*", "hermes-desktop"]
+paths = [
+  { path = '~/.cache/hermes-pycache', kind = "cache" },
+  { path = '~/Library/Application Support/Hermes', kind = "config" },
+  { path = '~/Library/Preferences/com.nousresearch.hermes-bundled.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.nousresearch.hermes.plist', kind = "config" },
+  { path = '~/Library/Caches/com.nousresearch.hermes-bundled.ShipIt', kind = "cache" },
+  { path = '~/Library/Caches/com.nousresearch.hermes.setup', kind = "cache" },
+  { path = '~/Library/Caches/hermes-setup', kind = "cache" },
+  { path = '~/Library/Caches/hermesbundled-updater', kind = "cache" },
+]
+
+[[app]]
+name = "Kiro"
+category = "ai"
+detect.names = ["Kiro*", "dev.kiro.*"]
+detect.exe = ["kiro", "kiro-cli"]
+paths = [
+  { path = '~/.kiro', kind = "config" },
+  { path = '~/Library/Application Support/Kiro', kind = "config" },
+  { path = '~/Library/Application Support/kiro-cli', kind = "config" },
+  { path = '~/Library/Preferences/dev.kiro.desktop.plist', kind = "config" },
+  { path = '~/Library/Preferences/dev.kiro.cli.plist', kind = "config" },
+  { path = '~/Library/Caches/dev.kiro.cli', kind = "cache" },
+]
+
+[[app]]
+name = "MacWhisper"
+category = "ai"
+detect.names = ["MacWhisper*", "com.goodsnooze.MacWhisper*"]
+detect.exe = ["mw"]
+paths = [
+  { path = '~/Library/Application Support/com.goodsnooze.MacWhisper', kind = "config" },
+  { path = '~/Library/Application Support/MacWhisper', kind = "config" },
+  { path = '~/Library/Containers/com.goodsnooze.MacWhisper', kind = "data" },
+  { path = '~/Library/Containers/com.goodsnooze.MacWhisper.ShareExtension', kind = "data" },
+  { path = '~/Library/Group Containers/8Q7TMPA46J.group.com.goodsnooze.macwhisper.share', kind = "data" },
+  { path = '~/Library/Preferences/com.goodsnooze.MacWhisper.plist', kind = "config" },
+  { path = '~/Library/Caches/com.goodsnooze.MacWhisper', kind = "cache" },
+]
+
+[[app]]
+name = "Maestro"
+category = "ai"
+detect.names = ["Maestro*", "com.maestro.app*"]
+paths = [
+  { path = '~/Library/Application Support/maestro', kind = "config" },
+  { path = '~/Library/Preferences/com.maestro.app.plist', kind = "config" },
+]
+
+[[app]]
+name = "OpenClaw"
+category = "ai"
+detect.names = ["OpenClaw*", "bot.molt.mac*", "ai.openclaw.mac*", "bot.molt.shared*", "ai.openclaw.shared*"]
+detect.exe = ["openclaw"]
+paths = [
+  { path = '~/.openclaw', kind = "config" },
+  { path = '~/Library/Application Support/OpenClaw', kind = "config" },
+  { path = '~/Library/Preferences/ai.openclaw.mac.plist', kind = "config" },
+  { path = '~/Library/Preferences/ai.openclaw.shared.plist', kind = "config" },
+  { path = '~/Library/Preferences/bot.molt.mac.plist', kind = "config" },
+  { path = '~/Library/Preferences/bot.molt.shared.plist', kind = "config" },
+  { path = '~/Library/Caches/ai.openclaw.mac', kind = "cache" },
+  { path = '~/Library/Caches/openclaw', kind = "cache" },
+]
+
+[[app]]
+name = "OpenCode"
+category = "ai"
+detect.names = ["OpenCode*", "ai.opencode.desktop*"]
+detect.exe = ["opencode"]
+paths = [
+  { path = '~/.config/opencode', kind = "config" },
+  { path = '~/.local/share/opencode', kind = "config" },
+  { path = '~/Library/Application Support/ai.opencode.desktop', kind = "config" },
+  { path = '~/Library/Preferences/ai.opencode.desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/ai.opencode.desktop', kind = "cache" },
+  { path = '~/Library/Logs/ai.opencode.desktop', kind = "logs" },
+]
+
+[[app]]
+name = "Osaurus"
+category = "ai"
+detect.names = ["Osaurus*", "com.dinoki.osaurus*"]
+detect.exe = ["osaurus"]
+paths = [
+  { path = '~/Library/Application Support/com.dinoki.osaurus', kind = "config" },
+  { path = '~/Library/Application Support/Osaurus', kind = "config" },
+  { path = '~/Library/Preferences/com.dinoki.osaurus.plist', kind = "config" },
+  { path = '~/Library/Caches/com.dinoki.osaurus', kind = "cache" },
+  { path = '~/Library/Logs/Osaurus', kind = "logs" },
+]
+
+[[app]]
+name = "Paseo"
+category = "ai"
+detect.names = ["Paseo", "Paseo *", "sh.paseo.desktop*"]
+detect.exe = ["paseo"]
+paths = [
+  { path = '~/Library/Application Support/Paseo', kind = "config" },
+  { path = '~/Library/Preferences/sh.paseo.desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/@getpaseodesktop-updater', kind = "cache" },
+  { path = '~/Library/Caches/sh.paseo.desktop', kind = "cache" },
+  { path = '~/Library/Caches/sh.paseo.desktop.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/Paseo', kind = "logs" },
+]
+
+[[app]]
+name = "supacode"
+category = "ai"
+detect.names = ["supacode*", "app.supabit.supacode*"]
+paths = [
+  { path = '~/Library/Application Support/app.supabit.supacode', kind = "config" },
+  { path = '~/Library/Preferences/app.supabit.supacode.plist', kind = "config" },
+  { path = '~/Library/Caches/app.supabit.supacode', kind = "cache" },
+]
+
+[[app]]
+name = "Superwhisper"
+category = "ai"
+detect.names = ["superwhisper*", "com.superduper.superwhisper*"]
+paths = [
+  { path = '~/Library/Application Support/superwhisper', kind = "config" },
+  { path = '~/Library/Preferences/com.superduper.superwhisper.plist', kind = "config" },
+  { path = '~/Library/Caches/com.superduper.superwhisper', kind = "cache" },
+]
+
+[[app]]
+name = "T3 Code"
+category = "ai"
+detect.names = ["T3 Code*", "com.t3tools.t3code*", "t3-code"]
+paths = [
+  { path = '~/Library/Application Support/T3 Code (Alpha)', kind = "config" },
+  { path = '~/Library/Application Support/t3code', kind = "config" },
+  { path = '~/Library/Application Support/t3code-v2', kind = "config" },
+  { path = '~/Library/Preferences/com.t3tools.t3code.plist', kind = "config" },
+  { path = '~/Library/Caches/com.t3tools.t3code', kind = "cache" },
+  { path = '~/Library/Caches/t3code-updater', kind = "cache" },
+]
+
+[[app]]
+name = "Upscayl"
+category = "ai"
+detect.names = ["Upscayl*", "org.upscayl.app*"]
+paths = [
+  { path = '~/Library/Application Support/Upscayl', kind = "config" },
+  { path = '~/Library/Preferences/org.upscayl.app.plist', kind = "config" },
+]
+
+[[app]]
+name = "VoiceInk"
+category = "ai"
+detect.names = ["VoiceInk*", "com.prakashjoshipax.VoiceInk*"]
+paths = [
+  { path = '~/Library/Application Support/com.prakashjoshipax.VoiceInk', kind = "config" },
+  { path = '~/Library/Application Support/VoiceInk', kind = "config" },
+  { path = '~/Library/Preferences/com.prakashjoshipax.VoiceInk.plist', kind = "config" },
+  { path = '~/Library/Caches/com.prakashjoshipax.VoiceInk', kind = "cache" },
+]
+
+[[app]]
+name = "Wispr Flow"
+category = "ai"
+detect.names = ["Wispr Flow*", "wispr-flow"]
+paths = [
+  { path = '~/Library/Application Support/Wispr Flow', kind = "config" },
+  { path = '~/Library/Preferences/com.electron.wispr-flow.plist', kind = "config" },
+  { path = '~/Library/Caches/com.electron.wispr-flow', kind = "cache" },
+  { path = '~/Library/Caches/com.electron.wispr-flow.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/Wispr Flow', kind = "logs" },
 ]
 
 # ============================== Shared folders ==============================
@@ -249,6 +696,717 @@ paths = [
 ]
 notes = "DerivedData and simulators can take tens of GB."
 
+[[app]]
+name = "Alacritty"
+category = "development"
+detect.names = ["Alacritty*"]
+detect.exe = ["alacritty"]
+paths = [ { path = '~/Library/Preferences/org.alacritty.plist', kind = "config" } ]
+
+[[app]]
+name = "Android Studio / SDK"
+category = "development"
+detect.names = ["Android Studio*", "com.google.android.studio*", "android-platform-tools", "android-commandlinetools"]
+detect.exe = ["adb", "studio", "sdkmanager"]
+env = [
+  "ANDROID_HOME", "ANDROID_SDK_ROOT", "ANDROID_SDK_HOME", "ANDROID_USER_HOME", "ANDROID_NDK_HOME"
+]
+paths = [
+  { path = '~/.android', kind = "data" },
+  { path = '~/Library/Application Support/Google/AndroidStudio*', kind = "config" },
+  { path = '~/Library/Preferences/com.google.android.studio.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.android.Emulator.plist', kind = "config" },
+  { path = '~/Library/Caches/Google/AndroidStudio*', kind = "cache" },
+  { path = '~/Library/Logs/Google/AndroidStudio*', kind = "logs" },
+]
+notes = "Emulator virtual machines are in .android/avd."
+
+[[app]]
+name = "Another Redis Desktop Manager"
+category = "development"
+detect.names = [
+  "Another Redis Desktop Manager*", "me.qii404.another-redis-desktop-manager*",
+  "another-redis-desktop-manager",
+]
+paths = [
+  { path = '~/Library/Application Support/another-redis-desktop-manager', kind = "config" },
+  { path = '~/Library/Preferences/me.qii404.another-redis-desktop-manager.plist', kind = "config" },
+]
+
+[[app]]
+name = "Arduino IDE"
+category = "development"
+detect.names = ["Arduino IDE*", "arduino-ide"]
+paths = [
+  { path = '~/.arduino15', kind = "config" },
+  { path = '~/.arduinoIDE', kind = "config" },
+  { path = '~/Library/Application Support/arduino-ide', kind = "config" },
+  { path = '~/Library/Preferences/cc.arduino.IDE*.plist', kind = "config" },
+  { path = '~/Library/Logs/Arduino IDE', kind = "logs" },
+]
+
+[[app]]
+name = "Azure CLI"
+category = "development"
+detect.names = ["Azure CLI*", "azure-cli"]
+detect.exe = ["az"]
+paths = [ { path = '~/.azure', kind = "config" } ]
+notes = "Contains the sign-in data, also used by other Azure tools."
+
+[[app]]
+name = "Beekeeper Studio"
+category = "development"
+detect.names = ["Beekeeper Studio*", "io.beekeeperstudio.desktop*", "beekeeper-studio"]
+paths = [
+  { path = '~/Library/Application Support/beekeeper-studio', kind = "config" },
+  { path = '~/Library/Application Support/Caches/beekeeper-studio-updater', kind = "cache" },
+  { path = '~/Library/Preferences/io.beekeeperstudio.desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/io.beekeeperstudio.desktop', kind = "cache" },
+  { path = '~/Library/Caches/io.beekeeperstudio.desktop.ShipIt', kind = "cache" },
+]
+
+[[app]]
+name = "Bruno"
+category = "development"
+detect.names = ["Bruno", "Bruno *", "com.usebruno.app*"]
+paths = [
+  { path = '~/Library/Application Support/bruno', kind = "config" },
+  { path = '~/Library/Preferences/com.usebruno.app.plist', kind = "config" },
+  { path = '~/Library/Logs/bruno', kind = "logs" },
+]
+
+[[app]]
+name = "Burp Suite"
+category = "development"
+detect.names = ["Burp Suite*", "burp-suite"]
+paths = [
+  { path = '~/.BurpSuite', kind = "config" },
+  { path = '~/Library/Preferences/com.install4j.6592-1155-2163-3973.70.plist', kind = "config" },
+]
+
+[[app]]
+name = "Conda"
+category = "development"
+detect.names = ["Anaconda*", "Miniconda*", "Miniforge*"]
+detect.exe = ["conda", "mamba"]
+env = ["CONDA_*"]
+paths = [
+  { path = '~/.continuum', kind = "config" },
+  { path = '~/.anaconda', kind = "config" },
+  { path = '~/.conda', kind = "config" },
+  { path = '~/.condarc', kind = "config" },
+]
+
+[[app]]
+name = "CotEditor"
+category = "development"
+detect.names = ["CotEditor*", "com.coteditor.CotEditor*"]
+detect.exe = ["cot"]
+paths = [
+  { path = '~/Library/Containers/com.coteditor.CotEditor', kind = "data" },
+  { path = '~/Library/Preferences/com.coteditor.CotEditor.plist', kind = "config" },
+  { path = '~/Library/Caches/com.coteditor.CotEditor', kind = "cache" },
+]
+
+[[app]]
+name = "DB Browser for SQLite"
+category = "development"
+detect.names = [
+  "DB Browser for SQLite*", "net.sourceforge.sqlitebrowser*", "com.sqlitebrowser.sqlitebrowser*",
+  "db-browser-for-sqlite",
+]
+paths = [
+  { path = '~/Library/Preferences/com.sqlitebrowser.sqlitebrowser.plist', kind = "config" },
+  { path = '~/Library/Preferences/net.sourceforge.sqlitebrowser.plist', kind = "config" },
+]
+
+[[app]]
+name = "DBeaver"
+category = "development"
+detect.names = ["DBeaver*", "org.jkiss.dbeaver.core.product*"]
+detect.exe = ["dbeaver"]
+paths = [
+  { path = '~/Library/Preferences/org.jkiss.dbeaver.core.product.plist', kind = "config" },
+  { path = '~/Library/Caches/org.jkiss.dbeaver.core.product', kind = "cache" },
+]
+
+[[app]]
+name = "DBX"
+category = "development"
+detect.names = ["DBX", "DBX *", "com.dbx.app*"]
+paths = [
+  { path = '~/Library/Application Support/com.dbx.app', kind = "config" },
+  { path = '~/Library/Preferences/com.dbx.app.plist', kind = "config" },
+  { path = '~/Library/Caches/com.dbx.app', kind = "cache" },
+  { path = '~/Library/Logs/com.dbx.app', kind = "logs" },
+]
+
+[[app]]
+name = "Emacs"
+category = "development"
+detect.names = ["Emacs", "Emacs *", "org.gnu.Emacs*", "emacs-app"]
+detect.exe = ["emacs"]
+paths = [
+  { path = '~/Library/Preferences/org.gnu.Emacs.plist', kind = "config" },
+  { path = '~/Library/Caches/org.gnu.Emacs', kind = "cache" },
+]
+
+[[app]]
+name = "Flutter"
+category = "development"
+detect.names = ["Flutter SDK*", "flutter"]
+detect.exe = ["dart", "flutter"]
+env = ["FLUTTER_ROOT", "PUB_CACHE"]
+paths = [ { path = '~/.flutter', kind = "config" } ]
+
+[[app]]
+name = "Fork"
+category = "development"
+detect.names = ["Fork", "Fork *", "com.DanPristupov.Fork*"]
+detect.exe = ["fork"]
+paths = [
+  { path = '~/Library/Application Support/com.DanPristupov.Fork', kind = "config" },
+  { path = '~/Library/Application Support/Fork', kind = "config" },
+  { path = '~/Library/Preferences/com.DanPristupov.Fork.plist', kind = "config" },
+  { path = '~/Library/Caches/com.DanPristupov.Fork', kind = "cache" },
+  { path = '~/Library/Logs/Fork.log', kind = "logs" },
+]
+
+[[app]]
+name = "Freelens"
+category = "development"
+detect.names = ["Freelens*", "app.freelens.Freelens*"]
+paths = [
+  { path = '~/Library/Application Support/Freelens', kind = "config" },
+  { path = '~/Library/Preferences/app.freelens.Freelens.plist', kind = "config" },
+  { path = '~/Library/Logs/Freelens', kind = "logs" },
+]
+
+[[app]]
+name = "Ghostty"
+category = "development"
+detect.names = ["Ghostty*", "com.mitchellh.ghostty*"]
+paths = [
+  { path = '~/.cache/ghostty', kind = "cache" },
+  { path = '~/.config/ghostty', kind = "config" },
+  { path = '~/Library/Application Support/com.mitchellh.ghostty', kind = "config" },
+  { path = '~/Library/Preferences/com.mitchellh.ghostty.plist', kind = "config" },
+  { path = '~/Library/Caches/com.mitchellh.ghostty', kind = "cache" },
+]
+
+[[app]]
+name = "Git Credential Manager"
+category = "development"
+detect.names = ["Git Credential Manager*", "com.microsoft.gitcredentialmanager*", "git-credential-manager"]
+paths = [
+  { path = '~/Library/Preferences/git-credential-manager-ui.plist', kind = "config" },
+  { path = '~/Library/Preferences/git-credential-manager.plist', kind = "config" },
+]
+
+[[app]]
+name = "GitHub Desktop"
+category = "development"
+detect.names = ["GitHub Desktop*", "com.github.GitHubClient*", "github"]
+detect.exe = ["github"]
+paths = [
+  { path = '~/Library/Application Support/com.github.GitHubClient', kind = "config" },
+  { path = '~/Library/Application Support/com.github.GitHubClient.ShipIt', kind = "cache" },
+  { path = '~/Library/Application Support/GitHub Desktop', kind = "config" },
+  { path = '~/Library/Preferences/com.github.GitHubClient.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.github.GitHubClient.plist', kind = "config" },
+  { path = '~/Library/Caches/com.github.GitHubClient', kind = "cache" },
+  { path = '~/Library/Caches/com.github.GitHubClient.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/GitHub Desktop', kind = "logs" },
+]
+
+[[app]]
+name = "Godot Engine"
+category = "development"
+detect.names = ["Godot*", "org.godotengine.godot*", "com.godotengine.*"]
+detect.exe = ["godot"]
+paths = [
+  { path = '~/Library/Application Support/Godot', kind = "config" },
+  { path = '~/Library/Caches/Godot', kind = "cache" },
+]
+
+[[app]]
+name = "Google Cloud CLI"
+category = "development"
+detect.names = ["gcloud-cli", "google-cloud-sdk"]
+detect.exe = ["gcloud"]
+env = ["CLOUDSDK_*"]
+paths = [ { path = '~/.config/gcloud', kind = "config" } ]
+notes = "Contains sign-in data, also used by the Google Cloud libraries."
+
+[[app]]
+name = "Headlamp"
+category = "development"
+detect.names = ["Headlamp*", "com.kinvolk.headlamp*"]
+paths = [
+  { path = '~/Library/Application Support/Headlamp', kind = "config" },
+  { path = '~/Library/Preferences/com.kinvolk.headlamp.plist', kind = "config" },
+  { path = '~/Library/Logs/Headlamp', kind = "logs" },
+]
+
+[[app]]
+name = "Insomnia"
+category = "development"
+detect.names = ["Insomnia*", "com.insomnia.app*"]
+paths = [
+  { path = '~/Library/Application Support/Insomnia', kind = "config" },
+  { path = '~/Library/Preferences/com.insomnia.app.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.insomnia.app.plist', kind = "config" },
+  { path = '~/Library/Caches/com.insomnia.app', kind = "cache" },
+  { path = '~/Library/Caches/com.insomnia.app.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/Insomnia', kind = "logs" },
+]
+
+[[app]]
+name = "iTerm2"
+category = "development"
+detect.names = ["iTerm", "iTerm *", "com.googlecode.iterm2*", "iterm2"]
+paths = [
+  { path = '~/Library/Application Support/iTerm', kind = "config" },
+  { path = '~/Library/Application Support/iTerm2', kind = "config" },
+  { path = '~/Library/Containers/com.googlecode.iterm2.iTermFileProvider', kind = "data" },
+  { path = '~/Library/Preferences/com.googlecode.iterm2.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.googlecode.iterm2.private.plist', kind = "config" },
+  { path = '~/Library/Caches/com.googlecode.iterm2', kind = "cache" },
+]
+
+[[app]]
+name = "kitty"
+category = "development"
+detect.names = ["kitty", "kitty *", "net.kovidgoyal.kitty*"]
+paths = [
+  { path = '~/Library/Preferences/kitty', kind = "config" },
+  { path = '~/Library/Preferences/net.kovidgoyal.kitty.plist', kind = "config" },
+  { path = '~/Library/Caches/kitty', kind = "cache" },
+]
+
+[[app]]
+name = "Lens"
+category = "development"
+detect.names = ["Lens", "Lens *"]
+paths = [
+  { path = '~/Library/Application Support/Lens', kind = "config" },
+  { path = '~/Library/Preferences/com.electron.kontena-lens.plist', kind = "config" },
+  { path = '~/Library/Caches/Lens', kind = "cache" },
+  { path = '~/Library/Logs/Lens', kind = "logs" },
+]
+
+[[app]]
+name = "MacTeX"
+category = "development"
+detect.names = ["MacTeX*", "TeXShop*", "BibDesk*", "LaTeXiT*", "TeX Live Utility*", "org.tug.mactex*", "mactex*"]
+paths = [
+  { path = '~/Library/Application Support/BibDesk', kind = "config" },
+  { path = '~/Library/Application Support/LaTeXiT', kind = "config" },
+  { path = '~/Library/Application Support/TeX Live Utility', kind = "config" },
+  { path = '~/Library/Application Support/TeXShop', kind = "config" },
+  { path = '~/Library/Containers/fr.chachatelier.pierre.LaTeXiT.appex', kind = "data" },
+  { path = '~/Library/Group Containers/*.fr.chachatelier.pierre.LaTeXiT', kind = "data" },
+  { path = '~/Library/Preferences/edu.ucsd.cs.mmccrack.bibdesk.plist', kind = "config" },
+  { path = '~/Library/Preferences/fr.chachatelier.pierre.LaTeXiT.plist', kind = "config" },
+  { path = '~/Library/Preferences/TeXShop.plist', kind = "config" },
+  { path = '~/Library/Caches/edu.ucsd.cs.mmccrack.bibdesk', kind = "cache" },
+  { path = '~/Library/Caches/fr.chachatelier.pierre.LaTeXiT', kind = "cache" },
+  { path = '~/Library/Caches/TeXShop', kind = "cache" },
+]
+
+[[app]]
+name = "Meld"
+category = "development"
+detect.names = ["Meld", "Meld *", "org.gnome.Meld*"]
+paths = [
+  { path = '~/.local/share/meld', kind = "config" },
+  { path = '~/Library/Application Support/org.gnome.Meld', kind = "config" },
+  { path = '~/Library/Preferences/org.gnome.Meld.plist', kind = "config" },
+  { path = '~/Library/Caches/org.gnome.Meld', kind = "cache" },
+]
+
+[[app]]
+name = "mitmproxy"
+category = "development"
+detect.names = ["mitmproxy*"]
+detect.exe = ["mitmdump", "mitmproxy", "mitmweb"]
+paths = [ { path = '~/.mitmproxy', kind = "config" } ]
+
+[[app]]
+name = "MongoDB Compass"
+category = "development"
+detect.names = ["MongoDB Compass*", "com.mongodb.compass*", "mongodb-compass"]
+paths = [
+  { path = '~/Library/Application Support/MongoDB Compass', kind = "config" },
+  { path = '~/Library/Preferences/com.mongodb.compass.plist', kind = "config" },
+  { path = '~/Library/Caches/MongoDB Compass', kind = "cache" },
+]
+
+[[app]]
+name = "Multipass"
+category = "development"
+detect.names = ["Multipass*", "com.canonical.multipass.*"]
+detect.exe = ["multipass"]
+paths = [
+  { path = '/Library/Application Support/com.canonical.multipass', kind = "app" },
+  { path = '~/Library/Application Support/com.canonical.multipassGui', kind = "config" },
+  { path = '~/Library/Application Support/multipass', kind = "config" },
+  { path = '~/Library/Application Support/multipass-gui', kind = "config" },
+  { path = '~/Library/Preferences/multipass', kind = "config" },
+]
+notes = "The virtual machines are in a system folder, not here."
+
+[[app]]
+name = "MySQL Workbench"
+category = "development"
+detect.names = [
+  "MySQL Workbench*", "com.oracle.mysqlworkbench*", "com.oracle.workbench.MySQLWorkbench*",
+  "mysqlworkbench",
+]
+paths = [
+  { path = '~/Library/Application Support/MySQL Workbench', kind = "config" },
+  { path = '~/Library/Preferences/com.oracle.mysqlworkbench.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.oracle.workbench.MySQLWorkbench.plist', kind = "config" },
+  { path = '~/Library/Caches/com.oracle.workbench.MySQLWorkbench', kind = "cache" },
+]
+
+[[app]]
+name = "ngrok"
+category = "development"
+detect.names = ["ngrok", "ngrok *"]
+detect.exe = ["ngrok"]
+paths = [
+  { path = '~/.ngrok3', kind = "config" },
+  { path = '~/Library/Application Support/ngrok', kind = "config" },
+]
+
+[[app]]
+name = "OpenLens"
+category = "development"
+detect.names = ["OpenLens*"]
+paths = [
+  { path = '~/Library/Application Support/OpenLens', kind = "config" },
+  { path = '~/Library/Logs/OpenLens', kind = "logs" },
+]
+
+[[app]]
+name = "OrbStack"
+category = "development"
+detect.names = ["OrbStack*", "dev.kdrag0n.MacVirt*"]
+detect.exe = ["orbctl", "orb"]
+paths = [
+  { path = '~/.orbstack', kind = "data" },
+  { path = '~/Library/Group Containers/*.dev.orbstack', kind = "data" },
+  { path = '~/Library/Preferences/dev.kdrag0n.MacVirt.plist', kind = "config" },
+  { path = '~/Library/Caches/dev.kdrag0n.MacVirt', kind = "cache" },
+]
+notes = "The Group Containers folder holds the Docker images, the volumes and the Linux machines."
+
+[[app]]
+name = "pgAdmin4"
+category = "development"
+detect.names = ["pgAdmin*", "org.pgadmin.pgadmin4*"]
+paths = [
+  { path = '~/.pgadmin', kind = "config" },
+  { path = '~/Library/Application Support/pgAdmin 4', kind = "config" },
+  { path = '~/Library/Preferences/org.pgadmin.pgadmin4.plist', kind = "config" },
+  { path = '~/Library/Caches/pgAdmin 4', kind = "cache" },
+]
+
+[[app]]
+name = "Podman Desktop"
+category = "development"
+detect.names = ["Podman Desktop*", "io.podmandesktop.PodmanDesktop*", "podman-desktop"]
+paths = [
+  { path = '~/.local/share/containers/podman-desktop', kind = "config" },
+  { path = '~/Library/Application Support/Podman Desktop', kind = "config" },
+  { path = '~/Library/Preferences/io.podmandesktop.PodmanDesktop.plist', kind = "config" },
+]
+
+[[app]]
+name = "Postman"
+category = "development"
+detect.names = ["Postman*", "com.postmanlabs.mac*"]
+paths = [
+  { path = '~/Library/Application Support/com.postmanlabs.mac.ShipIt', kind = "cache" },
+  { path = '~/Library/Application Support/Postman', kind = "config" },
+  { path = '~/Library/Preferences/com.postmanlabs.mac.plist', kind = "config" },
+  { path = '~/Library/Caches/com.postmanlabs.mac', kind = "cache" },
+  { path = '~/Library/Caches/com.postmanlabs.mac.ShipIt', kind = "cache" },
+  { path = '~/Library/Caches/Postman', kind = "cache" },
+]
+
+[[app]]
+name = "Proxyman"
+category = "development"
+detect.names = ["Proxyman*", "com.proxyman.NSProxy*", "com.proxyman.iconappmanager.userdefaults*"]
+detect.exe = ["proxyman-cli"]
+paths = [
+  { path = '~/.proxyman*', kind = "config" },
+  { path = '~/Library/Application Support/com.proxyman', kind = "config" },
+  { path = '~/Library/Application Support/com.proxyman.NSProxy', kind = "config" },
+  { path = '~/Library/Application Support/Proxyman', kind = "config" },
+  { path = '~/Library/Preferences/com.proxyman.iconappmanager.userdefaults.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.proxyman.NSProxy.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.proxyman.plist', kind = "config" },
+  { path = '~/Library/Caches/com.proxyman.NSProxy', kind = "cache" },
+  { path = '~/Library/Caches/Proxyman', kind = "cache" },
+]
+
+[[app]]
+name = "Quarto"
+category = "development"
+detect.names = ["quarto*", "org.rstudio.quarto*"]
+detect.exe = ["quarto"]
+paths = [
+  { path = '~/Library/Application Support/quarto', kind = "config" },
+  { path = '~/Library/Application Support/quarto-writer', kind = "config" },
+  { path = '~/Library/Caches/quarto', kind = "cache" },
+]
+
+[[app]]
+name = "R"
+category = "development"
+detect.names = ["R", "org.R-project*", "r-app"]
+detect.exe = ["R"]
+paths = [
+  { path = '~/.R', kind = "config" },
+  { path = '~/Library/Caches/org.R-project.R', kind = "cache" },
+]
+
+[[app]]
+name = "Rancher Desktop"
+category = "development"
+detect.names = ["Rancher Desktop*", "io.rancherdesktop.app*", "rancher"]
+paths = [
+  { path = '~/.kuberlr', kind = "config" },
+  { path = '~/.rd', kind = "config" },
+  { path = '~/Library/Application Support/Caches/rancher-desktop-updater', kind = "cache" },
+  { path = '~/Library/Application Support/Rancher Desktop', kind = "config" },
+  { path = '~/Library/Application Support/rancher-desktop', kind = "config" },
+  { path = '~/Library/Preferences/io.rancherdesktop.app.plist', kind = "config" },
+  { path = '~/Library/Preferences/rancher-desktop', kind = "config" },
+  { path = '~/Library/Caches/io.rancherdesktop.app*', kind = "cache" },
+  { path = '~/Library/Caches/rancher-desktop', kind = "cache" },
+  { path = '~/Library/Logs/rancher-desktop', kind = "logs" },
+]
+
+[[app]]
+name = "Redis Insight"
+category = "development"
+detect.names = ["Redis Insight*", "redis-insight"]
+paths = [
+  { path = '~/.redisinsight-app', kind = "config" },
+  { path = '~/Library/Application Support/RedisInsight', kind = "config" },
+  { path = '~/Library/Preferences/org.RedisLabs.RedisInsight-V*.plist', kind = "config" },
+  { path = '~/Library/Caches/org.RedisLabs.RedisInsight-V*', kind = "cache" },
+  { path = '~/Library/Logs/RedisInsight', kind = "logs" },
+]
+
+[[app]]
+name = "RStudio"
+category = "development"
+detect.names = ["RStudio*", "com.rstudio.desktop*"]
+paths = [
+  { path = '~/Library/Application Support/RStudio', kind = "config" },
+  { path = '~/Library/Preferences/com.rstudio.desktop.plist', kind = "config" },
+]
+
+[[app]]
+name = "Sentry CLI"
+category = "development"
+detect.names = ["Sentry CLI*", "sentry-cli"]
+detect.exe = ["sentry-cli"]
+paths = [ { path = '~/.sentryclirc', kind = "config" } ]
+
+[[app]]
+name = "Sequel Ace"
+category = "development"
+detect.names = ["Sequel Ace*", "com.sequel-ace.sequel-ace*", "sequel-ace"]
+paths = [
+  { path = '~/Library/Containers/com.sequel-ace.sequel-ace', kind = "data" },
+  { path = '~/Library/Group Containers/NKQ4HJ66PX.sequel-ace', kind = "data" },
+]
+
+[[app]]
+name = "Sourcetree"
+category = "development"
+detect.names = ["Sourcetree*", "com.torusknot.SourceTreeNotMAS*"]
+detect.exe = ["stree"]
+paths = [
+  { path = '~/Library/Application Support/SourceTree', kind = "config" },
+  { path = '~/Library/Preferences/com.torusknot.SourceTreeNotMAS.LSSharedFileList.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.torusknot.SourceTreeNotMAS.plist', kind = "config" },
+  { path = '~/Library/Caches/com.torusknot.SourceTreeNotMAS', kind = "cache" },
+  { path = '~/Library/Logs/Sourcetree', kind = "logs" },
+]
+
+[[app]]
+name = "Sublime Text"
+category = "development"
+detect.names = ["Sublime Text*", "com.sublimetext.3*", "com.sublimetext.4*", "sublime-text"]
+detect.exe = ["subl"]
+paths = [
+  { path = '~/Library/Application Support/Sublime Text (Safe Mode)', kind = "config" },
+  { path = '~/Library/Application Support/Sublime Text 3', kind = "config" },
+  { path = '~/Library/Application Support/Sublime Text', kind = "config" },
+  { path = '~/Library/Preferences/com.sublimetext.4.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.sublimetext.3.plist', kind = "config" },
+  { path = '~/Library/Caches/com.sublimetext.4', kind = "cache" },
+  { path = '~/Library/Caches/com.sublimetext.3', kind = "cache" },
+  { path = '~/Library/Caches/Sublime Text (Safe Mode)', kind = "cache" },
+  { path = '~/Library/Caches/Sublime Text 3', kind = "cache" },
+  { path = '~/Library/Caches/Sublime Text', kind = "cache" },
+]
+
+[[app]]
+name = "Tabby"
+category = "development"
+detect.names = ["Tabby", "Tabby *", "org.tabby.helper*"]
+paths = [
+  { path = '~/Library/Application Support/tabby', kind = "config" },
+  { path = '~/Library/Preferences/org.tabby.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.tabby.plist', kind = "config" },
+  { path = '~/Library/Caches/org.tabby', kind = "cache" },
+  { path = '~/Library/Caches/org.tabby.ShipIt', kind = "cache" },
+]
+
+[[app]]
+name = "TablePlus"
+category = "development"
+detect.names = ["TablePlus*", "com.tinyapp.TablePlus*"]
+paths = [
+  { path = '~/Library/Application Support/com.tinyapp.TablePlus', kind = "config" },
+  { path = '~/Library/Preferences/com.tinyapp.TablePlus.plist', kind = "config" },
+  { path = '~/Library/Caches/com.tinyapp.TablePlus', kind = "cache" },
+]
+
+[[app]]
+name = "Termius"
+category = "development"
+detect.names = ["Termius*", "com.termius-dmg.mac*"]
+paths = [
+  { path = '~/.termius', kind = "config" },
+  { path = '~/Library/Application Support/Termius', kind = "config" },
+  { path = '~/Library/Preferences/com.termius-dmg.mac.plist', kind = "config" },
+  { path = '~/Library/Logs/Termius', kind = "logs" },
+]
+
+[[app]]
+name = "Tuist"
+category = "development"
+detect.names = ["Tuist", "Tuist *"]
+detect.exe = ["tuist"]
+paths = [ { path = '~/.tuist', kind = "config" } ]
+
+[[app]]
+name = "Unity Hub"
+category = "development"
+detect.names = ["Unity Hub*", "com.unity3d.unityhub*", "unity-hub"]
+paths = [
+  { path = '~/Library/Application Support/UnityHub', kind = "config" },
+  { path = '~/Library/Preferences/com.unity3d.unityhub.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.unity3d.unityhub.plist', kind = "config" },
+]
+
+[[app]]
+name = "Vagrant"
+category = "development"
+detect.names = ["Vagrant*", "com.vagrant.vagrant*"]
+detect.exe = ["vagrant"]
+env = ["VAGRANT_HOME"]
+paths = [ { path = '~/.vagrant.d', kind = "data" } ]
+notes = "Contains the downloaded boxes."
+
+[[app]]
+name = "VirtualBox"
+category = "development"
+detect.names = ["Oracle VirtualBox*", "org.virtualbox.pkg.*", "virtualbox"]
+detect.exe = ["VBoxManage"]
+paths = [
+  { path = '/Library/Application Support/VirtualBox', kind = "app" },
+  { path = '~/Library/Preferences/org.virtualbox.app.VirtualBox*', kind = "config" },
+]
+
+[[app]]
+name = "VSCodium"
+category = "development"
+detect.names = ["VSCodium*"]
+detect.exe = ["codium"]
+paths = [
+  { path = '~/.vscode-oss', kind = "config" },
+  { path = '~/Library/Application Support/VSCodium', kind = "config" },
+  { path = '~/Library/Preferences/com.vscodium*.plist', kind = "config" },
+  { path = '~/Library/Caches/com.vscodium', kind = "cache" },
+  { path = '~/Library/Caches/com.vscodium.ShipIt', kind = "cache" },
+  { path = '~/Library/Caches/VSCodium', kind = "cache" },
+]
+
+[[app]]
+name = "Warp"
+category = "development"
+detect.names = ["Warp", "Warp *", "dev.warp.Warp-Stable*"]
+paths = [
+  { path = '~/.warp', kind = "config" },
+  { path = '~/Library/Application Support/dev.warp.Warp-Stable', kind = "config" },
+  { path = '~/Library/Group Containers/2BBY89MBSN.dev.warp', kind = "data" },
+  { path = '~/Library/Preferences/dev.warp.Warp-Stable.plist', kind = "config" },
+  { path = '~/Library/Caches/dev.warp.Warp-Stable', kind = "cache" },
+  { path = '~/Library/Logs/warp.log*', kind = "logs" },
+]
+
+[[app]]
+name = "Wave Terminal"
+category = "development"
+detect.names = ["Wave", "Wave *"]
+paths = [ { path = '~/.waveterm', kind = "config" } ]
+
+[[app]]
+name = "WezTerm"
+category = "development"
+detect.names = ["WezTerm*"]
+detect.exe = ["wezterm"]
+paths = [
+  { path = '~/.local/share/wezterm', kind = "config" },
+  { path = '~/Library/Application Support/wezterm', kind = "config" },
+]
+
+[[app]]
+name = "Wireshark"
+category = "development"
+detect.names = ["Wireshark*", "org.wireshark.*"]
+detect.exe = ["wireshark", "tshark"]
+paths = [
+  { path = '~/.config/wireshark', kind = "config" },
+  { path = '/Library/Application Support/Wireshark', kind = "app" },
+  { path = '~/Library/Preferences/org.wireshark.Wireshark.plist', kind = "config" },
+  { path = '~/Library/Caches/org.wireshark.Wireshark', kind = "cache" },
+]
+
+[[app]]
+name = "Xcodes"
+category = "development"
+detect.names = ["Xcodes*", "com.xcodesorg.xcodesapp*"]
+paths = [
+  { path = '~/Library/Application Support/com.robotsandpencils.XcodesApp', kind = "config" },
+  { path = '~/Library/Preferences/com.xcodesorg.xcodesapp.plist', kind = "config" },
+  { path = '~/Library/Caches/com.xcodesorg.xcodesapp', kind = "cache" },
+]
+
+[[app]]
+name = "Zed"
+category = "development"
+detect.names = ["Zed", "Zed *", "dev.zed.Zed*"]
+detect.exe = ["zed"]
+paths = [
+  { path = '~/.config/zed', kind = "config" },
+  { path = '~/Library/Application Support/Zed', kind = "config" },
+  { path = '~/Library/Preferences/dev.zed.Zed.plist', kind = "config" },
+  { path = '~/Library/Caches/dev.zed.Zed', kind = "cache" },
+  { path = '~/Library/Caches/Zed', kind = "cache" },
+  { path = '~/Library/Logs/Zed', kind = "logs" },
+]
+
 # ============================== Browsers and communication ==============================
 
 [[app]]
@@ -300,6 +1458,232 @@ category = "communication"
 detect.names = ["Telegram*", "ru.keepcoder.Telegram*", "org.telegram.*"]
 paths = [ { path = '~/Library/Application Support/Telegram Desktop', kind = "data" } ]
 
+[[app]]
+name = "Arc"
+category = "browser"
+detect.names = ["Arc", "Arc *", "company.thebrowser.Browser*"]
+paths = [
+  { path = '~/Library/Application Support/Arc', kind = "data" },
+  { path = '~/Library/Preferences/company.thebrowser.Browser.plist', kind = "config" },
+  { path = '~/Library/Caches/Arc', kind = "cache" },
+  { path = '~/Library/Caches/company.thebrowser.Browser', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Brave"
+category = "browser"
+detect.names = ["Brave Browser*", "com.brave.Browser*", "brave-browser"]
+paths = [
+  { path = '~/Library/Application Support/BraveSoftware/Brave-Browser', kind = "data" },
+  { path = '~/Library/Preferences/com.brave.Browser.plist', kind = "config" },
+  { path = '~/Library/Caches/BraveSoftware/Brave-Browser', kind = "cache" },
+  { path = '~/Library/Caches/com.brave.Browser', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Chromium"
+category = "browser"
+detect.names = ["Chromium*", "org.chromium.Chromium*", "ungoogled-chromium*"]
+paths = [
+  { path = '~/Library/Application Support/Chromium', kind = "data" },
+  { path = '~/Library/Preferences/io.ungoogled-software.ungoogled-chromium.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.chromium.Chromium.plist', kind = "config" },
+  { path = '~/Library/Caches/Chromium', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Dia"
+category = "browser"
+detect.names = ["Dia", "Dia *", "company.thebrowser.dia*", "thebrowsercompany-dia"]
+paths = [
+  { path = '~/Library/Application Support/Dia', kind = "data" },
+  { path = '~/Library/Preferences/company.thebrowser.dia.plist', kind = "config" },
+  { path = '~/Library/Caches/company.thebrowser.dia', kind = "cache" },
+  { path = '~/Library/Caches/Dia', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "DuckDuckGo"
+category = "browser"
+detect.names = ["DuckDuckGo*", "com.duckduckgo.macos.browser*"]
+paths = [
+  { path = '~/Library/Application Support/com.duckduckgo.macos.browser', kind = "data" },
+  { path = '~/Library/Application Support/DuckDuckGo', kind = "data" },
+  { path = '~/Library/Containers/com.duckduckgo.macos.browser', kind = "data" },
+  { path = '~/Library/Group Containers/HKE973VLUW.com.duckduckgo.macos.browser*', kind = "data" },
+  { path = '~/Library/Preferences/com.duckduckgo.macos.browser.plist', kind = "config" },
+  { path = '~/Library/Caches/com.duckduckgo.macos.browser', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Helium"
+category = "browser"
+detect.names = ["Helium*", "net.imput.helium*"]
+paths = [
+  { path = '~/Library/Application Support/net.imput.helium', kind = "data" },
+  { path = '~/Library/Preferences/net.imput.helium.plist', kind = "config" },
+  { path = '~/Library/Caches/net.imput.helium', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "LibreWolf"
+category = "browser"
+detect.names = ["LibreWolf*", "net.librewolf.librewolf*", "io.gitlab.librewolf-community.librewolf*"]
+paths = [
+  { path = '~/.librewolf', kind = "config" },
+  { path = '~/Library/Application Support/LibreWolf', kind = "data" },
+  { path = '~/Library/Preferences/io.gitlab.librewolf-community.librewolf.plist', kind = "config" },
+  { path = '~/Library/Preferences/net.librewolf.librewolf.plist', kind = "config" },
+  { path = '~/Library/Caches/LibreWolf Community', kind = "cache" },
+  { path = '~/Library/Caches/LibreWolf', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Microsoft Edge"
+category = "browser"
+detect.names = ["Microsoft Edge*", "com.microsoft.edgemac*", "microsoft-edge"]
+paths = [
+  { path = '~/Library/Application Support/Microsoft Edge', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.edgemac.wdgExtension', kind = "data" },
+  { path = '~/Library/Group Containers/UBF8T346G9.com.microsoft.edgemac.widgets', kind = "data" },
+  { path = '~/Library/Preferences/com.microsoft.edgemac.plist', kind = "config" },
+  { path = '~/Library/Caches/com.microsoft.edgemac', kind = "cache" },
+  { path = '~/Library/Caches/com.microsoft.EdgeUpdater', kind = "cache" },
+  { path = '~/Library/Caches/Microsoft Edge', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Opera"
+category = "browser"
+detect.names = ["Opera", "Opera *", "com.operasoftware.Opera*"]
+paths = [
+  { path = '~/Library/Application Support/com.operasoftware.Opera', kind = "data" },
+  { path = '~/Library/Preferences/com.operasoftware.Opera.plist', kind = "config" },
+  { path = '~/Library/Caches/com.operasoftware.Installer.Opera', kind = "cache" },
+  { path = '~/Library/Caches/com.operasoftware.Opera', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Orion"
+category = "browser"
+detect.names = ["Orion", "Orion *", "com.kagi.kagimacOS*"]
+paths = [
+  { path = '~/Library/Application Support/Orion', kind = "data" },
+  { path = '~/Library/Containers/com.kagi.kagimacOS.ShareExtension', kind = "data" },
+  { path = '~/Library/Preferences/com.kagi.kagimacOS.plist', kind = "config" },
+  { path = '~/Library/Caches/com.kagi.kagimacOS', kind = "cache" },
+  { path = '~/Library/Caches/com.kagi.kagimacOS.IconService', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Tor Browser"
+category = "browser"
+detect.names = ["Tor Browser*", "org.mozilla.tor browser*", "org.torproject.torbrowser*", "tor-browser"]
+paths = [
+  { path = '~/Library/Application Support/TorBrowser-Data', kind = "data" },
+  { path = '~/Library/Preferences/org.mozilla.tor browser.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.torproject.torbrowser.plist', kind = "config" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Vivaldi"
+category = "browser"
+detect.names = ["Vivaldi*", "com.vivaldi.Vivaldi*"]
+paths = [
+  { path = '~/Library/Application Support/Vivaldi', kind = "data" },
+  { path = '~/Library/Preferences/com.vivaldi.Vivaldi.plist', kind = "config" },
+  { path = '~/Library/Caches/com.vivaldi.Vivaldi', kind = "cache" },
+  { path = '~/Library/Caches/Vivaldi', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Zen Browser"
+category = "browser"
+detect.names = ["Zen", "Zen *", "app.zen-browser.zen*", "org.mozilla.com.zen.browser*"]
+paths = [
+  { path = '~/Library/Application Support/Zen', kind = "data" },
+  { path = '~/Library/Preferences/app.zen-browser.zen.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.mozilla.com.zen.browser.plist', kind = "config" },
+  { path = '~/Library/Caches/Zen', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "BlueBubbles"
+category = "communication"
+detect.names = ["BlueBubbles*", "com.bluebubbles.messaging*", "com.BlueBubbles.BlueBubbles-Server*"]
+paths = [
+  { path = '~/Library/Application Support/@bluebubbles', kind = "data" },
+  { path = '~/Library/Application Support/bluebubbles-server', kind = "data" },
+  { path = '~/Library/Preferences/com.BlueBubbles.BlueBubbles-Server.plist', kind = "config" },
+  { path = '~/Library/Logs/@bluebubbles', kind = "logs" },
+  { path = '~/Library/Logs/bluebubbles-server', kind = "logs" },
+]
+
+[[app]]
+name = "Microsoft Teams"
+category = "communication"
+detect.names = ["Microsoft Teams*", "com.microsoft.teams*", "microsoft-teams*"]
+paths = [
+  { path = '/Library/Application Support/Microsoft/TeamsUpdaterDaemon', kind = "app" },
+  { path = '~/Library/Application Support/com.microsoft.teams', kind = "data" },
+  { path = '~/Library/Application Support/Microsoft/Teams', kind = "data" },
+  { path = '~/Library/Application Support/Teams', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.teams*', kind = "data" },
+  { path = '~/Library/Group Containers/*.com.microsoft.teams', kind = "data" },
+  { path = '~/Library/Preferences/com.microsoft.teams*.plist', kind = "config" },
+  { path = '~/Library/Caches/com.microsoft.teams', kind = "cache" },
+  { path = '~/Library/Logs/Microsoft Teams', kind = "logs" },
+]
+
+[[app]]
+name = "Signal"
+category = "communication"
+detect.names = ["Signal*", "org.whispersystems.signal-desktop*"]
+paths = [
+  { path = '~/Library/Application Support/Signal', kind = "data" },
+  { path = '~/Library/Preferences/org.whispersystems.signal-desktop.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.whispersystems.signal-desktop.plist', kind = "config" },
+]
+notes = "Contains the message history: it cannot be downloaded again."
+
+[[app]]
+name = "WeChat"
+category = "communication"
+detect.names = ["WeChat*", "com.tencent.xinWeChat*"]
+paths = [
+  { path = '~/Library/Containers/com.tencent.xinWeChat', kind = "data" },
+  { path = '~/Library/Containers/com.tencent.xinWeChat.MiniProgram', kind = "data" },
+  { path = '~/Library/Containers/com.tencent.xinWeChat.WeChatMacShare', kind = "data" },
+  { path = '~/Library/Group Containers/5A4RE8SF68.com.tencent.xinWeChat', kind = "data" },
+  { path = '~/Library/Preferences/com.tencent.xinWeChat.plist', kind = "config" },
+  { path = '~/Library/Caches/com.tencent.xinWeChat', kind = "cache" },
+]
+notes = "Contains the message history and the received files."
+
+[[app]]
+name = "WhatsApp"
+category = "communication"
+detect.names = ["WhatsApp*", "net.whatsapp.WhatsApp*"]
+paths = [
+  { path = '~/Library/Containers/net.whatsapp.WhatsApp*', kind = "data" },
+  { path = '~/Library/Group Containers/group.net.whatsapp*', kind = "data" },
+  { path = '~/Library/Caches/net.whatsapp.WhatsApp', kind = "cache" },
+]
+notes = "Contains the message history."
+
 # ============================== Multimedia and games ==============================
 
 [[app]]
@@ -334,6 +1718,364 @@ paths = [
   { path = '/Library/Application Support/Adobe', kind = "app" },
 ]
 
+[[app]]
+name = "Affinity"
+category = "multimedia"
+detect.names = ["Affinity*", "com.canva.affinity*"]
+paths = [
+  { path = '~/Library/Application Support/Affinity', kind = "config" },
+  { path = '~/Library/Containers/com.canva.affinity.*', kind = "data" },
+  { path = '~/Library/Group Containers/5HD2ARTBFS.com.canva.affinity', kind = "data" },
+  { path = '~/Library/Preferences/com.canva.affinity.plist', kind = "config" },
+  { path = '~/Library/Caches/com.canva.affinity', kind = "cache" },
+]
+
+[[app]]
+name = "Audacity"
+category = "multimedia"
+detect.names = ["Audacity*", "org.audacityteam.audacity*"]
+paths = [
+  { path = '~/Library/Application Support/audacity', kind = "config" },
+  { path = '~/Library/Preferences/org.audacityteam.Audacity4.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.audacityteam.audacity.plist', kind = "config" },
+  { path = '~/Library/Caches/Audacity', kind = "cache" },
+]
+
+[[app]]
+name = "Bambu Studio"
+category = "multimedia"
+detect.names = ["BambuStudio*", "com.bambulab.bambu-studio*", "bambu-studio"]
+paths = [
+  { path = '~/Library/Application Support/BambuStudio', kind = "config" },
+  { path = '~/Library/Preferences/com.bambulab.bambu-studio.plist', kind = "config" },
+  { path = '~/Library/Caches/com.bambulab.bambu-studio', kind = "cache" },
+]
+
+[[app]]
+name = "Blender"
+category = "multimedia"
+detect.names = ["Blender*"]
+paths = [
+  { path = '~/Library/Application Support/Blender', kind = "config" },
+  { path = '~/Library/Caches/Blender', kind = "cache" },
+]
+
+[[app]]
+name = "calibre"
+category = "multimedia"
+detect.names = ["calibre*", "net.kovidgoyal.calibre*", "com.calibre-ebook.ebook-viewer*"]
+detect.exe = ["calibre"]
+paths = [
+  { path = '~/Library/Application Support/calibre-ebook.com', kind = "config" },
+  { path = '~/Library/Preferences/calibre', kind = "config" },
+  { path = '~/Library/Preferences/com.calibre-ebook.ebook-viewer.plist', kind = "config" },
+  { path = '~/Library/Preferences/net.kovidgoyal.calibre.plist', kind = "config" },
+  { path = '~/Library/Caches/calibre', kind = "cache" },
+]
+notes = "The book library is in a folder chosen by the user, not here."
+
+[[app]]
+name = "CapCut"
+category = "multimedia"
+detect.names = ["CapCut*", "com.capcut.CapCut*", "com.lemon.lvoverseas*"]
+paths = [
+  { path = '~/Library/Containers/com.lemon.lvoverseas', kind = "data" },
+  { path = '~/Library/Group Containers/22MMUN2RN5.lv', kind = "data" },
+  { path = '~/Library/Preferences/com.capcut.CapCut.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.lemon.lvoverseas.plist', kind = "config" },
+]
+
+[[app]]
+name = "CleanShot"
+category = "multimedia"
+detect.names = ["CleanShot X*", "com.getcleanshot.app*", "pl.maketheweb.cleanshotx*", "cleanshot"]
+paths = [
+  { path = '~/Library/Application Support/CleanShot', kind = "config" },
+  { path = '~/Library/Containers/pl.maketheweb.cleanshotx.*', kind = "data" },
+  { path = '~/Library/Preferences/com.getcleanshot.app.plist', kind = "config" },
+  { path = '~/Library/Preferences/pl.maketheweb.cleanshotx.plist', kind = "config" },
+  { path = '~/Library/Caches/pl.maketheweb.cleanshotx', kind = "cache" },
+]
+
+[[app]]
+name = "Clop"
+category = "multimedia"
+detect.names = ["Clop", "Clop *", "com.lowtechguys.Clop*"]
+paths = [
+  { path = '~/.clop-debug-logs', kind = "logs" },
+  { path = '~/Library/Application Support/Clop', kind = "config" },
+  { path = '~/Library/Containers/com.lowtechguys.Clop.FinderOptimiser', kind = "data" },
+  { path = '~/Library/Preferences/com.lowtechguys.Clop.plist', kind = "config" },
+  { path = '~/Library/Caches/Clop', kind = "cache" },
+  { path = '~/Library/Caches/com.lowtechguys.Clop', kind = "cache" },
+]
+
+[[app]]
+name = "Downie"
+category = "multimedia"
+detect.names = ["Downie*", "com.charliemonroe.Downie-4*"]
+paths = [
+  { path = '~/Library/Containers/com.charliemonroe.Downie*', kind = "data" },
+  { path = '~/Library/Group Containers/com.charliemonroe.Downie.Safari', kind = "data" },
+  { path = '~/Library/Group Containers/D43XN356JM.Downie', kind = "data" },
+  { path = '~/Library/Preferences/com.charliemonroe.Downie-4.plist', kind = "config" },
+  { path = '~/Library/Caches/com.charliemonroe.Downie-4', kind = "cache" },
+]
+
+[[app]]
+name = "draw.io Desktop"
+category = "multimedia"
+detect.names = ["draw.io*", "com.jgraph.drawio.desktop*", "drawio"]
+paths = [
+  { path = '~/Library/Application Support/draw.io', kind = "config" },
+  { path = '~/Library/Containers/com.jgraph.drawio.desktop.PreviewExtension', kind = "data" },
+  { path = '~/Library/Preferences/com.jgraph.drawio.desktop.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.jgraph.drawio.desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/com.jgraph.drawio.desktop', kind = "cache" },
+  { path = '~/Library/Caches/com.jgraph.drawio.desktop.ShipIt', kind = "cache" },
+  { path = '~/Library/Caches/draw.io-updater', kind = "cache" },
+  { path = '~/Library/Logs/draw.io', kind = "logs" },
+]
+
+[[app]]
+name = "Figma"
+category = "multimedia"
+detect.names = ["Figma", "Figma *", "com.figma.agent*", "com.figma.Desktop*"]
+paths = [
+  { path = '~/Library/Application Support/Figma', kind = "config" },
+  { path = '~/Library/Application Support/figma-desktop', kind = "config" },
+  { path = '~/Library/Preferences/com.figma.Desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/com.figma.agent', kind = "cache" },
+  { path = '~/Library/Caches/com.figma.Desktop', kind = "cache" },
+]
+
+[[app]]
+name = "Flameshot"
+category = "multimedia"
+detect.names = ["Flameshot*", "org.flameshot.flameshot*"]
+paths = [
+  { path = '~/.cache/flameshot', kind = "cache" },
+  { path = '~/.config/flameshot', kind = "config" },
+  { path = '~/Library/Caches/flameshot', kind = "cache" },
+]
+
+[[app]]
+name = "FreeCAD"
+category = "multimedia"
+detect.names = ["FreeCAD*", "com.freecad.FreeCAD*"]
+paths = [
+  { path = '~/Library/Application Support/FreeCAD', kind = "config" },
+  { path = '~/Library/Preferences/com.freecad.FreeCAD.plist', kind = "config" },
+  { path = '~/Library/Preferences/FreeCAD', kind = "config" },
+  { path = '~/Library/Caches/FreeCAD', kind = "cache" },
+]
+
+[[app]]
+name = "GIMP"
+category = "multimedia"
+detect.names = ["GIMP", "GIMP *", "org.gimp.gimp*"]
+paths = [
+  { path = '~/Library/Application Support/Gimp', kind = "config" },
+  { path = '~/Library/Preferences/org.gimp.gimp*.plist', kind = "config" },
+  { path = '~/Library/Caches/GIMP', kind = "cache" },
+]
+
+[[app]]
+name = "HandBrake"
+category = "multimedia"
+detect.names = ["HandBrake*", "fr.handbrake.HandBrake*"]
+paths = [
+  { path = '~/Library/Application Support/HandBrake', kind = "config" },
+  { path = '~/Library/Preferences/fr.handbrake.HandBrake.plist', kind = "config" },
+  { path = '~/Library/Caches/fr.handbrake.HandBrake', kind = "cache" },
+]
+
+[[app]]
+name = "IINA"
+category = "multimedia"
+detect.names = ["IINA", "IINA *", "com.colliderli.iina*"]
+detect.exe = ["iina"]
+paths = [
+  { path = '~/Library/Application Support/com.colliderli.iina', kind = "config" },
+  { path = '~/Library/Containers/com.colliderli.iina.OpenInIINA', kind = "data" },
+  { path = '~/Library/Preferences/com.colliderli.iina.plist', kind = "config" },
+  { path = '~/Library/Caches/com.colliderli.iina', kind = "cache" },
+  { path = '~/Library/Logs/com.colliderli.iina', kind = "logs" },
+]
+
+[[app]]
+name = "Inkscape"
+category = "multimedia"
+detect.names = ["Inkscape*", "org.inkscape.Inkscape*"]
+paths = [
+  { path = '~/.config/inkscape', kind = "config" },
+  { path = '~/Library/Application Support/Inkscape', kind = "config" },
+  { path = '~/Library/Application Support/org.inkscape.Inkscape', kind = "config" },
+  { path = '~/Library/Preferences/org.inkscape.Inkscape.plist', kind = "config" },
+  { path = '~/Library/Caches/org.inkscape.Inkscape*', kind = "cache" },
+]
+
+[[app]]
+name = "Jellyfin"
+category = "multimedia"
+detect.names = ["Jellyfin*"]
+paths = [
+  { path = '~/.cache/jellyfin', kind = "cache" },
+  { path = '~/.config/jellyfin', kind = "config" },
+  { path = '~/.local/share/jellyfin', kind = "config" },
+  { path = '~/Library/Application Support/jellyfin', kind = "config" },
+  { path = '~/Library/Preferences/Jellyfin.Server.plist', kind = "config" },
+]
+
+[[app]]
+name = "KiCad"
+category = "multimedia"
+detect.names = ["KiCad", "KiCad *"]
+detect.exe = ["kicad-cli"]
+paths = [
+  { path = '/Library/Application Support/kicad', kind = "app" },
+  { path = '~/Library/Application Support/kicad', kind = "config" },
+  { path = '~/Library/Preferences/kicad', kind = "config" },
+  { path = '~/Library/Preferences/org.kicad-pcb.*', kind = "config" },
+  { path = '~/Library/Preferences/org.kicad.*', kind = "config" },
+  { path = '~/Library/Caches/KiCad', kind = "cache" },
+]
+
+[[app]]
+name = "Krita"
+category = "multimedia"
+detect.names = ["Krita", "Krita *"]
+paths = [
+  { path = '~/Library/Application Support/krita*', kind = "config" },
+  { path = '~/Library/Containers/org.krita.*', kind = "data" },
+  { path = '~/Library/Preferences/kritadisplayrc', kind = "config" },
+  { path = '~/Library/Preferences/kritarc', kind = "config" },
+  { path = '~/Library/Caches/krita', kind = "cache" },
+]
+
+[[app]]
+name = "OpenSCAD"
+category = "multimedia"
+detect.names = ["OpenSCAD*", "org.openscad.OpenSCAD*"]
+detect.exe = ["openscad"]
+paths = [
+  { path = '~/Library/Preferences/org.openscad.OpenSCAD.plist', kind = "config" },
+  { path = '~/Library/Caches/org.openscad.OpenSCAD', kind = "cache" },
+]
+
+[[app]]
+name = "Orca Slicer"
+category = "multimedia"
+detect.names = ["OrcaSlicer*", "com.orcaslicer.OrcaSlicer*", "com.softfever3d.orca-slicer*"]
+paths = [
+  { path = '~/Library/Application Support/OrcaSlicer', kind = "config" },
+  { path = '~/Library/Preferences/com.orcaslicer.OrcaSlicer.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.softfever3d.orca-slicer.plist', kind = "config" },
+  { path = '~/Library/Caches/com.softfever3d.orca-slicer', kind = "cache" },
+]
+
+[[app]]
+name = "Shottr"
+category = "multimedia"
+detect.names = ["Shottr*", "cc.ffitch.shottr*"]
+paths = [
+  { path = '~/Library/Containers/cc.ffitch.shottr', kind = "data" },
+  { path = '~/Library/Containers/cc.ffitch.shottr-LaunchAtLoginHelper', kind = "data" },
+]
+
+[[app]]
+name = "Stremio"
+category = "multimedia"
+detect.names = ["Stremio*", "com.stremio.Stremio*", "com.smartcodeltd.stremio*"]
+paths = [
+  { path = '~/Library/Application Support/Smart Code ltd', kind = "config" },
+  { path = '~/Library/Application Support/stremio-server', kind = "config" },
+  { path = '~/Library/Preferences/com.smartcodeltd.stremio.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.stremio.Stremio.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.westbridge.stremio*-mac.plist', kind = "config" },
+  { path = '~/Library/Caches/com.stremio.stremio-shell-macos', kind = "cache" },
+  { path = '~/Library/Caches/com.westbridge.stremio*-mac', kind = "cache" },
+  { path = '~/Library/Caches/Smart Code ltd', kind = "cache" },
+]
+
+[[app]]
+name = "VLC"
+category = "multimedia"
+detect.names = ["VLC", "VLC *", "org.videolan.vlc*"]
+paths = [
+  { path = '~/Library/Application Support/org.videolan.vlc', kind = "config" },
+  { path = '~/Library/Application Support/VLC', kind = "config" },
+  { path = '~/Library/Preferences/org.videolan.vlc', kind = "config" },
+  { path = '~/Library/Preferences/org.videolan.vlc.plist', kind = "config" },
+  { path = '~/Library/Caches/org.videolan.vlc', kind = "cache" },
+]
+
+[[app]]
+name = "CrossOver"
+category = "games"
+detect.names = ["CrossOver*"]
+paths = [
+  { path = '~/Library/Application Support/CrossOver', kind = "data" },
+  { path = '~/Library/Preferences/com.codeweavers.*', kind = "config" },
+  { path = '~/Library/Caches/com.codeweavers.CrossOver', kind = "cache" },
+  { path = '~/Library/Caches/CrossOver', kind = "cache" },
+  { path = '~/Library/Logs/CrossOver', kind = "logs" },
+]
+notes = "Application Support/CrossOver holds the Windows programs (bottles)."
+
+[[app]]
+name = "Epic Games Launcher"
+category = "games"
+detect.names = ["Epic Games Launcher*", "epic-games"]
+paths = [
+  { path = '~/Library/Application Support/Epic', kind = "config" },
+  { path = '~/Library/Caches/com.epicgames.EpicGamesLauncher', kind = "cache" },
+  { path = '~/Library/Logs/Unreal Engine/EpicGamesLauncher', kind = "logs" },
+]
+
+[[app]]
+name = "Moonlight"
+category = "games"
+detect.names = ["Moonlight*", "com.moonlight-stream.Moonlight*"]
+detect.exe = ["moonlight"]
+paths = [
+  { path = '~/Library/Preferences/com.moonlight-stream.Moonlight.plist', kind = "config" },
+  { path = '~/Library/Caches/Moonlight Game Streaming Project', kind = "cache" },
+]
+
+[[app]]
+name = "Prism Launcher"
+category = "games"
+detect.names = ["Prism Launcher*", "org.prismlauncher.PrismLauncher*", "prismlauncher"]
+detect.exe = ["prismlauncher"]
+paths = [
+  { path = '~/Library/Application Support/PrismLauncher', kind = "data" },
+  { path = '~/Library/Preferences/org.prismlauncher.PrismLauncher.plist', kind = "config" },
+]
+notes = "Contains the Minecraft instances and their saved worlds."
+
+[[app]]
+name = "Whisky"
+category = "games"
+detect.names = ["Whisky*", "com.isaacmarovitz.Whisky*"]
+detect.exe = ["whisky"]
+paths = [
+  { path = '~/Library/Application Support/com.isaacmarovitz.Whisky', kind = "data" },
+  { path = '~/Library/Containers/com.isaacmarovitz.Whisky', kind = "data" },
+  { path = '~/Library/Containers/com.isaacmarovitz.Whisky.WhiskyThumbnail', kind = "data" },
+  { path = '~/Library/Preferences/com.isaacmarovitz.Whisky.plist', kind = "config" },
+  { path = '~/Library/Logs/com.isaacmarovitz.Whisky', kind = "logs" },
+]
+notes = "The containers hold the Windows programs (bottles)."
+
+[[app]]
+name = "Wine"
+category = "games"
+detect.names = ["Wine *", "wine-*", "wine@*"]
+detect.exe = ["wine", "wine64"]
+paths = [ { path = '~/.wine', kind = "data" } ]
+notes = "Contains the Windows programs installed with Wine and their data."
+
 # ============================== Utilities ==============================
 
 [[app]]
@@ -362,3 +2104,1173 @@ paths = [
   { path = '~/.dropbox', kind = "app" },
   { path = '~/Library/Application Support/Dropbox', kind = "app" },
 ]
+
+[[app]]
+name = "1Password"
+category = "utilities"
+detect.names = ["1Password*", "com.1password.*"]
+detect.exe = ["op"]
+paths = [
+  { path = '~/.config/op', kind = "config" },
+  { path = '~/Library/Application Support/1Password', kind = "config" },
+  { path = '~/Library/Containers/2BUA8C4S2C.com.1password.browser-helper', kind = "data" },
+  { path = '~/Library/Containers/com.1password.1password*', kind = "data" },
+  { path = '~/Library/Containers/com.1password.browser-support', kind = "data" },
+  { path = '~/Library/Group Containers/2BUA8C4S2C.com.1password', kind = "data" },
+  { path = '~/Library/Group Containers/2BUA8C4S2C.com.agilebits', kind = "data" },
+  { path = '~/Library/Preferences/com.1password.1password.plist', kind = "config" },
+  { path = '~/Library/Preferences/group.com.1password.plist', kind = "config" },
+  { path = '~/Library/Logs/1Password', kind = "logs" },
+]
+notes = "Items are synced with the 1Password account."
+
+[[app]]
+name = "AlDente"
+category = "utilities"
+detect.names = ["AlDente*", "com.apphousekitchen.aldente-pro*"]
+paths = [
+  { path = '~/Library/Application Support/AlDente', kind = "config" },
+  { path = '~/Library/Preferences/com.apphousekitchen.aldente-pro.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.apphousekitchen.aldente-pro_backup.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.apphousekitchen.aldente-pro_stats.sqlite3', kind = "config" },
+  { path = '~/Library/Caches/com.apphousekitchen.aldente-pro', kind = "cache" },
+]
+
+[[app]]
+name = "Alfred"
+category = "utilities"
+detect.names = ["Alfred*", "com.runningwithcrayons.Alfred*"]
+paths = [
+  { path = '~/Library/Application Support/Alfred', kind = "config" },
+  { path = '~/Library/Preferences/com.runningwithcrayons.Alfred-Preferences.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.runningwithcrayons.Alfred.plist', kind = "config" },
+  { path = '~/Library/Caches/com.runningwithcrayons.Alfred', kind = "cache" },
+]
+
+[[app]]
+name = "AltTab"
+category = "utilities"
+detect.names = ["AltTab*", "com.lwouis.alt-tab-macos*", "alt-tab"]
+paths = [
+  { path = '~/Library/Application Support/com.lwouis.alt-tab-macos', kind = "config" },
+  { path = '~/Library/Preferences/com.lwouis.alt-tab-macos.license.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.lwouis.alt-tab-macos.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.lwouis.alt-tab-macos.usage.plist', kind = "config" },
+  { path = '~/Library/Caches/com.lwouis.alt-tab-macos', kind = "cache" },
+]
+
+[[app]]
+name = "Amethyst"
+category = "utilities"
+detect.names = ["Amethyst*", "com.amethyst.Amethyst*"]
+paths = [
+  { path = '~/Library/Application Support/Amethyst', kind = "config" },
+  { path = '~/Library/Preferences/com.amethyst.Amethyst.plist', kind = "config" },
+  { path = '~/Library/Caches/com.amethyst.Amethyst', kind = "cache" },
+]
+
+[[app]]
+name = "Android File Transfer"
+category = "utilities"
+detect.names = ["Android File Transfer*", "com.google.android.mtpviewer*", "android-file-transfer"]
+paths = [
+  { path = '~/Library/Application Support/Google/Android File Transfer', kind = "config" },
+  { path = '~/Library/Preferences/com.google.android.mtpviewer.plist', kind = "config" },
+]
+
+[[app]]
+name = "Anki"
+category = "utilities"
+detect.names = ["Anki", "Anki *", "net.ankiweb.anki*"]
+paths = [
+  { path = '~/Library/Application Support/Anki*', kind = "data" },
+  { path = '~/Library/Caches/Anki', kind = "cache" },
+]
+notes = "Contains the decks and the review history."
+
+[[app]]
+name = "AnyDesk"
+category = "utilities"
+detect.names = ["AnyDesk*", "com.philandro.anydesk*"]
+paths = [
+  { path = '~/.anydesk', kind = "config" },
+  { path = '~/Library/Preferences/com.philandro.anydesk.plist', kind = "config" },
+]
+
+[[app]]
+name = "AppCleaner"
+category = "utilities"
+detect.names = ["AppCleaner*", "net.freemacsoft.AppCleaner*"]
+paths = [
+  { path = '~/Library/Preferences/net.freemacsoft.AppCleaner-SmartDelete.plist', kind = "config" },
+  { path = '~/Library/Preferences/net.freemacsoft.AppCleaner.plist', kind = "config" },
+  { path = '~/Library/Caches/net.freemacsoft.AppCleaner', kind = "cache" },
+]
+
+[[app]]
+name = "Applite"
+category = "utilities"
+detect.names = ["Applite*", "dev.aerolite.Applite*"]
+paths = [
+  { path = '~/Library/Application Support/Applite', kind = "config" },
+  { path = '~/Library/Application Support/dev.aerolite.Applite', kind = "config" },
+  { path = '~/Library/Containers/dev.aerolite.Applite', kind = "data" },
+  { path = '~/Library/Preferences/dev.aerolite.Applite.plist', kind = "config" },
+  { path = '~/Library/Caches/Applite', kind = "cache" },
+  { path = '~/Library/Caches/dev.aerolite.Applite', kind = "cache" },
+]
+
+[[app]]
+name = "Background Music"
+category = "utilities"
+detect.names = ["Background Music*", "com.bearisdriving.BGM*", "background-music"]
+paths = [
+  { path = '/Library/Application Support/Background Music', kind = "app" },
+  { path = '~/Library/Preferences/com.bearisdriving.BGM.App.plist', kind = "config" },
+]
+
+[[app]]
+name = "balenaEtcher"
+category = "utilities"
+detect.names = ["Etcher*", "io.balena.etcher*"]
+paths = [
+  { path = '~/Library/Application Support/Etcher', kind = "config" },
+  { path = '~/Library/Preferences/io.balena.etcher.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/io.balena.etcher.plist', kind = "config" },
+]
+
+[[app]]
+name = "Bartender"
+category = "utilities"
+detect.names = ["Bartender*", "com.surteesstudios.Bartender*"]
+paths = [
+  { path = '~/Library/Application Support/Bartender 7', kind = "config" },
+  { path = '~/Library/Application Support/com.surteesstudios.Bartender.revenuecat', kind = "config" },
+  { path = '~/Library/Group Containers/24J875RH8J.com.surteesstudios.Bartender', kind = "data" },
+  { path = '~/Library/Preferences/com.surteesstudios.Bartender.plist', kind = "config" },
+  { path = '~/Library/Caches/com.surteesstudios.Bartender', kind = "cache" },
+  { path = '~/Library/Caches/com.surteesstudios.Bartender.revenuecat', kind = "cache" },
+]
+
+[[app]]
+name = "BetterDisplay"
+category = "utilities"
+detect.names = ["BetterDisplay*", "pro.betterdisplay.BetterDisplay*"]
+paths = [
+  { path = '~/Library/Application Support/BetterDisplay', kind = "config" },
+  { path = '~/Library/Application Support/BetterDummy', kind = "config" },
+  { path = '~/Library/Application Support/pro.betterdisplay.BetterDisplay', kind = "config" },
+  { path = '~/Library/Containers/pro.betterdisplay.BetterDisplay.OSD', kind = "data" },
+  { path = '~/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls', kind = "data" },
+  { path = '~/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist', kind = "config" },
+  { path = '~/Library/Caches/pro.betterdisplay.BetterDisplay', kind = "cache" },
+]
+
+[[app]]
+name = "BetterTouchTool"
+category = "utilities"
+detect.names = ["BetterTouchTool*", "com.hegenberg.BetterTouchTool*"]
+paths = [
+  { path = '~/Library/Application Support/BetterTouchTool', kind = "config" },
+  { path = '~/Library/Containers/com.hegenberg.BetterTouchTool.BetterTouchTool-Widgets', kind = "data" },
+  { path = '~/Library/Containers/com.hegenberg.BetterTouchTool.BTTFinderContextMenu', kind = "data" },
+  { path = '~/Library/Preferences/com.hegenberg.BetterTouchTool.plist', kind = "config" },
+  { path = '~/Library/Caches/com.hegenberg.BetterTouchTool', kind = "cache" },
+]
+
+[[app]]
+name = "Bitwarden"
+category = "utilities"
+detect.names = ["Bitwarden*", "com.bitwarden.desktop*"]
+paths = [
+  { path = '~/Library/Application Support/Bitwarden', kind = "config" },
+  { path = '~/Library/Containers/com.bitwarden.desktop.autofill-extension', kind = "data" },
+  { path = '~/Library/Group Containers/LTZ2PFU5D6.com.bitwarden.desktop', kind = "data" },
+  { path = '~/Library/Preferences/com.bitwarden.desktop.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.bitwarden.desktop.plist', kind = "config" },
+  { path = '~/Library/Caches/com.bitwarden.desktop', kind = "cache" },
+  { path = '~/Library/Caches/com.bitwarden.desktop.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/Bitwarden', kind = "logs" },
+]
+
+[[app]]
+name = "Caffeine"
+category = "utilities"
+detect.names = ["Caffeine*", "com.intelliscapesolutions.caffeine*"]
+paths = [
+  { path = '~/Library/Application Support/com.intelliscapesolutions.caffeine', kind = "config" },
+  { path = '~/Library/Preferences/com.intelliscapesolutions.caffeine.plist', kind = "config" },
+  { path = '~/Library/Caches/com.intelliscapesolutions.caffeine', kind = "cache" },
+]
+
+[[app]]
+name = "CaskHub"
+category = "utilities"
+detect.names = ["CaskHub*", "com.mag.caskhub*"]
+paths = [
+  { path = '~/Library/Application Support/CaskHub', kind = "config" },
+  { path = '~/Library/Application Support/com.mag.caskhub', kind = "config" },
+  { path = '~/Library/Preferences/com.mag.caskhub.plist', kind = "config" },
+  { path = '~/Library/Caches/CaskHub', kind = "cache" },
+  { path = '~/Library/Caches/com.mag.caskhub', kind = "cache" },
+]
+
+[[app]]
+name = "Clash Verge Rev"
+category = "utilities"
+detect.names = ["Clash Verge*", "io.github.clash-verge-rev.clash-verge-rev*", "clash-verge-rev"]
+paths = [
+  { path = '~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev', kind = "config" },
+  { path = '~/Library/Group Containers/io.github.clash-verge-rev.clash-verge-rev', kind = "data" },
+  { path = '~/Library/Caches/io.github.clash-verge-rev.clash-verge-rev', kind = "cache" },
+]
+
+[[app]]
+name = "Clipy"
+category = "utilities"
+detect.names = ["Clipy", "Clipy *", "com.clipy-app.Clipy*"]
+paths = [
+  { path = '~/Library/Application Support/Clipy', kind = "config" },
+  { path = '~/Library/Application Support/com.clipy-app.Clipy', kind = "config" },
+  { path = '~/Library/Preferences/com.clipy-app.Clipy.plist', kind = "config" },
+  { path = '~/Library/Caches/com.clipy-app.Clipy', kind = "cache" },
+]
+
+[[app]]
+name = "Cloudflare WARP"
+category = "utilities"
+detect.names = ["Cloudflare WARP*", "com.cloudflare.1dot1dot1dot1.macos*", "cloudflare-warp"]
+paths = [
+  { path = '~/Library/Application Support/com.cloudflare.1dot1dot1dot1.macos', kind = "config" },
+  { path = '~/Library/Preferences/com.cloudflare.1dot1dot1dot1.macos.plist', kind = "config" },
+  { path = '~/Library/Caches/com.cloudflare.1dot1dot1dot1.macos', kind = "cache" },
+]
+
+[[app]]
+name = "coconutBattery"
+category = "utilities"
+detect.names = ["coconutBattery*", "com.coconut-flavour.coconutBattery*"]
+paths = [
+  { path = '~/Library/Application Support/coconutBattery', kind = "config" },
+  { path = '~/Library/Group Containers/*.coconut-flavour.coconutBattery', kind = "data" },
+  { path = '~/Library/Preferences/com.coconut-flavour.coconutBattery-Menu.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.coconut-flavour.coconutBattery.plist', kind = "config" },
+  { path = '~/Library/Caches/com.coconut-flavour.coconutBattery*', kind = "cache" },
+]
+
+[[app]]
+name = "Cryptomator"
+category = "utilities"
+detect.names = ["Cryptomator*"]
+paths = [
+  { path = '~/Library/Application Support/Cryptomator', kind = "config" },
+  { path = '~/Library/Preferences/org.cryptomator.plist', kind = "config" },
+  { path = '~/Library/Logs/Cryptomator', kind = "logs" },
+]
+notes = "The vaults are in a folder chosen by the user, not here."
+
+[[app]]
+name = "Cyberduck"
+category = "utilities"
+detect.names = ["Cyberduck*", "ch.sudo.cyberduck*"]
+paths = [
+  { path = '~/Library/Application Support/Cyberduck', kind = "config" },
+  { path = '~/Library/Group Containers/G69SCX94XU.duck', kind = "data" },
+  { path = '~/Library/Preferences/ch.sudo.cyberduck.plist', kind = "config" },
+  { path = '~/Library/Caches/ch.sudo.cyberduck', kind = "cache" },
+  { path = '~/Library/Logs/Cyberduck', kind = "logs" },
+]
+
+[[app]]
+name = "DaisyDisk"
+category = "utilities"
+detect.names = ["DaisyDisk*", "com.daisydiskapp.DaisyDiskStandAlone*"]
+paths = [
+  { path = '~/Library/Application Support/DaisyDisk', kind = "config" },
+  { path = '~/Library/Preferences/com.daisydiskapp.DaisyDiskStandAlone.plist', kind = "config" },
+  { path = '~/Library/Caches/com.daisydiskapp.DaisyDiskStandAlone', kind = "cache" },
+]
+
+[[app]]
+name = "DockDoor"
+category = "utilities"
+detect.names = ["DockDoor*", "com.ethanbills.DockDoor*"]
+paths = [
+  { path = '~/Library/Application Support/DockDoor', kind = "config" },
+  { path = '~/Library/Preferences/com.ethanbills.DockDoor.plist', kind = "config" },
+  { path = '~/Library/Caches/com.ethanbills.DockDoor', kind = "cache" },
+]
+
+[[app]]
+name = "Easydict"
+category = "utilities"
+detect.names = ["Easydict*", "com.izual.Easydict*"]
+paths = [
+  { path = '~/Library/Application Support/com.izual.Easydict', kind = "config" },
+  { path = '~/Library/Preferences/com.izual.Easydict.plist', kind = "config" },
+  { path = '~/Library/Caches/com.izual.Easydict', kind = "cache" },
+]
+
+[[app]]
+name = "Espanso"
+category = "utilities"
+detect.names = ["Espanso*", "com.federicoterzi.espanso*"]
+detect.exe = ["espanso"]
+paths = [
+  { path = '~/Library/Application Support/espanso', kind = "config" },
+  { path = '~/Library/Preferences/com.federicoterzi.espanso.plist', kind = "config" },
+  { path = '~/Library/Preferences/espanso', kind = "config" },
+  { path = '~/Library/Preferences/espanso.plist', kind = "config" },
+  { path = '~/Library/Caches/espanso', kind = "cache" },
+]
+
+[[app]]
+name = "FineTune"
+category = "utilities"
+detect.names = ["FineTune*"]
+paths = [ { path = '~/Library/Containers/com.finetuneapp.FineTune', kind = "data" } ]
+
+[[app]]
+name = "Gemini 2 (MacPaw)"
+category = "utilities"
+detect.names = ["Gemini 2*", "Gemini II*", "com.macpaw.site.Gemini*"]
+paths = [
+  { path = '~/Library/Application Support/Gemini*', kind = "config" },
+  { path = '~/Library/Preferences/com.macpaw.site.Gemini*', kind = "config" },
+  { path = '~/Library/Caches/com.macpaw.site.Gemini*', kind = "cache" },
+  { path = '~/Library/Logs/com.macpaw.site.Gemini*', kind = "logs" },
+]
+
+[[app]]
+name = "Google Drive"
+category = "utilities"
+detect.names = ["Google Drive*", "com.google.drivefs*", "google-drive*"]
+paths = [
+  { path = '~/Library/Application Support/Google/DriveFS', kind = "data" },
+  { path = '~/Library/Containers/com.google.drivefs*', kind = "data" },
+  { path = '~/Library/Group Containers/*group.com.google.drivefs', kind = "data" },
+  { path = '~/Library/Preferences/com.google.drivefs*.plist', kind = "config" },
+  { path = '~/Library/Preferences/Google Drive File Stream Helper.plist', kind = "config" },
+  { path = '~/Library/Caches/com.google.drivefs', kind = "cache" },
+]
+notes = "DriveFS may hold files not uploaded yet."
+
+[[app]]
+name = "GrandPerspective"
+category = "utilities"
+detect.names = ["GrandPerspective*", "net.sourceforge.grandperspectiv*"]
+paths = [
+  { path = '~/Library/Containers/net.sourceforge.grandperspectiv', kind = "data" },
+  { path = '~/Library/Preferences/net.sourceforge.grandperspectiv.plist', kind = "config" },
+]
+
+[[app]]
+name = "Hammerspoon"
+category = "utilities"
+detect.names = ["Hammerspoon*", "org.hammerspoon.Hammerspoon*"]
+detect.exe = ["hs"]
+paths = [
+  { path = '~/.hammerspoon', kind = "config" },
+  { path = '~/Library/Preferences/org.hammerspoon.Hammerspoon.plist', kind = "config" },
+  { path = '~/Library/Caches/org.hammerspoon.Hammerspoon', kind = "cache" },
+]
+
+[[app]]
+name = "Hidden Bar"
+category = "utilities"
+detect.names = ["Hidden Bar*", "com.dwarvesv.minimalbar*", "hiddenbar"]
+paths = [
+  { path = '~/Library/Containers/com.dwarvesv.LauncherApplication', kind = "data" },
+  { path = '~/Library/Containers/com.dwarvesv.minimalbar', kind = "data" },
+  { path = '~/Library/Preferences/com.dwarvesv.minimalbar.plist', kind = "config" },
+]
+
+[[app]]
+name = "Ice"
+category = "utilities"
+detect.names = ["Ice", "Ice *", "com.jordanbaird.Ice*", "jordanbaird-ice"]
+paths = [
+  { path = '~/Library/Preferences/com.jordanbaird.Ice.plist', kind = "config" },
+  { path = '~/Library/Caches/com.jordanbaird.Ice', kind = "cache" },
+]
+
+[[app]]
+name = "iStat Menus"
+category = "utilities"
+detect.names = ["iStat Menus*", "com.bjango.istatmenus*", "istat-menus"]
+paths = [
+  { path = '/Library/Application Support/iStat Menus 7', kind = "app" },
+  { path = '~/Library/Application Support/iStat Menus*', kind = "config" },
+  { path = '~/Library/Containers/com.bjango.istatmenus.iStat-Menus-Widget', kind = "data" },
+  { path = '~/Library/Preferences/com.bjango.istatmenus7.extras.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.bjango.istatmenus.agent.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.bjango.istatmenus.menubar.7.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.bjango.istatmenus.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.bjango.istatmenus.status.plist', kind = "config" },
+  { path = '~/Library/Caches/com.bjango.istatmenus', kind = "cache" },
+  { path = '~/Library/Caches/com.bjango.istatmenus.agent', kind = "cache" },
+  { path = '~/Library/Caches/com.bjango.istatmenus.status', kind = "cache" },
+  { path = '~/Library/Caches/com.bjango.istatmenus.updater', kind = "cache" },
+  { path = '~/Library/Caches/com.bjango.iStatMenusAgent', kind = "cache" },
+  { path = '~/Library/Caches/iStat Menus 7', kind = "cache" },
+  { path = '~/Library/Logs/iStat Menus 7', kind = "logs" },
+]
+
+[[app]]
+name = "Itsycal"
+category = "utilities"
+detect.names = ["Itsycal*", "com.mowglii.ItsycalApp*"]
+paths = [
+  { path = '~/Library/Application Support/com.mowglii.ItsycalApp', kind = "config" },
+  { path = '~/Library/Preferences/com.mowglii.ItsycalApp.plist', kind = "config" },
+]
+
+[[app]]
+name = "Karabiner Elements"
+category = "utilities"
+detect.names = [
+  "Karabiner Elements*", "org.pqrs.Karabiner-Elements*",
+  "org.pqrs.Karabiner-DriverKit-VirtualHIDDevice*", "karabiner-elements",
+]
+detect.exe = ["karabiner_cli"]
+paths = [
+  { path = '~/.config/karabiner', kind = "config" },
+  { path = '~/.local/share/karabiner', kind = "config" },
+  { path = '/Library/Application Support/org.pqrs', kind = "app" },
+  { path = '~/Library/Application Support/Karabiner-Elements', kind = "config" },
+  { path = '~/Library/Containers/org.pqrs.Karabiner-VirtualHIDDevice-Manager', kind = "data" },
+  { path = '~/Library/Preferences/org.pqrs.Karabiner-Elements.Settings.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.pqrs.Karabiner-Elements.Updater.plist', kind = "config" },
+  { path = '~/Library/Caches/org.pqrs.Karabiner-Elements.Updater', kind = "cache" },
+]
+
+[[app]]
+name = "KeePassXC"
+category = "utilities"
+detect.names = ["KeePassXC*", "org.keepassx.keepassxc*", "org.keepassxc.keepassxc*"]
+detect.exe = ["keepassxc-cli"]
+paths = [
+  { path = '~/.keepassxc', kind = "config" },
+  { path = '~/Library/Application Support/keepassxc', kind = "config" },
+  { path = '~/Library/Preferences/keepassxc.keepassxc.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.keepassx.keepassxc.plist', kind = "config" },
+  { path = '~/Library/Caches/org.keepassx.keepassxc', kind = "cache" },
+]
+notes = "The password databases are in a folder chosen by the user, not here."
+
+[[app]]
+name = "KeepingYouAwake"
+category = "utilities"
+detect.names = ["KeepingYouAwake*", "info.marcel-dierkes.KeepingYouAwake*"]
+paths = [
+  { path = '~/Library/Application Support/info.marcel-dierkes.KeepingYouAwake', kind = "config" },
+  { path = '~/Library/Containers/info.marcel-dierkes.KeepingYouAwake', kind = "data" },
+  { path = '~/Library/Containers/info.marcel-dierkes.KeepingYouAwake.Launcher', kind = "data" },
+  { path = '~/Library/Preferences/info.marcel-dierkes.KeepingYouAwake.plist', kind = "config" },
+  { path = '~/Library/Caches/info.marcel-dierkes.KeepingYouAwake', kind = "cache" },
+]
+
+[[app]]
+name = "Keka"
+category = "utilities"
+detect.names = ["Keka", "Keka *", "com.aone.keka*"]
+paths = [
+  { path = '~/Library/Application Support/Keka', kind = "config" },
+  { path = '~/Library/Containers/com.aone.keka', kind = "data" },
+  { path = '~/Library/Containers/com.aone.keka.KekaFinderIntegration', kind = "data" },
+  { path = '~/Library/Group Containers/*.group.com.aone.keka', kind = "data" },
+  { path = '~/Library/Preferences/com.aone.keka.plist', kind = "config" },
+  { path = '~/Library/Caches/com.aone.keka', kind = "cache" },
+]
+
+[[app]]
+name = "KeyCastr"
+category = "utilities"
+detect.names = ["KeyCastr*", "io.github.keycastr*"]
+paths = [ { path = '~/Library/Preferences/io.github.keycastr.plist', kind = "config" } ]
+
+[[app]]
+name = "LibreOffice"
+category = "utilities"
+detect.names = ["LibreOffice*", "org.libreoffice.script*"]
+detect.exe = ["soffice"]
+paths = [
+  { path = '~/Library/Application Support/LibreOffice', kind = "config" },
+  { path = '~/Library/Preferences/org.libreoffice.script.plist', kind = "config" },
+]
+
+[[app]]
+name = "Linear"
+category = "utilities"
+detect.names = ["Linear*"]
+paths = [
+  { path = '~/Library/Application Support/Linear', kind = "config" },
+  { path = '~/Library/Preferences/com.linear.plist', kind = "config" },
+  { path = '~/Library/Caches/com.linear', kind = "cache" },
+  { path = '~/Library/Caches/com.linear.ShipIt', kind = "cache" },
+]
+
+[[app]]
+name = "LinearMouse"
+category = "utilities"
+detect.names = ["LinearMouse*", "com.lujjjh.LinearMouse*"]
+paths = [
+  { path = '~/.config/linearmouse', kind = "config" },
+  { path = '~/Library/Preferences/com.lujjjh.LinearMouse.plist', kind = "config" },
+]
+
+[[app]]
+name = "LocalSend"
+category = "utilities"
+detect.names = ["LocalSend*", "org.localsend.localsendApp*"]
+paths = [
+  { path = '~/Library/Containers/org.localsend.localsendApp', kind = "data" },
+  { path = '~/Library/Containers/org.localsend.localsendApp.ShareExtension', kind = "data" },
+  { path = '~/Library/Preferences/org.localsend.localsendApp.plist', kind = "config" },
+]
+
+[[app]]
+name = "Logitech Options+"
+category = "utilities"
+detect.names = ["Logi *", "Logitech *", "logioptionsplus*", "com.logi.*", "logi-*"]
+paths = [
+  { path = '/Library/Application Support/Logi', kind = "app" },
+  { path = '/Library/Application Support/Logitech.localized/LogiOptionsPlus', kind = "app" },
+  { path = '~/Library/Application Support/Logi', kind = "config" },
+  { path = '~/Library/Application Support/LogiOptionsPlus', kind = "config" },
+  { path = '~/Library/Preferences/com.logi.cp-dev-mgr.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.logi.lps.settings.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.logi.optionsplus.driverhost.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.logi.optionsplus.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.logi.pluginservice.plist', kind = "config" },
+  { path = '~/Library/Logs/xlog_logitech', kind = "logs" },
+]
+
+[[app]]
+name = "LuLu"
+category = "utilities"
+detect.names = ["LuLu", "LuLu *", "com.objective-see.lulu*"]
+paths = [
+  { path = '~/Library/Preferences/com.objective-see.lulu.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.objective-see.lulu.plist', kind = "config" },
+  { path = '~/Library/Caches/com.objective-see.lulu', kind = "cache" },
+  { path = '~/Library/Caches/com.objective-see.lulu.helper', kind = "cache" },
+]
+
+[[app]]
+name = "Lunar"
+category = "utilities"
+detect.names = ["Lunar", "Lunar *", "fyi.lunar.Lunar*"]
+paths = [
+  { path = '~/Library/Application Support/fyi.lunar.Lunar', kind = "config" },
+  { path = '~/Library/Application Support/Lunar', kind = "config" },
+  { path = '~/Library/Preferences/fyi.lunar.Lunar.plist', kind = "config" },
+  { path = '~/Library/Caches/fyi.lunar.Lunar', kind = "cache" },
+  { path = '~/Library/Caches/Lunar', kind = "cache" },
+]
+
+[[app]]
+name = "Mac Mouse Fix"
+category = "utilities"
+detect.names = ["Mac Mouse Fix*", "com.nuebling.mac-mouse-fix*", "mac-mouse-fix"]
+paths = [
+  { path = '~/Library/Application Support/com.nuebling.mac-mouse-fix', kind = "config" },
+  { path = '~/Library/Preferences/com.nuebling.mac-mouse-fix.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.nuebling.mac-mouse-fix.plist', kind = "config" },
+  { path = '~/Library/Caches/com.nuebling.mac-mouse-fix', kind = "cache" },
+  { path = '~/Library/Caches/com.nuebling.mac-mouse-fix.helper', kind = "cache" },
+]
+
+[[app]]
+name = "Maccy"
+category = "utilities"
+detect.names = ["Maccy", "Maccy *", "org.p0deje.Maccy*"]
+paths = [
+  { path = '~/Library/Containers/org.p0deje.Maccy', kind = "data" },
+  { path = '~/Library/Preferences/org.p0deje.Maccy.plist', kind = "config" },
+]
+
+[[app]]
+name = "MacDown"
+category = "utilities"
+detect.names = ["MacDown*", "com.uranusjr.macdown*"]
+detect.exe = ["macdown"]
+paths = [
+  { path = '~/Library/Application Support/MacDown', kind = "config" },
+  { path = '~/Library/Preferences/com.uranusjr.macdown.plist', kind = "config" },
+  { path = '~/Library/Caches/com.uranusjr.macdown', kind = "cache" },
+]
+
+[[app]]
+name = "MacPacker"
+category = "utilities"
+detect.names = ["MacPacker*", "com.sarensx.MacPacker*"]
+paths = [
+  { path = '~/Library/Containers/com.sarensx.MacPacker*', kind = "data" },
+  { path = '~/Library/Group Containers/group.app.macpacker', kind = "data" },
+]
+
+[[app]]
+name = "Macs Fan Control"
+category = "utilities"
+detect.names = ["Macs Fan Control*", "com.crystalidea.macsfancontrol*", "macs-fan-control"]
+paths = [ { path = '~/Library/Preferences/com.crystalidea.macsfancontrol.plist', kind = "config" } ]
+
+[[app]]
+name = "MarkEdit"
+category = "utilities"
+detect.names = ["MarkEdit*"]
+paths = [
+  { path = '~/Library/Containers/app.cyan.markedit*', kind = "data" },
+  { path = '~/Library/Group Containers/group.app.cyan.markedit', kind = "data" },
+]
+
+[[app]]
+name = "MarkText"
+category = "utilities"
+detect.names = ["MarkText*", "com.github.marktext.marktext*", "mark-text"]
+paths = [
+  { path = '~/Library/Application Support/marktext', kind = "config" },
+  { path = '~/Library/Preferences/com.github.marktext.marktext.plist', kind = "config" },
+  { path = '~/Library/Logs/marktext', kind = "logs" },
+]
+
+[[app]]
+name = "Microsoft Office"
+category = "utilities"
+detect.names = [
+  "Microsoft Word*", "Microsoft Excel*", "Microsoft PowerPoint*", "Microsoft Outlook*",
+  "Microsoft OneNote*", "com.microsoft.Word*", "com.microsoft.Excel*", "com.microsoft.Powerpoint*",
+  "com.microsoft.Outlook*", "com.microsoft.onenote*", "microsoft-office*",
+]
+paths = [
+  { path = '~/Library/Containers/com.microsoft.onenote.mac', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.outlook.profilemanager', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.Word*', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.Excel', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.Powerpoint*', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.Outlook', kind = "data" },
+  { path = '~/Library/Group Containers/UBF8T346G9.Office', kind = "data" },
+  { path = '~/Library/Group Containers/UBF8T346G9.OfficeOsfWebHost', kind = "data" },
+  { path = '~/Library/Preferences/com.microsoft.Outlook.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.microsoft.Word.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.microsoft.Excel.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.microsoft.Powerpoint.plist', kind = "config" },
+  { path = '~/Library/Caches/com.microsoft.Excel', kind = "cache" },
+]
+notes = "The Outlook data is in Group Containers/UBF8T346G9.Office: it may hold mail that is only on this Mac."
+
+[[app]]
+name = "MiddleClick"
+category = "utilities"
+detect.names = ["MiddleClick*", "art.ginzburg.MiddleClick*"]
+paths = [ { path = '~/Library/Preferences/art.ginzburg.MiddleClick.plist', kind = "config" } ]
+
+[[app]]
+name = "MonitorControl"
+category = "utilities"
+detect.names = ["MonitorControl*", "me.guillaumeb.MonitorControl*"]
+paths = [
+  { path = '~/Library/Containers/me.guillaumeb.MonitorControlHelper', kind = "data" },
+  { path = '~/Library/Preferences/me.guillaumeb.MonitorControl.plist', kind = "config" },
+]
+
+[[app]]
+name = "Mos"
+category = "utilities"
+detect.names = ["Mos", "Mos *", "com.caldis.Mos*"]
+paths = [ { path = '~/Library/Preferences/com.caldis.Mos.plist', kind = "config" } ]
+
+[[app]]
+name = "Motrix"
+category = "utilities"
+detect.names = ["Motrix*", "app.motrix.native*"]
+paths = [
+  { path = '~/Library/Application Support/Motrix', kind = "config" },
+  { path = '~/Library/Preferences/app.motrix.native.plist', kind = "config" },
+  { path = '~/Library/Caches/app.motrix.native', kind = "cache" },
+  { path = '~/Library/Logs/Motrix', kind = "logs" },
+]
+
+[[app]]
+name = "Mounty"
+category = "utilities"
+detect.names = ["Mounty*", "com.cu4uc.mounty*"]
+paths = [ { path = '~/Library/Preferences/com.cu4uc.mounty.plist', kind = "config" } ]
+
+[[app]]
+name = "Nextcloud"
+category = "utilities"
+detect.names = ["Nextcloud*", "com.nextcloud.desktopclient*"]
+detect.exe = ["nextcloudcmd"]
+paths = [
+  { path = '~/Library/Application Support/Nextcloud', kind = "config" },
+  { path = '~/Library/Containers/com.nextcloud.desktopclient.FileProviderExt', kind = "data" },
+  { path = '~/Library/Containers/com.nextcloud.desktopclient.FinderSyncExt', kind = "data" },
+  { path = '~/Library/Group Containers/com.nextcloud.desktopclient', kind = "data" },
+  { path = '~/Library/Group Containers/NKUJUXUJ3B.com.nextcloud.desktopclient', kind = "data" },
+  { path = '~/Library/Preferences/com.nextcloud.desktopclient.plist', kind = "config" },
+  { path = '~/Library/Preferences/Nextcloud', kind = "config" },
+  { path = '~/Library/Caches/Nextcloud', kind = "cache" },
+]
+
+[[app]]
+name = "NordVPN"
+category = "utilities"
+detect.names = ["NordVPN*", "com.nordvpn.macos*", "group.com.nordvpn.macos.firebase*"]
+paths = [
+  { path = '~/Library/Application Support/com.nordvpn.macos', kind = "config" },
+  { path = '~/Library/Containers/com.nordvpn.NordVPN.*', kind = "data" },
+  { path = '~/Library/Preferences/com.nordvpn.macos.plist', kind = "config" },
+  { path = '~/Library/Preferences/group.com.nordvpn.macos.firebase.plist', kind = "config" },
+  { path = '~/Library/Caches/com.nordvpn.macos', kind = "cache" },
+  { path = '~/Library/Logs/NordVPN', kind = "logs" },
+]
+
+[[app]]
+name = "Notion"
+category = "utilities"
+detect.names = ["Notion*"]
+paths = [
+  { path = '~/Library/Application Support/Caches/notion-updater', kind = "cache" },
+  { path = '~/Library/Application Support/Notion', kind = "config" },
+  { path = '~/Library/Preferences/notion.id.*', kind = "config" },
+  { path = '~/Library/Caches/notion.id*', kind = "cache" },
+  { path = '~/Library/Logs/Notion', kind = "logs" },
+]
+
+[[app]]
+name = "noTunes"
+category = "utilities"
+detect.names = ["noTunes*", "digital.twisted.noTunes*"]
+paths = [ { path = '~/Library/Preferences/digital.twisted.noTunes.plist', kind = "config" } ]
+
+[[app]]
+name = "OneDrive"
+category = "utilities"
+detect.names = ["OneDrive*", "com.microsoft.OneDrive*"]
+paths = [
+  { path = '~/Library/Application Support/com.microsoft.OneDrive', kind = "config" },
+  { path = '~/Library/Application Support/com.microsoft.OneDriveUpdater', kind = "config" },
+  { path = '~/Library/Application Support/OneDrive', kind = "config" },
+  { path = '~/Library/Application Support/OneDriveUpdater', kind = "config" },
+  { path = '~/Library/Containers/com.microsoft.OneDrive.FileProvider', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.OneDrive.FinderSync', kind = "data" },
+  { path = '~/Library/Containers/com.microsoft.OneDriveLauncher', kind = "data" },
+  { path = '~/Library/Group Containers/*.OfficeOneDriveSyncIntegration', kind = "data" },
+  { path = '~/Library/Group Containers/*.OneDriveStandaloneSuite', kind = "data" },
+  { path = '~/Library/Group Containers/*.OneDriveSyncClientSuite', kind = "data" },
+  { path = '~/Library/Preferences/*.OneDriveStandaloneSuite.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.microsoft.OneDrive.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.microsoft.OneDriveStandaloneUpdater.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.microsoft.OneDriveUpdater.plist', kind = "config" },
+  { path = '~/Library/Caches/com.microsoft.OneDrive', kind = "cache" },
+  { path = '~/Library/Caches/com.microsoft.OneDriveStandaloneUpdater', kind = "cache" },
+  { path = '~/Library/Caches/com.microsoft.OneDriveUpdater', kind = "cache" },
+  { path = '~/Library/Caches/OneDrive', kind = "cache" },
+  { path = '~/Library/Logs/OneDrive', kind = "logs" },
+]
+notes = "The synchronized files are in ~/Library/CloudStorage, not here."
+
+[[app]]
+name = "ONLYOFFICE"
+category = "utilities"
+detect.names = ["ONLYOFFICE*", "asc.onlyoffice.ONLYOFFICE*", "asc.onlyoffice.editors-helper-renderer*"]
+paths = [
+  { path = '~/Library/Application Support/asc.onlyoffice.ONLYOFFICE', kind = "config" },
+  { path = '~/Library/Preferences/asc.onlyoffice.editors-helper-renderer.plist', kind = "config" },
+  { path = '~/Library/Preferences/asc.onlyoffice.ONLYOFFICE.plist', kind = "config" },
+]
+
+[[app]]
+name = "OnyX"
+category = "utilities"
+detect.names = ["OnyX", "OnyX *", "com.titanium.OnyX*"]
+paths = [
+  { path = '~/Library/Preferences/com.titanium.OnyX.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.titanium.OnyX.update.plist', kind = "config" },
+  { path = '~/Library/Preferences/OnyX.plist', kind = "config" },
+  { path = '~/Library/Caches/com.titanium.OnyX', kind = "cache" },
+  { path = '~/Library/Logs/OnyX.log', kind = "logs" },
+]
+
+[[app]]
+name = "OpenLogi"
+category = "utilities"
+detect.names = ["OpenLogi*", "org.openlogi.agent*", "org.openlogi.overlay*", "org.openlogi.openlogi*"]
+detect.exe = ["openlogi"]
+paths = [
+  { path = '~/.config/openlogi', kind = "config" },
+  { path = '~/.local/share/openlogi', kind = "config" },
+  { path = '~/Library/Preferences/org.openlogi.openlogi.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.openlogi.overlay.plist', kind = "config" },
+  { path = '~/Library/Caches/org.openlogi.openlogi', kind = "cache" },
+]
+
+[[app]]
+name = "OpenMTP"
+category = "utilities"
+detect.names = ["OpenMTP*", "io.ganeshrvel.openmtp*"]
+paths = [
+  { path = '~/.io.ganeshrvel', kind = "config" },
+  { path = '~/Library/Application Support/io.ganeshrvel.openmtp', kind = "config" },
+  { path = '~/Library/Application Support/OpenMTP', kind = "config" },
+  { path = '~/Library/Preferences/io.ganeshrvel.openmtp.plist', kind = "config" },
+]
+
+[[app]]
+name = "OpenVPN Connect"
+category = "utilities"
+detect.names = [
+  "OpenVPN Connect*", "org.openvpn.client.app*", "org.openvpn.client.pkg*",
+  "org.openvpn.client_launch.pkg*", "org.openvpn.helper_launch.pkg*", "openvpn-connect",
+]
+paths = [
+  { path = '~/Library/Application Support/OpenVPN Connect', kind = "config" },
+  { path = '~/Library/Preferences/org.openvpn.client.app.helper.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.openvpn.client.app.plist', kind = "config" },
+  { path = '~/Library/Logs/OpenVPN Connect', kind = "logs" },
+]
+
+[[app]]
+name = "Pearcleaner"
+category = "utilities"
+detect.names = ["Pearcleaner*", "com.alienator88.Pearcleaner*", "group.com.alienator88.Pearcleaner*"]
+detect.exe = ["pearcleaner"]
+paths = [
+  { path = '~/Library/Application Support/Pearcleaner', kind = "config" },
+  { path = '~/Library/Containers/com.alienator88.Pearcleaner*', kind = "data" },
+  { path = '~/Library/Group Containers/com.alienator88.Pearcleaner', kind = "data" },
+  { path = '~/Library/Group Containers/group.com.alienator88.Pearcleaner', kind = "data" },
+  { path = '~/Library/Preferences/com.alienator88.Pearcleaner.plist', kind = "config" },
+  { path = '~/Library/Preferences/group.com.alienator88.Pearcleaner.plist', kind = "config" },
+  { path = '~/Library/Preferences/pearcleaner.plist', kind = "config" },
+  { path = '~/Library/Caches/com.alienator88.Pearcleaner', kind = "cache" },
+]
+
+[[app]]
+name = "Proton Pass"
+category = "utilities"
+detect.names = ["Proton Pass*", "me.proton.pass.electron*", "proton-pass"]
+paths = [
+  { path = '~/Library/Application Support/Proton Pass', kind = "config" },
+  { path = '~/Library/Preferences/me.proton.pass.electron.plist', kind = "config" },
+  { path = '~/Library/Caches/me.proton.pass.electron', kind = "cache" },
+  { path = '~/Library/Caches/me.proton.pass.electron.ShipIt', kind = "cache" },
+  { path = '~/Library/Logs/Proton Pass', kind = "logs" },
+]
+
+[[app]]
+name = "ProtonVPN"
+category = "utilities"
+detect.names = ["ProtonVPN*", "ch.protonvpn.mac*"]
+paths = [
+  { path = '~/Library/Application Support/ProtonVPN', kind = "config" },
+  { path = '~/Library/Containers/ch.protonvpn.*', kind = "data" },
+  { path = '~/Library/Group Containers/*.group.ch.protonvpn.mac', kind = "data" },
+  { path = '~/Library/Preferences/ch.protonvpn.mac.plist', kind = "config" },
+  { path = '~/Library/Caches/ch.protonvpn.mac', kind = "cache" },
+  { path = '~/Library/Logs/ProtonVPN.log', kind = "logs" },
+]
+
+[[app]]
+name = "PureMac"
+category = "utilities"
+detect.names = ["PureMac*", "com.puremac.app*"]
+paths = [
+  { path = '~/Library/Preferences/com.puremac.app.plist', kind = "config" },
+  { path = '~/Library/Caches/com.puremac.app', kind = "cache" },
+]
+
+[[app]]
+name = "qBittorrent"
+category = "utilities"
+detect.names = ["qBittorrent*", "org.qbittorrent.qBittorrent*"]
+paths = [
+  { path = '~/.config/qBittorrent', kind = "config" },
+  { path = '~/Library/Application Support/qBittorrent', kind = "config" },
+  { path = '~/Library/Preferences/org.qbittorrent.qBittorrent.plist', kind = "config" },
+  { path = '~/Library/Preferences/qBittorrent', kind = "config" },
+  { path = '~/Library/Caches/qBittorrent', kind = "cache" },
+]
+
+[[app]]
+name = "QLMarkdown"
+category = "utilities"
+detect.names = ["QLMarkdown*", "org.sbarex.QLMarkdown*"]
+detect.exe = ["qlmarkdown_cli"]
+paths = [
+  { path = '~/Library/Application Support/QLMarkdown', kind = "config" },
+  { path = '~/Library/Containers/org.sbarex.QLMarkdown', kind = "data" },
+  { path = '~/Library/Containers/org.sbarex.QLMarkdown.QLExtension', kind = "data" },
+  { path = '~/Library/Containers/org.sbarex.QLMarkdown.Shortcut-Extension', kind = "data" },
+  { path = '~/Library/Group Containers/group.org.sbarex.qlmarkdown', kind = "data" },
+  { path = '~/Library/Group Containers/org.sbarex.QLMarkdown', kind = "data" },
+  { path = '~/Library/Preferences/org.sbarex.QLMarkdown.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.sbarex.QLMarkdownXPCHelper.plist', kind = "config" },
+]
+
+[[app]]
+name = "QuickLook Video"
+category = "utilities"
+detect.names = ["QuickLook Video*", "quicklook-video"]
+paths = [
+  { path = '~/Library/Containers/uk.org.marginal.qlvideo.formatreader', kind = "data" },
+  { path = '~/Library/Containers/uk.org.marginal.qlvideo.videodecoder', kind = "data" },
+  { path = '~/Library/Group Containers/*.qlvideo', kind = "data" },
+]
+
+[[app]]
+name = "Raspberry Pi Imager"
+category = "utilities"
+detect.names = ["Raspberry Pi Imager*", "com.raspberrypi.Raspberry Pi Imager*", "raspberry-pi-imager"]
+paths = [
+  { path = '~/Library/Preferences/com.raspberrypi.Raspberry Pi Imager.plist', kind = "config" },
+  { path = '~/Library/Caches/Raspberry Pi', kind = "cache" },
+]
+
+[[app]]
+name = "Raycast"
+category = "utilities"
+detect.names = ["Raycast*", "com.raycast.macos*"]
+paths = [
+  { path = '~/.config/raycast', kind = "config" },
+  { path = '~/Library/Application Support/.com.raycast.macos.backups', kind = "config" },
+  { path = '~/Library/Application Support/com.raycast.macos', kind = "config" },
+  { path = '~/Library/Application Support/com.raycast.shared', kind = "config" },
+  { path = '~/Library/Containers/com.raycast.macos.BrowserExtension', kind = "data" },
+  { path = '~/Library/Group Containers/SY64MV22J9.com.raycast.macos.shared', kind = "data" },
+  { path = '~/Library/Preferences/com.raycast.macos.plist', kind = "config" },
+  { path = '~/Library/Caches/com.raycast.macos', kind = "cache" },
+  { path = '~/Library/Caches/com.raycast.macos.accessibility', kind = "cache" },
+  { path = '~/Library/Caches/com.raycast.macos.pasteboard', kind = "cache" },
+  { path = '~/Library/Logs/com.raycast.macos', kind = "logs" },
+]
+
+[[app]]
+name = "RealVNC Connect Viewer"
+category = "utilities"
+detect.names = [
+  "RealVNC Connect Viewer*", "com.realvnc.vncviewer*", "com.realvnc.rvncconnect*",
+  "realvnc-connect-viewer",
+]
+paths = [
+  { path = '~/Library/Application Support/rvnc', kind = "config" },
+  { path = '~/Library/Preferences/com.realvnc.rvncconnect.plist', kind = "config" },
+  { path = '~/Library/Preferences/com.realvnc.vncviewer.plist', kind = "config" },
+  { path = '~/Library/Logs/vnc', kind = "logs" },
+]
+
+[[app]]
+name = "Rectangle"
+category = "utilities"
+detect.names = ["Rectangle*", "com.knollsoft.Rectangle*"]
+paths = [
+  { path = '~/Library/Application Support/Rectangle', kind = "config" },
+  { path = '~/Library/Containers/com.knollsoft.RectangleLauncher', kind = "data" },
+  { path = '~/Library/Preferences/com.knollsoft.Rectangle.plist', kind = "config" },
+  { path = '~/Library/Caches/com.knollsoft.Rectangle', kind = "cache" },
+]
+
+[[app]]
+name = "RustDesk"
+category = "utilities"
+detect.names = ["RustDesk*", "com.carriez.rustdesk*"]
+paths = [
+  { path = '~/Library/Preferences/com.carriez.RustDesk', kind = "config" },
+  { path = '~/Library/Logs/RustDesk', kind = "logs" },
+]
+
+[[app]]
+name = "Scroll Reverser"
+category = "utilities"
+detect.names = ["Scroll Reverser*", "com.pilotmoon.scroll-reverser*", "scroll-reverser"]
+paths = [
+  { path = '~/Library/Preferences/com.pilotmoon.scroll-reverser.plist', kind = "config" },
+  { path = '~/Library/Caches/com.pilotmoon.scroll-reverser', kind = "cache" },
+]
+
+[[app]]
+name = "Secretive"
+category = "utilities"
+detect.names = ["Secretive*", "com.maxgoedjen.Secretive.Host*"]
+paths = [ { path = '~/Library/Containers/com.maxgoedjen.Secretive.*', kind = "data" } ]
+
+[[app]]
+name = "Skim"
+category = "utilities"
+detect.names = ["Skim", "Skim *", "net.sourceforge.skim-app.skim*"]
+detect.exe = ["displayline", "skimnotes", "skimpdf"]
+paths = [
+  { path = '~/Library/Preferences/net.sourceforge.skim-app.skim.bookmarks.plist', kind = "config" },
+  { path = '~/Library/Preferences/net.sourceforge.skim-app.skim.plist', kind = "config" },
+  { path = '~/Library/Caches/net.sourceforge.skim-app.skim', kind = "cache" },
+]
+
+[[app]]
+name = "Stats"
+category = "utilities"
+detect.names = ["Stats", "Stats *", "eu.exelban.Stats*"]
+paths = [
+  { path = '~/Library/Application Support/Stats', kind = "config" },
+  { path = '~/Library/Containers/eu.exelban.Stats.LaunchAtLogin', kind = "data" },
+  { path = '~/Library/Containers/eu.exelban.Stats.Widgets', kind = "data" },
+  { path = '~/Library/Group Containers/eu.exelban.Stats.widgets', kind = "data" },
+  { path = '~/Library/Group Containers/RP2S87B72W.eu.exelban.Stats.widgets', kind = "data" },
+  { path = '~/Library/Preferences/eu.exelban.Stats.plist', kind = "config" },
+  { path = '~/Library/Caches/eu.exelban.Stats', kind = "cache" },
+]
+
+[[app]]
+name = "SwiftBar"
+category = "utilities"
+detect.names = ["SwiftBar*", "com.ameba.SwiftBar*"]
+paths = [
+  { path = '~/Library/Containers/com.ameba.SwiftBar-LaunchAtLoginHelper', kind = "data" },
+  { path = '~/Library/Preferences/com.ameba.SwiftBar.plist', kind = "config" },
+  { path = '~/Library/Caches/com.ameba.SwiftBar', kind = "cache" },
+]
+
+[[app]]
+name = "Tailscale"
+category = "utilities"
+detect.names = ["Tailscale*", "io.tailscale.ipn.macsys*", "com.tailscale.ipn.macsys*"]
+detect.exe = ["tailscale"]
+paths = [
+  { path = '~/Library/Containers/io.tailscale.ipn.macos.network-extension', kind = "data" },
+  { path = '~/Library/Containers/io.tailscale.ipn.macsys', kind = "data" },
+  { path = '~/Library/Containers/io.tailscale.ipn.macsys.login-item-helper', kind = "data" },
+  { path = '~/Library/Containers/io.tailscale.ipn.macsys.share-extension', kind = "data" },
+  { path = '~/Library/Containers/io.tailscale.ipn.macsys.widgets', kind = "data" },
+  { path = '~/Library/Containers/Tailscale', kind = "data" },
+  { path = '~/Library/Group Containers/*.io.tailscale.ipn.macsys', kind = "data" },
+  { path = '~/Library/Group Containers/group.W5364U7YZB.io.tailscale.shared', kind = "data" },
+  { path = '~/Library/Preferences/io.tailscale.ipn.macsys.plist', kind = "config" },
+  { path = '~/Library/Caches/io.tailscale.ipn.macsys', kind = "cache" },
+]
+
+[[app]]
+name = "TeamViewer"
+category = "utilities"
+detect.names = [
+  "TeamViewer*", "com.teamviewer.TeamViewer*", "com.teamviewer.remoteaudiodriver*",
+  "com.teamviewer.AuthorizationPlugin*", "com.teamviewer.AuthorizationResources*",
+]
+paths = [
+  { path = '/Library/Application Support/TeamViewer', kind = "app" },
+  { path = '~/Library/Application Support/TeamViewer', kind = "config" },
+  { path = '~/Library/Preferences/com.teamviewer*', kind = "config" },
+  { path = '~/Library/Caches/com.teamviewer.TeamViewer', kind = "cache" },
+  { path = '~/Library/Caches/TeamViewer', kind = "cache" },
+  { path = '~/Library/Logs/TeamViewer', kind = "logs" },
+]
+
+[[app]]
+name = "Thaw"
+category = "utilities"
+detect.names = ["Thaw", "Thaw *", "com.stonerl.Thaw*"]
+paths = [
+  { path = '~/Library/Application Support/com.stonerl.Thaw', kind = "config" },
+  { path = '~/Library/Application Support/Thaw', kind = "config" },
+  { path = '~/Library/Containers/com.stonerl.Thaw.ThawControls', kind = "data" },
+  { path = '~/Library/Group Containers/*.com.stonerl.Thaw', kind = "data" },
+  { path = '~/Library/Preferences/com.stonerl.Thaw.plist', kind = "config" },
+  { path = '~/Library/Caches/com.stonerl.Thaw', kind = "cache" },
+  { path = '~/Library/Logs/Thaw', kind = "logs" },
+]
+
+[[app]]
+name = "The Unarchiver"
+category = "utilities"
+detect.names = ["The Unarchiver*", "cx.c3.theunarchiver*", "the-unarchiver"]
+paths = [
+  { path = '~/Library/Preferences/cx.c3.theunarchiver.plist', kind = "config" },
+  { path = '~/Library/Caches/cx.c3.theunarchiver', kind = "cache" },
+]
+
+[[app]]
+name = "Transmission"
+category = "utilities"
+detect.names = ["Transmission*", "org.m0k.transmission*"]
+paths = [
+  { path = '~/Library/Application Support/Transmission', kind = "config" },
+  { path = '~/Library/Preferences/org.m0k.transmission.LSSharedFileList.plist', kind = "config" },
+  { path = '~/Library/Preferences/org.m0k.transmission.plist', kind = "config" },
+  { path = '~/Library/Caches/org.m0k.transmission', kind = "cache" },
+]
+
+[[app]]
+name = "Typora"
+category = "utilities"
+detect.names = ["Typora*"]
+paths = [
+  { path = '~/Library/Application Support/abnerworks.Typora', kind = "config" },
+  { path = '~/Library/Application Support/Typora', kind = "config" },
+  { path = '~/Library/Preferences/abnerworks.Typora.plist', kind = "config" },
+  { path = '~/Library/Caches/abnerworks.Typora', kind = "cache" },
+]
+
+[[app]]
+name = "UTM"
+category = "utilities"
+detect.names = ["UTM", "UTM *", "com.utmapp.UTM*"]
+detect.exe = ["utmctl"]
+paths = [
+  { path = '~/Library/Containers/com.utmapp*', kind = "data" },
+  { path = '~/Library/Group Containers/*.com.utmapp.UTM', kind = "data" },
+  { path = '~/Library/Preferences/com.utmapp.UTM.plist', kind = "config" },
+]
+notes = "The containers hold the virtual machines and their disks."
+
+[[app]]
+name = "Vorssaint"
+category = "utilities"
+detect.names = ["Vorssaint*", "com.vorssaint.utils*"]
+paths = [
+  { path = '~/Library/Application Support/com.vorssaint.utils', kind = "config" },
+  { path = '~/Library/Containers/com.vorssaint.utils.finder-new-file', kind = "data" },
+  { path = '~/Library/Preferences/com.vorssaint.utils*.plist', kind = "config" },
+  { path = '~/Library/Caches/com.vorssaint.utils', kind = "cache" },
+]
+
+[[app]]
+name = "WailBrew"
+category = "utilities"
+detect.names = ["WailBrew*", "io.github.wickenico.wailbrew*"]
+paths = [
+  { path = '~/.config/wailbrew', kind = "config" },
+  { path = '~/.wailbrew', kind = "config" },
+  { path = '~/Library/Application Support/WailBrew', kind = "config" },
+  { path = '~/Library/Preferences/dev.wailbrew.plist', kind = "config" },
+  { path = '~/Library/Preferences/io.github.wickenico.wailbrew.plist', kind = "config" },
+  { path = '~/Library/Caches/io.github.wickenico.wailbrew', kind = "cache" },
+]
+
+[[app]]
+name = "Windows App"
+category = "utilities"
+detect.names = ["Windows App*", "com.microsoft.rdc.macos*", "windows-app"]
+paths = [
+  { path = '~/Library/Containers/com.microsoft.rdc.macos', kind = "data" },
+  { path = '~/Library/Group Containers/UBF8T346G9.com.microsoft.rdc', kind = "data" },
+]
+
+[[app]]
+name = "Yubico Authenticator"
+category = "utilities"
+detect.names = ["Yubico Authenticator*", "yubico-authenticator"]
+paths = [ { path = '~/Library/Containers/com.yubico.yubioath', kind = "data" } ]
+
+[[app]]
+name = "Zotero"
+category = "utilities"
+detect.names = ["Zotero*", "org.zotero.zotero*"]
+paths = [
+  { path = '~/Library/Application Support/Zotero', kind = "data" },
+  { path = '~/Library/Containers/org.zotero.SafariExtensionApp.SafariExtension', kind = "data" },
+  { path = '~/Library/Containers/org.zotero.zotero.SafariExtension', kind = "data" },
+  { path = '~/Library/Containers/org.zotero.zotero.SafariWebExtension', kind = "data" },
+  { path = '~/Library/Preferences/org.zotero.zotero.plist', kind = "config" },
+  { path = '~/Library/Caches/Zotero', kind = "cache" },
+]
+notes = "The library (documents and notes) is in ~/Zotero."
