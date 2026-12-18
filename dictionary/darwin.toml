@@ -8,6 +8,15 @@
 # ============================== AI ==============================
 
 [[app]]
+name = "Unsloth Studio"
+category = "ai"
+detect.names = ["unsloth*"]
+detect.exe = ["unsloth"]
+env = ["UNSLOTH_*", "TORCHINDUCTOR_CACHE_DIR"]
+paths = [ { path = '~/.unsloth', kind = "models" } ]
+notes = "The installer sets TORCHINDUCTOR_CACHE_DIR to a cache inside .unsloth."
+
+[[app]]
 name = "Ollama"
 category = "ai"
 detect.names = ["Ollama*", "com.electron.ollama*"]

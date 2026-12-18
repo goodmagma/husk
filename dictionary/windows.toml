@@ -26,6 +26,23 @@
 # ============================== AI ==============================
 
 [[app]]
+name = "Unsloth Studio"
+category = "ai"
+detect.names = ["Unsloth*"]
+detect.exe = ["unsloth"]
+env = ["UNSLOTH_*", "TORCHINDUCTOR_CACHE_DIR"]
+paths = [ { path = '%USERPROFILE%\.unsloth', kind = "models" } ]
+notes = "The installer sets TORCHINDUCTOR_CACHE_DIR to a cache inside .unsloth."
+
+[[app]]
+name = "FreeToken"
+category = "ai"
+detect.names = ["FreeToken*"]
+detect.exe = ["freetoken"]
+env = ["FREETOKEN_*"]
+paths = [ { path = '%LOCALAPPDATA%\FreeToken', kind = "app" } ]
+
+[[app]]
 name = "LM Studio"
 category = "ai"
 detect.names = ["LM Studio*"]
@@ -884,6 +901,22 @@ paths = [
 notes = "SolidDocuments is the PDF converter built into Acrobat."
 
 # ============================== Utilities ==============================
+
+[[app]]
+name = "Microsoft OneDrive"
+category = "utilities"
+detect.names = ["Microsoft OneDrive*", "OneDrive"]
+detect.files = [
+  '%LOCALAPPDATA%\Microsoft\OneDrive\OneDrive.exe',
+  '%ProgramFiles%\Microsoft OneDrive\OneDrive.exe',
+]
+env = ["OneDrive", "OneDriveConsumer", "OneDriveCommercial"]
+paths = [
+  { path = '%USERPROFILE%\OneDrive*', kind = "data" },
+  { path = '%LOCALAPPDATA%\Microsoft\OneDrive', kind = "app" },
+  { path = '%ProgramFiles%\Microsoft OneDrive', kind = "app" },
+]
+notes = "The OneDrive folder may still hold files that were never synced: check it before deleting."
 
 [[app]]
 name = "Microsoft PC Manager"

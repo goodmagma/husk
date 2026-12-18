@@ -238,7 +238,8 @@ Rust 0.2.0 (16/12/2026, PR #1) e 0.3.0 (17/12/2026, tag su `0338702`: variabili 
 
 1. Provare la CLI dal terminale (PowerShell e cmd: output con `AttachConsole`) e l'aggiornamento
    automatico 0.2.0 → 0.3.0.
-2. Voci del dizionario per Unsloth Studio (`.unsloth`, `TORCHINDUCTOR_*`), FreeToken, OneDrive.
+2. Voci aggiunte il 18/12/2026: Unsloth Studio (`.unsloth`, `TORCHINDUCTOR_CACHE_DIR`), FreeToken, Microsoft OneDrive
+   (sul PC: `Program Files\Microsoft OneDrive` con soli log di setup, orfano). Da rilasciare.
 3. Provare i pacchetti su Linux e macOS reali e ampliare `linux.toml` e `darwin.toml`.
 4. Più test: classificazione (`scanner`), unione delle voci del dizionario.
 5. Residui come file: mancano i `.plist` di macOS e i file sciolti fuori dal profilo.
