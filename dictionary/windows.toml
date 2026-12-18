@@ -146,7 +146,7 @@ paths = [
 [[app]]
 name = "Cursor"
 category = "ai"
-detect.names = ["Cursor*"]
+detect.names = ["Cursor*", "Grok Build*"]
 detect.exe = ["cursor"]
 paths = [
   { path = '%USERPROFILE%\.cursor', kind = "config" },
@@ -157,7 +157,7 @@ paths = [
 [[app]]
 name = "Windsurf"
 category = "ai"
-detect.names = ["Windsurf*"]
+detect.names = ["Windsurf*", "Devin*"]
 detect.exe = ["windsurf"]
 paths = [
   { path = '%USERPROFILE%\.windsurf', kind = "config" },
@@ -265,6 +265,92 @@ category = "ai"
 detect.exe = ["browser-use"]
 paths = [ { path = '%USERPROFILE%\.cache\browser_use', kind = "cache" } ]
 notes = "Python library: if you only tried it in a virtual environment, the folder is unused."
+
+[[app]]
+name = "ChatGPT / Codex"
+category = "ai"
+detect.names = ["ChatGPT*", "Codex", "Codex CLI*", "OpenAI.*"]
+detect.exe = ["codex"]
+env = ["CODEX_HOME"]
+paths = [ { path = '%USERPROFILE%\.codex', kind = "config" } ]
+
+[[app]]
+name = "Cherry Studio"
+category = "ai"
+detect.names = ["Cherry Studio*"]
+paths = [
+  { path = '%APPDATA%\CherryStudio', kind = "config" },
+  { path = '%LOCALAPPDATA%\cherrystudio-updater', kind = "cache" },
+]
+
+[[app]]
+name = "GitHub Copilot"
+category = "ai"
+detect.names = ["GitHub Copilot*", "Microsoft Visual Studio Code*"]
+detect.exe = ["copilot"]
+paths = [ { path = '%USERPROFILE%\.copilot', kind = "config" } ]
+notes = "Also used by the editor extensions."
+
+[[app]]
+name = "Google Antigravity / Gemini CLI"
+category = "ai"
+detect.names = ["*Antigravity*"]
+detect.exe = ["gemini", "antigravity", "agy"]
+env = ["GEMINI_*"]
+paths = [
+  { path = '%USERPROFILE%\.gemini', kind = "config" },
+  { path = '%USERPROFILE%\.antigravity', kind = "config" },
+  { path = '%APPDATA%\Antigravity', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\Antigravity', kind = "app" },
+]
+
+[[app]]
+name = "Kiro"
+category = "ai"
+detect.names = ["Kiro*"]
+detect.exe = ["kiro", "kiro-cli"]
+paths = [
+  { path = '%USERPROFILE%\.kiro', kind = "config" },
+  { path = '%APPDATA%\Kiro', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\Kiro', kind = "app" },
+]
+
+[[app]]
+name = "OpenClaw"
+category = "ai"
+detect.names = ["OpenClaw*"]
+detect.exe = ["openclaw"]
+paths = [ { path = '%USERPROFILE%\.openclaw', kind = "config" } ]
+
+[[app]]
+name = "OpenCode"
+category = "ai"
+detect.names = ["OpenCode*"]
+detect.exe = ["opencode"]
+paths = [
+  { path = '%USERPROFILE%\.config\opencode', kind = "config" },
+  { path = '%USERPROFILE%\.local\share\opencode', kind = "data" },
+  { path = '%USERPROFILE%\.cache\opencode', kind = "cache" },
+  { path = '%APPDATA%\ai.opencode.desktop', kind = "config" },
+  { path = '%LOCALAPPDATA%\ai.opencode.desktop', kind = "cache" },
+]
+
+[[app]]
+name = "Trae"
+category = "ai"
+detect.names = ["Trae*"]
+detect.exe = ["trae"]
+paths = [
+  { path = '%USERPROFILE%\.trae', kind = "config" },
+  { path = '%APPDATA%\Trae', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\Trae', kind = "app" },
+]
+
+[[app]]
+name = "Wispr Flow"
+category = "ai"
+detect.names = ["Wispr Flow*"]
+paths = [ { path = '%APPDATA%\Wispr Flow', kind = "config" } ]
 
 # ============================== Shared folders ==============================
 
@@ -390,6 +476,31 @@ paths = [
   { path = '%USERPROFILE%\java_pid*.hprof', kind = "dump" },
 ]
 used_by = "any Java program that crashed while started from the profile folder"
+
+[[shared]]
+name = "Browser and Electron downloads of npm packages"
+paths = [
+  { path = '%LOCALAPPDATA%\ms-playwright', kind = "cache" },
+  { path = '%USERPROFILE%\.cache\puppeteer', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Cypress', kind = "cache" },
+  { path = '%LOCALAPPDATA%\electron', kind = "cache" },
+  { path = '%LOCALAPPDATA%\electron-builder', kind = "cache" },
+]
+used_by = "projects that use Playwright, Puppeteer, Cypress or Electron: downloaded again when missing"
+
+[[shared]]
+name = "Kubernetes configuration"
+path = '%USERPROFILE%\.kube'
+kind = "config"
+used_by = "kubectl, Helm, Docker Desktop, Lens, minikube and others"
+notes = "Contains the credentials of the clusters."
+
+[[shared]]
+name = "AWS configuration"
+path = '%USERPROFILE%\.aws'
+kind = "config"
+used_by = "AWS CLI and every program based on the AWS libraries"
+notes = "Contains the access keys."
 
 # ============================== Development ==============================
 
@@ -677,6 +788,480 @@ paths = [
   { path = '%USERPROFILE%\VirtualBox VMs', kind = "data" },
 ]
 
+[[app]]
+name = "Alacritty"
+category = "development"
+detect.names = ["Alacritty*"]
+detect.exe = ["alacritty"]
+paths = [ { path = '%APPDATA%\alacritty', kind = "config" } ]
+
+[[app]]
+name = "Another Redis Desktop Manager"
+category = "development"
+detect.names = ["Another Redis Desktop Manager*"]
+paths = [ { path = '%APPDATA%\another-redis-desktop-manager', kind = "config" } ]
+
+[[app]]
+name = "Arduino IDE"
+category = "development"
+detect.names = ["Arduino*"]
+detect.exe = ["arduino-cli"]
+paths = [
+  { path = '%USERPROFILE%\.arduinoIDE', kind = "config" },
+  { path = '%LOCALAPPDATA%\Arduino15', kind = "cache" },
+  { path = '%APPDATA%\arduino-ide', kind = "config" },
+]
+
+[[app]]
+name = "Atom"
+category = "development"
+detect.names = ["Atom", "Atom *"]
+detect.exe = ["atom", "apm"]
+paths = [
+  { path = '%USERPROFILE%\.atom', kind = "config" },
+  { path = '%APPDATA%\Atom', kind = "config" },
+  { path = '%LOCALAPPDATA%\atom', kind = "app" },
+]
+notes = "Discontinued in 2022."
+
+[[app]]
+name = "Beekeeper Studio"
+category = "development"
+detect.names = ["Beekeeper Studio*"]
+paths = [ { path = '%APPDATA%\beekeeper-studio', kind = "config" } ]
+
+[[app]]
+name = "Bruno"
+category = "development"
+detect.names = ["Bruno", "Bruno *"]
+paths = [
+  { path = '%APPDATA%\bruno', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\bruno', kind = "app" },
+]
+
+[[app]]
+name = "Burp Suite"
+category = "development"
+detect.names = ["Burp Suite*"]
+paths = [ { path = '%APPDATA%\BurpSuite', kind = "config" } ]
+
+[[app]]
+name = "Chocolatey"
+category = "development"
+detect.names = ["Chocolatey*"]
+detect.exe = ["choco"]
+env = ["ChocolateyInstall", "ChocolateyLastPathUpdate", "ChocolateyToolsLocation"]
+paths = [
+  { path = '%ProgramData%\chocolatey', kind = "app" },
+  { path = '%ProgramData%\ChocolateyHttpCache', kind = "config" },
+]
+
+[[app]]
+name = "Composer"
+category = "development"
+detect.names = ["Composer*"]
+detect.exe = ["composer"]
+env = ["COMPOSER_*"]
+paths = [
+  { path = '%APPDATA%\Composer', kind = "app" },
+  { path = '%LOCALAPPDATA%\Composer', kind = "cache" },
+]
+
+[[app]]
+name = "DBeaver"
+category = "development"
+detect.names = ["DBeaver*"]
+detect.exe = ["dbeaver"]
+paths = [ { path = '%APPDATA%\DBeaverData', kind = "config" } ]
+notes = "Contains the saved connections and SQL scripts."
+
+[[app]]
+name = "Deno"
+category = "development"
+detect.names = ["Deno*"]
+detect.exe = ["deno"]
+env = ["DENO_*"]
+paths = [
+  { path = '%USERPROFILE%\.deno', kind = "app" },
+  { path = '%LOCALAPPDATA%\deno', kind = "cache" },
+]
+
+[[app]]
+name = "FileZilla"
+category = "development"
+detect.names = ["FileZilla*"]
+paths = [ { path = '%APPDATA%\FileZilla', kind = "config" } ]
+notes = "Contains the saved servers and may contain their passwords."
+
+[[app]]
+name = "Flutter / Dart"
+category = "development"
+detect.names = ["Flutter*", "Dart *"]
+detect.exe = ["flutter", "dart"]
+env = ["FLUTTER_ROOT", "PUB_CACHE"]
+paths = [
+  { path = '%LOCALAPPDATA%\Pub', kind = "cache" },
+  { path = '%APPDATA%\.dart-tool', kind = "config" },
+  { path = '%LOCALAPPDATA%\.dartServer', kind = "cache" },
+]
+
+[[app]]
+name = "fnm"
+category = "development"
+detect.names = ["fnm", "Fast Node Manager*"]
+detect.exe = ["fnm"]
+env = ["FNM_*"]
+paths = [ { path = '%APPDATA%\fnm', kind = "app" } ]
+
+[[app]]
+name = "Fork"
+category = "development"
+detect.names = ["Fork", "Fork *"]
+paths = [ { path = '%LOCALAPPDATA%\Fork', kind = "app" } ]
+
+[[app]]
+name = "GitHub Desktop"
+category = "development"
+detect.names = ["GitHub Desktop*"]
+paths = [
+  { path = '%APPDATA%\GitHub Desktop', kind = "config" },
+  { path = '%LOCALAPPDATA%\GitHubDesktop', kind = "app" },
+]
+
+[[app]]
+name = "GitKraken"
+category = "development"
+detect.names = ["GitKraken*"]
+detect.exe = ["gitkraken"]
+paths = [
+  { path = '%APPDATA%\.gitkraken', kind = "config" },
+  { path = '%USERPROFILE%\.gitkraken', kind = "config" },
+  { path = '%APPDATA%\GitKraken', kind = "config" },
+  { path = '%LOCALAPPDATA%\gitkraken', kind = "app" },
+]
+
+[[app]]
+name = "Godot Engine"
+category = "development"
+detect.names = ["Godot*"]
+detect.exe = ["godot"]
+paths = [
+  { path = '%APPDATA%\Godot', kind = "config" },
+  { path = '%LOCALAPPDATA%\Godot', kind = "cache" },
+]
+notes = "Often used as a portable program: check before deleting."
+
+[[app]]
+name = "Google Cloud CLI"
+category = "development"
+detect.names = ["Google Cloud*"]
+detect.exe = ["gcloud"]
+env = ["CLOUDSDK_*"]
+paths = [ { path = '%APPDATA%\gcloud', kind = "config" } ]
+notes = "Contains sign-in data, also used by the Google Cloud libraries."
+
+[[app]]
+name = "HeidiSQL"
+category = "development"
+detect.names = ["HeidiSQL*"]
+paths = [ { path = '%APPDATA%\HeidiSQL', kind = "config" } ]
+
+[[app]]
+name = "Helm"
+category = "development"
+detect.names = ["Helm", "Helm *"]
+detect.exe = ["helm"]
+env = ["HELM_*"]
+paths = [ { path = '%APPDATA%\helm', kind = "config" } ]
+
+[[app]]
+name = "Insomnia"
+category = "development"
+detect.names = ["Insomnia*"]
+paths = [
+  { path = '%APPDATA%\Insomnia', kind = "config" },
+  { path = '%LOCALAPPDATA%\insomnia', kind = "app" },
+]
+
+[[app]]
+name = "Lens"
+category = "development"
+detect.names = ["Lens", "Lens *"]
+paths = [
+  { path = '%APPDATA%\Lens', kind = "config" },
+  { path = '%USERPROFILE%\.k8slens', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\Lens', kind = "app" },
+]
+
+[[app]]
+name = "minikube"
+category = "development"
+detect.names = ["minikube*", "Kubernetes - Minikube*"]
+detect.exe = ["minikube"]
+env = ["MINIKUBE_*"]
+paths = [ { path = '%USERPROFILE%\.minikube', kind = "data" } ]
+notes = "Contains the cluster virtual machine and its images."
+
+[[app]]
+name = "MongoDB Compass"
+category = "development"
+detect.names = ["MongoDB Compass*", "MongoDBCompass*"]
+paths = [
+  { path = '%APPDATA%\MongoDB Compass', kind = "config" },
+  { path = '%LOCALAPPDATA%\MongoDBCompass', kind = "app" },
+]
+
+[[app]]
+name = "MySQL"
+category = "development"
+detect.names = ["MySQL*"]
+detect.exe = ["mysql", "mysqlsh"]
+paths = [
+  { path = '%APPDATA%\MySQL', kind = "config" },
+  { path = '%ProgramData%\MySQL', kind = "data" },
+]
+notes = "ProgramData\\MySQL may contain the databases of the server."
+
+[[app]]
+name = "Neovim"
+category = "development"
+detect.names = ["Neovim*", "NVIM *"]
+detect.exe = ["nvim"]
+paths = [
+  { path = '%LOCALAPPDATA%\nvim', kind = "config" },
+  { path = '%LOCALAPPDATA%\nvim-data', kind = "data" },
+]
+
+[[app]]
+name = "nvm for Windows"
+category = "development"
+detect.names = ["NVM for Windows*"]
+detect.exe = ["nvm"]
+env = ["NVM_HOME", "NVM_SYMLINK"]
+paths = [
+  { path = '%APPDATA%\nvm', kind = "app" },
+  { path = '%LOCALAPPDATA%\nvm', kind = "app" },
+]
+notes = "Contains the installed Node.js versions."
+
+[[app]]
+name = "pgAdmin / PostgreSQL"
+category = "development"
+detect.names = ["pgAdmin*", "PostgreSQL*"]
+detect.exe = ["psql"]
+paths = [
+  { path = '%APPDATA%\pgAdmin', kind = "config" },
+  { path = '%APPDATA%\postgresql', kind = "config" },
+]
+
+[[app]]
+name = "pipx"
+category = "development"
+detect.names = ["pipx"]
+detect.exe = ["pipx"]
+env = ["PIPX_*"]
+paths = [
+  { path = '%USERPROFILE%\pipx', kind = "app" },
+  { path = '%LOCALAPPDATA%\pipx', kind = "app" },
+]
+notes = "Programs installed with pipx are inside this folder."
+
+[[app]]
+name = "Podman"
+category = "development"
+detect.names = ["Podman*"]
+detect.exe = ["podman"]
+paths = [
+  { path = '%USERPROFILE%\.local\share\containers', kind = "data" },
+  { path = '%APPDATA%\containers', kind = "config" },
+  { path = '%USERPROFILE%\.config\containers', kind = "config" },
+]
+notes = "Contains the Podman virtual machine with images and volumes."
+
+[[app]]
+name = "Poetry"
+category = "development"
+detect.names = ["Poetry*"]
+detect.exe = ["poetry"]
+env = ["POETRY_*"]
+paths = [
+  { path = '%APPDATA%\pypoetry', kind = "app" },
+  { path = '%LOCALAPPDATA%\pypoetry', kind = "cache" },
+]
+
+[[app]]
+name = "R / RStudio"
+category = "development"
+detect.names = ["R for Windows*", "RStudio*"]
+detect.exe = ["R", "Rscript"]
+env = ["R_HOME", "R_LIBS", "R_LIBS_USER"]
+paths = [
+  { path = '%LOCALAPPDATA%\R', kind = "app" },
+  { path = '%APPDATA%\RStudio', kind = "config" },
+  { path = '%LOCALAPPDATA%\RStudio', kind = "config" },
+]
+notes = "LOCALAPPDATA\\R holds the packages installed by the user."
+
+[[app]]
+name = "Rancher Desktop"
+category = "development"
+detect.names = ["Rancher Desktop*"]
+detect.exe = ["rdctl"]
+paths = [
+  { path = '%USERPROFILE%\.rd', kind = "config" },
+  { path = '%APPDATA%\rancher-desktop', kind = "config" },
+  { path = '%LOCALAPPDATA%\rancher-desktop', kind = "data" },
+]
+notes = "LOCALAPPDATA\\rancher-desktop contains the disk with images and volumes."
+
+[[app]]
+name = "Redis Insight"
+category = "development"
+detect.names = ["Redis Insight*", "RedisInsight*"]
+paths = [
+  { path = '%USERPROFILE%\.redisinsight-app', kind = "config" },
+  { path = '%USERPROFILE%\.redisinsight-v2', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\redisinsight', kind = "app" },
+]
+
+[[app]]
+name = "Ruby"
+category = "development"
+detect.names = ["Ruby *"]
+detect.exe = ["ruby", "gem"]
+env = ["GEM_HOME", "GEM_PATH", "RUBYOPT"]
+paths = [
+  { path = '%USERPROFILE%\.gem', kind = "cache" },
+  { path = '%USERPROFILE%\.bundle', kind = "cache" },
+]
+
+[[app]]
+name = "Scoop"
+category = "development"
+detect.names = ["Scoop"]
+detect.exe = ["scoop"]
+env = ["SCOOP", "SCOOP_*"]
+paths = [
+  { path = '%USERPROFILE%\scoop', kind = "app" },
+  { path = '%USERPROFILE%\.config\scoop', kind = "config" },
+]
+notes = "Contains the programs installed with Scoop."
+
+[[app]]
+name = "Sourcetree"
+category = "development"
+detect.names = ["Sourcetree*"]
+paths = [
+  { path = '%LOCALAPPDATA%\SourceTree', kind = "app" },
+  { path = '%LOCALAPPDATA%\Atlassian\SourceTree*', kind = "config" },
+]
+
+[[app]]
+name = "Sublime Merge"
+category = "development"
+detect.names = ["Sublime Merge*"]
+detect.exe = ["smerge"]
+paths = [
+  { path = '%APPDATA%\Sublime Merge', kind = "config" },
+  { path = '%LOCALAPPDATA%\Sublime Merge', kind = "cache" },
+]
+
+[[app]]
+name = "Sublime Text"
+category = "development"
+detect.names = ["Sublime Text*"]
+detect.exe = ["subl"]
+paths = [
+  { path = '%APPDATA%\Sublime Text', kind = "config" },
+  { path = '%APPDATA%\Sublime Text 3', kind = "config" },
+  { path = '%LOCALAPPDATA%\Sublime Text', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Sublime Text 3', kind = "cache" },
+]
+
+[[app]]
+name = "Tabby"
+category = "development"
+detect.names = ["Tabby", "Tabby *"]
+paths = [
+  { path = '%APPDATA%\tabby', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\Tabby', kind = "app" },
+]
+
+[[app]]
+name = "Termius"
+category = "development"
+detect.names = ["Termius*"]
+paths = [
+  { path = '%APPDATA%\Termius', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\Termius', kind = "app" },
+]
+
+[[app]]
+name = "Terraform"
+category = "development"
+detect.names = ["Terraform*", "HashiCorp Terraform*"]
+detect.exe = ["terraform"]
+paths = [ { path = '%APPDATA%\terraform.d', kind = "config" } ]
+
+[[app]]
+name = "TortoiseGit"
+category = "development"
+detect.names = ["TortoiseGit*"]
+paths = [ { path = '%LOCALAPPDATA%\TortoiseGit', kind = "cache" } ]
+
+[[app]]
+name = "TortoiseSVN / Subversion"
+category = "development"
+detect.names = ["TortoiseSVN*", "*Subversion*"]
+detect.exe = ["svn"]
+paths = [
+  { path = '%LOCALAPPDATA%\TSVNCache', kind = "cache" },
+  { path = '%APPDATA%\TortoiseSVN', kind = "config" },
+  { path = '%APPDATA%\Subversion', kind = "config" },
+]
+
+[[app]]
+name = "Vagrant"
+category = "development"
+detect.names = ["Vagrant*"]
+detect.exe = ["vagrant"]
+env = ["VAGRANT_HOME"]
+paths = [ { path = '%USERPROFILE%\.vagrant.d', kind = "data" } ]
+notes = "Contains the downloaded boxes."
+
+[[app]]
+name = "Volta"
+category = "development"
+detect.names = ["Volta*"]
+detect.exe = ["volta"]
+env = ["VOLTA_*"]
+paths = [ { path = '%LOCALAPPDATA%\Volta', kind = "app" } ]
+
+[[app]]
+name = "VSCodium"
+category = "development"
+detect.names = ["VSCodium*"]
+detect.exe = ["codium"]
+paths = [
+  { path = '%USERPROFILE%\.vscode-oss', kind = "config" },
+  { path = '%APPDATA%\VSCodium', kind = "config" },
+  { path = '%LOCALAPPDATA%\Programs\VSCodium', kind = "app" },
+]
+
+[[app]]
+name = "WezTerm"
+category = "development"
+detect.names = ["WezTerm*"]
+detect.exe = ["wezterm"]
+paths = [ { path = '%USERPROFILE%\.local\share\wezterm', kind = "cache" } ]
+
+[[app]]
+name = "Wireshark"
+category = "development"
+detect.names = ["Wireshark*"]
+detect.exe = ["wireshark", "tshark"]
+paths = [ { path = '%APPDATA%\Wireshark', kind = "config" } ]
+
 # ============================== Browser ==============================
 
 [[app]]
@@ -716,6 +1301,60 @@ name = "Vivaldi"
 category = "browser"
 detect.names = ["Vivaldi*"]
 paths = [ { path = '%LOCALAPPDATA%\Vivaldi', kind = "data" } ]
+
+[[app]]
+name = "Chromium"
+category = "browser"
+detect.names = ["Chromium*"]
+paths = [ { path = '%LOCALAPPDATA%\Chromium', kind = "data" } ]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Floorp"
+category = "browser"
+detect.names = ["*Floorp*"]
+paths = [
+  { path = '%APPDATA%\Floorp', kind = "data" },
+  { path = '%LOCALAPPDATA%\Floorp', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "LibreWolf"
+category = "browser"
+detect.names = ["LibreWolf*"]
+paths = [
+  { path = '%APPDATA%\librewolf', kind = "data" },
+  { path = '%LOCALAPPDATA%\librewolf', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Waterfox"
+category = "browser"
+detect.names = ["Waterfox*"]
+paths = [
+  { path = '%APPDATA%\Waterfox', kind = "data" },
+  { path = '%LOCALAPPDATA%\Waterfox', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Yandex Browser"
+category = "browser"
+detect.names = ["Yandex*"]
+paths = [ { path = '%LOCALAPPDATA%\Yandex', kind = "data" } ]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
+
+[[app]]
+name = "Zen Browser"
+category = "browser"
+detect.names = ["Zen Browser*"]
+paths = [
+  { path = '%APPDATA%\zen', kind = "data" },
+  { path = '%LOCALAPPDATA%\zen', kind = "cache" },
+]
+notes = "Contains browser profiles (bookmarks, passwords): do not delete without a backup."
 
 # ============================== Communication ==============================
 
@@ -757,6 +1396,84 @@ paths = [
   { path = '%APPDATA%\Spotify', kind = "app" },
   { path = '%LOCALAPPDATA%\Spotify', kind = "cache" },
 ]
+
+[[app]]
+name = "Element"
+category = "communication"
+detect.names = ["Element", "Element *"]
+paths = [
+  { path = '%APPDATA%\Element', kind = "data" },
+  { path = '%LOCALAPPDATA%\element-desktop', kind = "app" },
+]
+
+[[app]]
+name = "LINE"
+category = "communication"
+detect.names = ["LINE", "LINE *"]
+paths = [ { path = '%LOCALAPPDATA%\LINE', kind = "data" } ]
+
+[[app]]
+name = "Microsoft Teams (classic)"
+category = "communication"
+detect.names = ["Microsoft Teams", "Microsoft Teams classic*"]
+paths = [
+  { path = '%APPDATA%\Microsoft\Teams', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Microsoft\Teams', kind = "app" },
+]
+notes = "Replaced by the new Teams, which does not use these folders."
+
+[[app]]
+name = "Signal"
+category = "communication"
+detect.names = ["Signal", "Signal *"]
+paths = [
+  { path = '%APPDATA%\Signal', kind = "data" },
+  { path = '%LOCALAPPDATA%\Programs\signal-desktop', kind = "app" },
+]
+notes = "Contains the message history: it cannot be downloaded again."
+
+[[app]]
+name = "Skype"
+category = "communication"
+detect.names = ["Skype*", "*SkypeApp*"]
+paths = [ { path = '%APPDATA%\Skype', kind = "data" } ]
+notes = "Discontinued in 2025."
+
+[[app]]
+name = "TeamSpeak"
+category = "communication"
+detect.names = ["TeamSpeak*"]
+paths = [ { path = '%APPDATA%\TS3Client', kind = "config" } ]
+
+[[app]]
+name = "Viber"
+category = "communication"
+detect.names = ["Viber*"]
+paths = [
+  { path = '%APPDATA%\ViberPC', kind = "data" },
+  { path = '%LOCALAPPDATA%\Viber', kind = "app" },
+]
+notes = "Contains the message history."
+
+[[app]]
+name = "Webex"
+category = "communication"
+detect.names = ["Webex*", "Cisco Webex*"]
+paths = [
+  { path = '%LOCALAPPDATA%\WebEx', kind = "cache" },
+  { path = '%LOCALAPPDATA%\CiscoSpark', kind = "data" },
+  { path = '%LOCALAPPDATA%\CiscoSparkLauncher', kind = "app" },
+]
+
+[[app]]
+name = "WhatsApp"
+category = "communication"
+detect.names = ["WhatsApp*", "*WhatsAppDesktop*"]
+paths = [
+  { path = '%APPDATA%\WhatsApp', kind = "data" },
+  { path = '%LOCALAPPDATA%\WhatsApp', kind = "app" },
+]
+notes = "Folders of the old desktop version, replaced by the Store app."
 
 # ============================== Games ==============================
 
@@ -811,6 +1528,109 @@ detect.names = ["Battle.net*"]
 paths = [
   { path = '%ProgramData%\Battle.net', kind = "cache" },
   { path = '%APPDATA%\Battle.net', kind = "config" },
+]
+
+[[app]]
+name = "CurseForge"
+category = "games"
+detect.names = ["CurseForge*"]
+paths = [
+  { path = '%APPDATA%\CurseForge', kind = "config" },
+  { path = '%USERPROFILE%\curseforge', kind = "data" },
+]
+notes = "The curseforge folder contains the Minecraft instances and their saved worlds."
+
+[[app]]
+name = "Dolphin Emulator"
+category = "games"
+detect.names = ["Dolphin", "Dolphin Emulator*"]
+paths = [ { path = '%APPDATA%\Dolphin Emulator', kind = "data" } ]
+notes = "Contains the save files."
+
+[[app]]
+name = "Heroic Games Launcher"
+category = "games"
+detect.names = ["Heroic*"]
+paths = [ { path = '%APPDATA%\heroic', kind = "config" } ]
+
+[[app]]
+name = "itch"
+category = "games"
+detect.names = ["itch", "itch *"]
+paths = [
+  { path = '%APPDATA%\itch', kind = "data" },
+  { path = '%LOCALAPPDATA%\itch', kind = "app" },
+]
+notes = "APPDATA\\itch contains the installed games."
+
+[[app]]
+name = "Minecraft"
+category = "games"
+detect.names = ["Minecraft*", "*MinecraftLauncher*", "*MinecraftUWP*"]
+paths = [ { path = '%APPDATA%\.minecraft', kind = "data" } ]
+notes = "Contains the saved worlds; also used by other Minecraft launchers."
+
+[[app]]
+name = "Moonlight"
+category = "games"
+detect.names = ["Moonlight*"]
+paths = [ { path = '%LOCALAPPDATA%\Moonlight Game Streaming Project', kind = "cache" } ]
+
+[[app]]
+name = "osu!"
+category = "games"
+detect.names = ["osu!*"]
+paths = [
+  { path = '%LOCALAPPDATA%\osu!', kind = "app" },
+  { path = '%APPDATA%\osu', kind = "data" },
+]
+
+[[app]]
+name = "Playnite"
+category = "games"
+detect.names = ["Playnite*"]
+paths = [
+  { path = '%APPDATA%\Playnite', kind = "config" },
+  { path = '%LOCALAPPDATA%\Playnite', kind = "app" },
+]
+
+[[app]]
+name = "Prism Launcher"
+category = "games"
+detect.names = ["Prism Launcher*", "PrismLauncher*"]
+paths = [ { path = '%APPDATA%\PrismLauncher', kind = "data" } ]
+notes = "Contains the Minecraft instances and their saved worlds."
+
+[[app]]
+name = "RetroArch"
+category = "games"
+detect.names = ["RetroArch*"]
+paths = [ { path = '%APPDATA%\RetroArch', kind = "config" } ]
+notes = "Contains the save files."
+
+[[app]]
+name = "Riot Games"
+category = "games"
+detect.names = ["Riot *", "League of Legends*", "VALORANT*"]
+paths = [
+  { path = '%LOCALAPPDATA%\Riot Games', kind = "cache" },
+  { path = '%ProgramData%\Riot Games', kind = "config" },
+]
+
+[[app]]
+name = "Roblox"
+category = "games"
+detect.names = ["Roblox*"]
+paths = [ { path = '%LOCALAPPDATA%\Roblox', kind = "app" } ]
+
+[[app]]
+name = "Rockstar Games"
+category = "games"
+detect.names = ["Rockstar Games*", "Grand Theft Auto*", "Red Dead Redemption*"]
+paths = [
+  { path = '%LOCALAPPDATA%\Rockstar Games', kind = "cache" },
+  { path = '%ProgramFiles%\Rockstar Games', kind = "app" },
+  { path = '%ProgramData%\Rockstar Games', kind = "cache" },
 ]
 
 # ============================== Multimedia and graphics ==============================
@@ -899,6 +1719,263 @@ paths = [
   { path = '%LOCALAPPDATA%\SolidDocuments', kind = "cache" },
 ]
 notes = "SolidDocuments is the PDF converter built into Acrobat."
+
+[[app]]
+name = "Affinity"
+category = "multimedia"
+detect.names = ["Affinity*", "*SerifEurope*"]
+paths = [ { path = '%APPDATA%\Affinity', kind = "config" } ]
+
+[[app]]
+name = "AIMP"
+category = "multimedia"
+detect.names = ["AIMP*"]
+paths = [ { path = '%APPDATA%\AIMP', kind = "config" } ]
+
+[[app]]
+name = "Apple (iTunes, iCloud, Devices)"
+category = "multimedia"
+detect.names = ["iTunes*", "iCloud*", "Apple *", "AppleInc.*"]
+paths = [
+  { path = '%APPDATA%\Apple Computer', kind = "data" },
+  { path = '%LOCALAPPDATA%\Apple Computer', kind = "cache" },
+  { path = '%ProgramData%\Apple Computer', kind = "app" },
+  { path = '%USERPROFILE%\Apple', kind = "data" },
+]
+notes = "The MobileSync folder holds the iPhone and iPad backups."
+
+[[app]]
+name = "Bambu Studio"
+category = "multimedia"
+detect.names = ["Bambu Studio*"]
+paths = [ { path = '%APPDATA%\BambuStudio', kind = "config" } ]
+
+[[app]]
+name = "calibre"
+category = "multimedia"
+detect.names = ["calibre*"]
+detect.exe = ["calibre", "ebook-convert"]
+paths = [
+  { path = '%APPDATA%\calibre', kind = "config" },
+  { path = '%LOCALAPPDATA%\calibre-cache', kind = "cache" },
+]
+notes = "The book library is in a folder chosen by the user, not here."
+
+[[app]]
+name = "Canva"
+category = "multimedia"
+detect.names = ["Canva", "Canva *"]
+paths = [
+  { path = '%APPDATA%\Canva', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Programs\Canva', kind = "app" },
+]
+
+[[app]]
+name = "CapCut"
+category = "multimedia"
+detect.names = ["CapCut*"]
+paths = [ { path = '%LOCALAPPDATA%\CapCut', kind = "data" } ]
+notes = "Contains the projects."
+
+[[app]]
+name = "darktable"
+category = "multimedia"
+detect.names = ["darktable*"]
+paths = [ { path = '%LOCALAPPDATA%\darktable', kind = "config" } ]
+notes = "Contains the catalogue of the edited photos."
+
+[[app]]
+name = "DaVinci Resolve"
+category = "multimedia"
+detect.names = ["DaVinci Resolve*", "Blackmagic*"]
+paths = [
+  { path = '%APPDATA%\Blackmagic Design', kind = "data" },
+  { path = '%ProgramData%\Blackmagic Design', kind = "app" },
+]
+notes = "Contains the project database."
+
+[[app]]
+name = "Deezer"
+category = "multimedia"
+detect.names = ["Deezer*"]
+paths = [
+  { path = '%APPDATA%\deezer-desktop', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Programs\deezer-desktop', kind = "app" },
+]
+
+[[app]]
+name = "draw.io"
+category = "multimedia"
+detect.names = ["draw.io*"]
+paths = [
+  { path = '%APPDATA%\draw.io', kind = "config" },
+  { path = '%LOCALAPPDATA%\draw.io-updater', kind = "cache" },
+]
+
+[[app]]
+name = "Figma"
+category = "multimedia"
+detect.names = ["Figma*"]
+paths = [
+  { path = '%APPDATA%\Figma', kind = "config" },
+  { path = '%LOCALAPPDATA%\Figma', kind = "app" },
+]
+
+[[app]]
+name = "foobar2000"
+category = "multimedia"
+detect.names = ["foobar2000*"]
+paths = [
+  { path = '%APPDATA%\foobar2000', kind = "config" },
+  { path = '%APPDATA%\foobar2000-v2', kind = "config" },
+]
+
+[[app]]
+name = "FreeCAD"
+category = "multimedia"
+detect.names = ["FreeCAD*"]
+paths = [
+  { path = '%APPDATA%\FreeCAD', kind = "config" },
+  { path = '%LOCALAPPDATA%\FreeCAD', kind = "cache" },
+]
+
+[[app]]
+name = "Greenshot"
+category = "multimedia"
+detect.names = ["Greenshot*"]
+paths = [
+  { path = '%APPDATA%\Greenshot', kind = "config" },
+  { path = '%LOCALAPPDATA%\Greenshot', kind = "config" },
+]
+
+[[app]]
+name = "Inkscape"
+category = "multimedia"
+detect.names = ["Inkscape*"]
+detect.exe = ["inkscape"]
+paths = [ { path = '%APPDATA%\inkscape', kind = "config" } ]
+
+[[app]]
+name = "Jellyfin"
+category = "multimedia"
+detect.names = ["Jellyfin*"]
+paths = [
+  { path = '%ProgramData%\Jellyfin', kind = "data" },
+  { path = '%LOCALAPPDATA%\jellyfin', kind = "data" },
+]
+
+[[app]]
+name = "Kdenlive"
+category = "multimedia"
+detect.names = ["Kdenlive*"]
+paths = [ { path = '%LOCALAPPDATA%\kdenlive', kind = "cache" } ]
+
+[[app]]
+name = "Kodi"
+category = "multimedia"
+detect.names = ["Kodi*"]
+paths = [ { path = '%APPDATA%\Kodi', kind = "config" } ]
+
+[[app]]
+name = "MPC-HC"
+category = "multimedia"
+detect.names = ["MPC-HC*"]
+paths = [ { path = '%APPDATA%\MPC-HC', kind = "config" } ]
+
+[[app]]
+name = "mpv"
+category = "multimedia"
+detect.names = ["mpv*"]
+detect.exe = ["mpv"]
+paths = [ { path = '%APPDATA%\mpv', kind = "config" } ]
+
+[[app]]
+name = "MusicBee"
+category = "multimedia"
+detect.names = ["MusicBee*"]
+paths = [
+  { path = '%APPDATA%\MusicBee', kind = "config" },
+  { path = '%LOCALAPPDATA%\MusicBee', kind = "cache" },
+]
+
+[[app]]
+name = "OpenShot"
+category = "multimedia"
+detect.names = ["OpenShot*"]
+paths = [ { path = '%USERPROFILE%\.openshot_qt', kind = "config" } ]
+
+[[app]]
+name = "Orca Slicer"
+category = "multimedia"
+detect.names = ["OrcaSlicer*", "Orca Slicer*"]
+paths = [ { path = '%APPDATA%\OrcaSlicer', kind = "config" } ]
+
+[[app]]
+name = "paint.net"
+category = "multimedia"
+detect.names = ["paint.net*"]
+paths = [ { path = '%LOCALAPPDATA%\paint.net', kind = "config" } ]
+
+[[app]]
+name = "Plex"
+category = "multimedia"
+detect.names = ["Plex*"]
+paths = [
+  { path = '%LOCALAPPDATA%\Plex Media Server', kind = "data" },
+  { path = '%LOCALAPPDATA%\Plex', kind = "cache" },
+]
+notes = "Plex Media Server contains the library metadata."
+
+[[app]]
+name = "PrusaSlicer"
+category = "multimedia"
+detect.names = ["PrusaSlicer*", "Prusa3D*"]
+paths = [ { path = '%APPDATA%\PrusaSlicer', kind = "config" } ]
+
+[[app]]
+name = "RawTherapee"
+category = "multimedia"
+detect.names = ["RawTherapee*"]
+paths = [ { path = '%LOCALAPPDATA%\RawTherapee*', kind = "config" } ]
+
+[[app]]
+name = "Shotcut"
+category = "multimedia"
+detect.names = ["Shotcut*"]
+paths = [ { path = '%LOCALAPPDATA%\Meltytech', kind = "config" } ]
+
+[[app]]
+name = "SketchUp"
+category = "multimedia"
+detect.names = ["SketchUp*"]
+paths = [
+  { path = '%APPDATA%\SketchUp', kind = "config" },
+  { path = '%LOCALAPPDATA%\SketchUp', kind = "config" },
+]
+
+[[app]]
+name = "TIDAL"
+category = "multimedia"
+detect.names = ["TIDAL*"]
+paths = [
+  { path = '%APPDATA%\TIDAL', kind = "cache" },
+  { path = '%LOCALAPPDATA%\TIDAL', kind = "app" },
+]
+
+[[app]]
+name = "UltiMaker Cura"
+category = "multimedia"
+detect.names = ["*Cura *", "*Cura"]
+paths = [
+  { path = '%APPDATA%\cura', kind = "config" },
+  { path = '%LOCALAPPDATA%\cura', kind = "cache" },
+]
+
+[[app]]
+name = "Winamp"
+category = "multimedia"
+detect.names = ["Winamp*"]
+paths = [ { path = '%APPDATA%\Winamp', kind = "config" } ]
 
 # ============================== Utilities ==============================
 
@@ -1031,3 +2108,401 @@ paths = [
   { path = '%ProgramData%\NVIDIA Corporation', kind = "app" },
   { path = '%ProgramFiles%\NVIDIA Corporation', kind = "app" },
 ]
+
+[[app]]
+name = "1Password"
+category = "utilities"
+detect.names = ["1Password*"]
+detect.exe = ["op"]
+paths = [ { path = '%LOCALAPPDATA%\1Password', kind = "data" } ]
+notes = "Items are synced with the 1Password account."
+
+[[app]]
+name = "Anki"
+category = "utilities"
+detect.names = ["Anki*"]
+paths = [ { path = '%APPDATA%\Anki2', kind = "data" } ]
+notes = "Contains the decks and the review history."
+
+[[app]]
+name = "AnyDesk"
+category = "utilities"
+detect.names = ["AnyDesk*"]
+paths = [
+  { path = '%APPDATA%\AnyDesk', kind = "config" },
+  { path = '%ProgramData%\AnyDesk', kind = "config" },
+]
+notes = "Often used as a portable program: check before deleting."
+
+[[app]]
+name = "Apache OpenOffice"
+category = "utilities"
+detect.names = ["OpenOffice*"]
+paths = [ { path = '%APPDATA%\OpenOffice', kind = "config" } ]
+
+[[app]]
+name = "Avast"
+category = "utilities"
+detect.names = ["Avast*"]
+paths = [
+  { path = '%ProgramData%\Avast Software', kind = "app" },
+  { path = '%APPDATA%\AVAST Software', kind = "config" },
+]
+
+[[app]]
+name = "AVG"
+category = "utilities"
+detect.names = ["AVG *"]
+paths = [ { path = '%ProgramData%\AVG', kind = "app" } ]
+
+[[app]]
+name = "balenaEtcher"
+category = "utilities"
+detect.names = ["balenaEtcher*"]
+paths = [ { path = '%APPDATA%\balenaEtcher', kind = "config" } ]
+
+[[app]]
+name = "Bitwarden"
+category = "utilities"
+detect.names = ["Bitwarden*"]
+paths = [
+  { path = '%APPDATA%\Bitwarden', kind = "config" },
+  { path = '%LOCALAPPDATA%\bitwarden-updater', kind = "cache" },
+]
+
+[[app]]
+name = "Corsair iCUE"
+category = "utilities"
+detect.names = ["Corsair*", "iCUE*"]
+paths = [
+  { path = '%APPDATA%\Corsair', kind = "config" },
+  { path = '%ProgramData%\Corsair', kind = "app" },
+]
+
+[[app]]
+name = "Cryptomator"
+category = "utilities"
+detect.names = ["Cryptomator*"]
+paths = [
+  { path = '%APPDATA%\Cryptomator', kind = "config" },
+  { path = '%LOCALAPPDATA%\Cryptomator', kind = "cache" },
+]
+notes = "The vaults are in a folder chosen by the user, not here."
+
+[[app]]
+name = "Cyberduck"
+category = "utilities"
+detect.names = ["Cyberduck*", "Mountain Duck*"]
+detect.exe = ["duck"]
+paths = [
+  { path = '%APPDATA%\Cyberduck', kind = "config" },
+  { path = '%LOCALAPPDATA%\Cyberduck', kind = "cache" },
+]
+
+[[app]]
+name = "Deluge"
+category = "utilities"
+detect.names = ["Deluge*"]
+paths = [ { path = '%APPDATA%\deluge', kind = "config" } ]
+
+[[app]]
+name = "Ditto"
+category = "utilities"
+detect.names = ["Ditto", "Ditto *"]
+paths = [ { path = '%APPDATA%\Ditto', kind = "data" } ]
+notes = "Contains the clipboard history."
+
+[[app]]
+name = "Espanso"
+category = "utilities"
+detect.names = ["Espanso*"]
+detect.exe = ["espanso"]
+paths = [
+  { path = '%APPDATA%\espanso', kind = "config" },
+  { path = '%LOCALAPPDATA%\espanso', kind = "cache" },
+]
+
+[[app]]
+name = "Evernote"
+category = "utilities"
+detect.names = ["Evernote*"]
+paths = [
+  { path = '%APPDATA%\Evernote', kind = "data" },
+  { path = '%LOCALAPPDATA%\Evernote', kind = "data" },
+]
+
+[[app]]
+name = "Everything"
+category = "utilities"
+detect.names = ["Everything", "Everything *"]
+detect.exe = ["es"]
+paths = [
+  { path = '%APPDATA%\Everything', kind = "config" },
+  { path = '%LOCALAPPDATA%\Everything', kind = "cache" },
+]
+
+[[app]]
+name = "f.lux"
+category = "utilities"
+detect.names = ["f.lux*"]
+paths = [ { path = '%LOCALAPPDATA%\FluxSoftware', kind = "app" } ]
+
+[[app]]
+name = "Foxit PDF"
+category = "utilities"
+detect.names = ["Foxit*"]
+paths = [
+  { path = '%APPDATA%\Foxit Software', kind = "config" },
+  { path = '%ProgramData%\Foxit Software', kind = "app" },
+]
+
+[[app]]
+name = "FreeFileSync"
+category = "utilities"
+detect.names = ["FreeFileSync*"]
+paths = [ { path = '%APPDATA%\FreeFileSync', kind = "config" } ]
+notes = "Contains the saved synchronization settings."
+
+[[app]]
+name = "Joplin"
+category = "utilities"
+detect.names = ["Joplin*"]
+detect.exe = ["joplin"]
+paths = [
+  { path = '%APPDATA%\Joplin', kind = "config" },
+  { path = '%USERPROFILE%\.config\joplin-desktop', kind = "data" },
+  { path = '%LOCALAPPDATA%\Programs\Joplin', kind = "app" },
+]
+notes = "joplin-desktop contains the notes."
+
+[[app]]
+name = "KeePass"
+category = "utilities"
+detect.names = ["KeePass*"]
+paths = [ { path = '%APPDATA%\KeePass', kind = "config" } ]
+notes = "The password databases are in a folder chosen by the user, not here."
+
+[[app]]
+name = "KeePassXC"
+category = "utilities"
+detect.names = ["KeePassXC*"]
+detect.exe = ["keepassxc-cli"]
+paths = [
+  { path = '%APPDATA%\KeePassXC', kind = "config" },
+  { path = '%LOCALAPPDATA%\KeePassXC', kind = "cache" },
+]
+notes = "The password databases are in a folder chosen by the user, not here."
+
+[[app]]
+name = "LibreOffice"
+category = "utilities"
+detect.names = ["LibreOffice*"]
+detect.exe = ["soffice"]
+paths = [ { path = '%APPDATA%\LibreOffice', kind = "config" } ]
+
+[[app]]
+name = "Linear"
+category = "utilities"
+detect.names = ["Linear", "Linear *"]
+paths = [
+  { path = '%APPDATA%\Linear', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Programs\Linear', kind = "app" },
+]
+
+[[app]]
+name = "Logitech G HUB"
+category = "utilities"
+detect.names = ["Logitech G HUB*"]
+paths = [
+  { path = '%LOCALAPPDATA%\LGHUB', kind = "config" },
+  { path = '%ProgramData%\LGHUB', kind = "app" },
+]
+
+[[app]]
+name = "Logitech Options+"
+category = "utilities"
+detect.names = ["Logi Options+*", "Logitech Options+*"]
+paths = [
+  { path = '%LOCALAPPDATA%\LogiOptionsPlus', kind = "config" },
+  { path = '%ProgramData%\LogiOptionsPlus', kind = "app" },
+]
+
+[[app]]
+name = "Logseq"
+category = "utilities"
+detect.names = ["Logseq*"]
+paths = [
+  { path = '%APPDATA%\Logseq', kind = "config" },
+  { path = '%USERPROFILE%\.logseq', kind = "config" },
+  { path = '%LOCALAPPDATA%\Logseq', kind = "app" },
+]
+
+[[app]]
+name = "Malwarebytes"
+category = "utilities"
+detect.names = ["Malwarebytes*"]
+paths = [ { path = '%ProgramData%\Malwarebytes', kind = "app" } ]
+
+[[app]]
+name = "Nextcloud"
+category = "utilities"
+detect.names = ["Nextcloud*"]
+detect.exe = ["nextcloudcmd"]
+paths = [
+  { path = '%APPDATA%\Nextcloud', kind = "config" },
+  { path = '%LOCALAPPDATA%\Nextcloud', kind = "cache" },
+]
+notes = "The synchronized files are in a folder chosen by the user, not here."
+
+[[app]]
+name = "NordVPN"
+category = "utilities"
+detect.names = ["NordVPN*"]
+paths = [
+  { path = '%LOCALAPPDATA%\NordVPN', kind = "config" },
+  { path = '%ProgramData%\NordVPN', kind = "app" },
+]
+
+[[app]]
+name = "Notion"
+category = "utilities"
+detect.names = ["Notion", "Notion *"]
+paths = [
+  { path = '%APPDATA%\Notion', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Programs\Notion', kind = "app" },
+  { path = '%LOCALAPPDATA%\notion-updater', kind = "cache" },
+]
+
+[[app]]
+name = "ONLYOFFICE"
+category = "utilities"
+detect.names = ["ONLYOFFICE*"]
+paths = [ { path = '%LOCALAPPDATA%\ONLYOFFICE', kind = "config" } ]
+
+[[app]]
+name = "OpenVPN"
+category = "utilities"
+detect.names = ["OpenVPN*"]
+detect.exe = ["openvpn"]
+paths = [
+  { path = '%USERPROFILE%\OpenVPN', kind = "config" },
+  { path = '%APPDATA%\OpenVPN Connect', kind = "config" },
+]
+notes = "Contains the connection profiles."
+
+[[app]]
+name = "PeaZip"
+category = "utilities"
+detect.names = ["PeaZip*"]
+paths = [ { path = '%APPDATA%\PeaZip', kind = "config" } ]
+
+[[app]]
+name = "PowerToys"
+category = "utilities"
+detect.names = ["PowerToys*", "*Microsoft.PowerToys*"]
+paths = [ { path = '%LOCALAPPDATA%\Microsoft\PowerToys', kind = "config" } ]
+
+[[app]]
+name = "Proton (VPN, Mail, Pass, Drive)"
+category = "utilities"
+detect.names = ["Proton *", "ProtonVPN*"]
+paths = [
+  { path = '%LOCALAPPDATA%\ProtonVPN', kind = "config" },
+  { path = '%LOCALAPPDATA%\Proton', kind = "config" },
+]
+
+[[app]]
+name = "qBittorrent"
+category = "utilities"
+detect.names = ["qBittorrent*"]
+paths = [
+  { path = '%APPDATA%\qBittorrent', kind = "config" },
+  { path = '%LOCALAPPDATA%\qBittorrent', kind = "data" },
+]
+
+[[app]]
+name = "Rainmeter"
+category = "utilities"
+detect.names = ["Rainmeter*"]
+paths = [ { path = '%APPDATA%\Rainmeter', kind = "config" } ]
+
+[[app]]
+name = "Razer Synapse"
+category = "utilities"
+detect.names = ["Razer*"]
+paths = [
+  { path = '%LOCALAPPDATA%\Razer', kind = "config" },
+  { path = '%ProgramData%\Razer', kind = "app" },
+]
+
+[[app]]
+name = "RustDesk"
+category = "utilities"
+detect.names = ["RustDesk*"]
+paths = [
+  { path = '%APPDATA%\RustDesk', kind = "config" },
+  { path = '%LOCALAPPDATA%\rustdesk', kind = "app" },
+]
+
+[[app]]
+name = "SumatraPDF"
+category = "utilities"
+detect.names = ["SumatraPDF*"]
+paths = [ { path = '%LOCALAPPDATA%\SumatraPDF', kind = "config" } ]
+
+[[app]]
+name = "Tailscale"
+category = "utilities"
+detect.names = ["Tailscale*"]
+detect.exe = ["tailscale"]
+paths = [
+  { path = '%LOCALAPPDATA%\Tailscale', kind = "config" },
+  { path = '%ProgramData%\Tailscale', kind = "app" },
+]
+
+[[app]]
+name = "TeamViewer"
+category = "utilities"
+detect.names = ["TeamViewer*"]
+paths = [
+  { path = '%APPDATA%\TeamViewer', kind = "config" },
+  { path = '%LOCALAPPDATA%\TeamViewer', kind = "config" },
+]
+
+[[app]]
+name = "Todoist"
+category = "utilities"
+detect.names = ["Todoist*"]
+paths = [
+  { path = '%APPDATA%\Todoist', kind = "cache" },
+  { path = '%LOCALAPPDATA%\Programs\todoist', kind = "app" },
+]
+
+[[app]]
+name = "Transmission"
+category = "utilities"
+detect.names = ["Transmission*"]
+paths = [ { path = '%LOCALAPPDATA%\transmission', kind = "config" } ]
+
+[[app]]
+name = "Typora"
+category = "utilities"
+detect.names = ["Typora*"]
+paths = [ { path = '%APPDATA%\Typora', kind = "config" } ]
+notes = "May contain unsaved drafts."
+
+[[app]]
+name = "uTorrent / BitTorrent"
+category = "utilities"
+detect.names = ["uTorrent*", "µTorrent*", "BitTorrent*"]
+paths = [
+  { path = '%APPDATA%\uTorrent', kind = "app" },
+  { path = '%APPDATA%\BitTorrent', kind = "app" },
+  { path = '%APPDATA%\uTorrent Web', kind = "app" },
+]
+
+[[app]]
+name = "WinRAR"
+category = "utilities"
+detect.names = ["WinRAR*"]
+paths = [ { path = '%APPDATA%\WinRAR', kind = "config" } ]
