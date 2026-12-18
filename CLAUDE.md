@@ -20,7 +20,7 @@ Nome precedente: Ghostdir. **Nome scelto: Husk** (comando `husk`).
 
 ## Stato (17/12/2026)
 
-Fase: **0.3.0 pubblicata** (17/12/2026). Versione in Rust (dalla 0.2.0, PR #1 su `main`) con la stessa
+Fase: **0.3.1 pubblicata** (18/12/2026). Versione in Rust (dalla 0.2.0, PR #1 su `main`) con la stessa
 tecnologia di screencup e photocoop: workspace Cargo (edition 2024), Tauri 2, React 19, TypeScript, Vite.
 La versione Go (0.1.x) resta solo nella storia di `main` (tag `v0.1.0`, `v0.1.1`); il codice Go è stato
 rimosso dopo la verifica di parità.
@@ -78,7 +78,7 @@ Comandi:
   `cargo test --workspace`; per compilare `src-tauri` servono prima `npm run build` e `npm run build:licenses`;
 - CLI: `target/release/husk.exe -v --show all`.
 
-Versione: **0.3.0** in `Cargo.toml`, `src-tauri/tauri.conf.json`, `package.json`.
+Versione: **0.3.1** in `Cargo.toml`, `src-tauri/tauri.conf.json`, `package.json`.
 Updater: chiave creata dall'utente il 16/12/2026 (`~/.tauri/husk.key`, come photocoop e screencup); la pubblica
 è in `tauri.conf.json`, la privata e la password sono i segreti GitHub `TAURI_SIGNING_PRIVATE_KEY` e
 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
@@ -234,12 +234,13 @@ Dopo che l'utente ha pulito il PATH (17/09/2026): 0 voci da rivedere; `.local\bi
 ## Prossimi passi
 
 Release pubblicate: Go 0.1.0 (17/09/2026, tag su `f8e4f36`) e 0.1.1 (18/09/2026, tag su `8e5cac6`);
-Rust 0.2.0 (16/12/2026, PR #1) e 0.3.0 (17/12/2026, tag su `0338702`: variabili d'ambiente, PR #2).
+Rust 0.2.0 (16/12/2026, PR #1), 0.3.0 (17/12/2026, tag su `0338702`: variabili d'ambiente, PR #2) e
+0.3.1 (18/12/2026: dizionari ampliati, PR #3). Numeri: 0.3.x per dizionario e correzioni, 0.x.0 per funzioni nuove.
 
 1. Provare la CLI dal terminale (PowerShell e cmd: output con `AttachConsole`) e l'aggiornamento
-   automatico 0.2.0 → 0.3.0.
+   automatico 0.3.0 → 0.3.1.
 2. Voci aggiunte il 18/12/2026: Unsloth Studio (`.unsloth`, `TORCHINDUCTOR_CACHE_DIR`), FreeToken, Microsoft OneDrive
-   (sul PC: `Program Files\Microsoft OneDrive` con soli log di setup, orfano). Da rilasciare.
+   (sul PC: `Program Files\Microsoft OneDrive` con soli log di setup, orfano).
    Branch `dictionary-expansion` (18/12/2026): `darwin.toml` da 31 a 277 programmi, `windows.toml` da 88 a 256
    (più 3 `[[shared]]`: `.kube`, `.aws`, download di Playwright/Puppeteer/Cypress/Electron).
    macOS: percorsi dagli `zap` di Homebrew Cask (BSD-2, avviso in `THIRD-PARTY-NOTICES.md`), filtrati e senza
